@@ -60,6 +60,9 @@ LAMZU_2026_11_13_IDS = ["lamzu_maya_x_v2", "lamzu_thorn_v2", "lamzu_paro_aurora"
 # Ajouts du 2026-11-18 : MCHOSE en PAW3950 (programme d'affiliation du propriétaire), cotes et capteur sur la
 # fiche officielle, forme et bosse sur EloShapes, prix EUR Maxesport, prises fournies par le propriétaire.
 MCHOSE_2026_11_18_IDS = ["mchose_a7_v2_ultra", "mchose_k7_ultra", "mchose_l7_ultra", "mchose_l7_ultra_plus"]
+# Ajouts du 2026-12-03 : programmes Waizowl et Attack Shark du propriétaire (GoAffPro), modèles et
+# prises choisis par délégation du propriétaire (prises reprises de la souris du catalogue au même gabarit).
+AFFILIATIONS_2026_12_03_IDS = ["waizowl_cloud_3950", "attackshark_x8_ultra", "attackshark_r11_ultra", "attackshark_x11_ultra"]
 
 
 @pytest.fixture(scope="module")
@@ -82,9 +85,11 @@ def test_catalog_contains_owner_models_and_new_verified_variants(mice):
     assert set(PULSAR_2026_11_12_IDS + SCYROX_2026_11_12_IDS) <= set(mice)
     assert set(LAMZU_2026_11_13_IDS) <= set(mice)
     assert set(MCHOSE_2026_11_18_IDS) <= set(mice)
+    assert set(AFFILIATIONS_2026_12_03_IDS) <= set(mice)
     assert len(mice) == (len(OWNER_IDS) + len(NEW_ATK_IDS) + len(STORE_2026_10_11_IDS) + len(PULSAR_IDS)
                          + len(PULSAR_2026_11_11_IDS) + len(PULSAR_2026_11_12_IDS) + len(SCYROX_2026_11_12_IDS)
-                         + len(LAMZU_2026_11_13_IDS) + len(MCHOSE_2026_11_18_IDS))
+                         + len(LAMZU_2026_11_13_IDS) + len(MCHOSE_2026_11_18_IDS)
+                         + len(AFFILIATIONS_2026_12_03_IDS))
 
 
 def price_is_either_absent_or_sourced(mouse) -> bool:
@@ -679,7 +684,8 @@ def test_commercial_links_are_official_and_verified():
     assert links, "les liens d'achat vérifiés doivent être livrés"
     assert all(
         url.startswith(("https://www.atk.store/", "https://scyrox.com/", "https://eu.pulsar.gg/",
-                        "https://lamzu.com/", "https://www.mchose.store/"))
+                        "https://lamzu.com/", "https://www.mchose.store/",
+                        "https://waizowl.com/", "https://attackshark.com/"))
         for url in links.values()
     )
     assert not any("url.com" in url for url in links.values())
@@ -1247,7 +1253,8 @@ CHAMPS_TRAÇABLES = (
 )
 COTES_MM = ("length_mm", "width_max_mm", "height_mm")
 # Boutiques du FABRICANT (pas des revendeurs) : une cote qui n'y figure que là est tenue pour établie.
-DOMAINES_FABRICANT = frozenset({"www.atk.store", "atk.store", "eu.pulsar.gg", "scyrox.com", "lamzu.com", "www.mchose.store"})
+DOMAINES_FABRICANT = frozenset({"www.atk.store", "atk.store", "eu.pulsar.gg", "scyrox.com", "lamzu.com", "www.mchose.store",
+                                "waizowl.com", "attackshark.com"})
 # Tolérance de concordance déjà appliquée aux données (voir « verified » dans README) : deux sources
 # qui divergent de plus de 0,5 mm ne concordent pas ; deux entrées d'une même coque non plus.
 TOLERANCE_CONCORDANCE_MM = 0.5

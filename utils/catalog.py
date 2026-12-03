@@ -219,6 +219,11 @@ AFFILIATE_PARAMS = {
     # 2026-11-18 : programme MCHOSE du propriétaire (GoAffPro).
     "www.mchose.store": "ref",
     "mchose.store": "ref",
+    # 2026-12-03 : programmes Waizowl et Attack Shark du propriétaire (GoAffPro).
+    "waizowl.com": "ref",
+    "www.waizowl.com": "ref",
+    "attackshark.com": "ref",
+    "www.attackshark.com": "ref",
 }
 
 

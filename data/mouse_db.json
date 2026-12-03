@@ -5867,5 +5867,320 @@
         "date_checked": "2026-11-18"
       }
     ]
+  },
+  {
+    "id": "waizowl_cloud_3950",
+    "brand": "Waizowl",
+    "model": "Cloud 3950",
+    "category": "Autre",
+    "family": "Waizowl Cloud",
+    "budget_tier": "Qualité-Prix",
+    "length_mm": 126.0,
+    "width_max_mm": 68.0,
+    "height_mm": 38.0,
+    "weight_g": 55.0,
+    "shape": "Symmetrical",
+    "hump_position": "Mid",
+    "button_height": "Inconnu",
+    "palm_grip_fit": "Élevé",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Moyen",
+    "fit_rationale": "Waizowl écrit « Designed for Larger Hands » sans guide de prise : compatibilités reprises de la MCHOSE K7 Ultra (127,3 × 63,8 × 39,9 mm, symétrique), souris du catalogue la plus proche en longueur ; choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3950",
+    "polling_hz": 8000,
+    "price_eur": 69.9,
+    "price_status": "verified",
+    "price_note": "Prix TTC en EUR affiché le 2026-12-03 par Maxesport (revendeur français) pour la Waizowl OGM Cloud 8K Wireless Black (« Pixart 3950 sensor, an 8KHz polling rate ») : 69,90 €. La boutique Waizowl, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze), ne vend qu'en dollars (95.99 USD) : aucune conversion faite ici (règle du propriétaire du 2026-11-13).",
+    "dimension_status": "single_source",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "notes": "Ajout du 2026-12-03 (programme d'affiliation Waizowl du propriétaire, GoAffPro, code aze -5 %). Fiche officielle « Cloud 3950 » : forme symétrique classique, « Designed for Larger Hands », 55 g ; aucune cote publiée en texte. Cotes, forme et bosse de la coque Cloud sur EloShapes (126 × 68 × 38 mm, symétrique, bosse « Center » → « Mid ») ; EloShapes décrit l'ancienne version PAW3395 à 4 000 Hz, d'où capteur (PAW3950) et fréquence (8 000 Hz) repris de Maxesport, MCU et switchs laissés vides (jamais devinés). Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "Waizowl — fiche officielle Cloud 3950 (variante crimson lion 53589534572823), relevée le 2026-12-03",
+        "url": "https://waizowl.com/products/%E9%9B%B2cloud-3950?variant=53589534572823",
+        "fields": [
+          "model",
+          "weight_g"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — Waizowl Cloud (cotes, forme et bosse de la coque, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=waizowl-ogm-cloud",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Maxesport (revendeur FR, prix TTC en EUR) — Waizowl OGM Cloud 8K Wireless Black : 69,90 €, en stock, capteur Pixart 3950 et 8 kHz annoncés, relevé le 2026-12-03",
+        "url": "https://maxesport.gg/products/waizowl-ogm-cloud-8k-wireless-black",
+        "fields": [
+          "polling_hz",
+          "price_eur",
+          "price_note",
+          "sensor"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, MCHOSE K7 Ultra (127,3 × 63,8 × 39,9 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {
+      "height_mm": {
+        "values": [
+          39.0,
+          40.0
+        ],
+        "sources": [
+          "Attack Shark — fiche officielle X8 Ultra (tableau comparatif X8)",
+          "EloShapes — Attack Shark X8 Ultra"
+        ],
+        "note": "Relevé du 2026-12-03 : la fiche officielle donne 125 × 63 × 39 mm, EloShapes 125,5 × 63 × 40 mm. La valeur du fabricant est retenue, l'autre reste écrite ici."
+      }
+    },
+    "id": "attackshark_x8_ultra",
+    "brand": "Attack Shark",
+    "model": "X8 Ultra",
+    "family": "Attack Shark X8",
+    "budget_tier": "Économique",
+    "length_mm": 125.0,
+    "width_max_mm": 63.0,
+    "height_mm": 39.0,
+    "weight_g": 55.0,
+    "shape": "Symmetrical",
+    "hump_position": "Mid",
+    "palm_grip_fit": "Élevé",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Moyen",
+    "fit_rationale": "Attack Shark ne publie aucune recommandation de prise : compatibilités reprises de l'ATK A9 Plus (125 × 63,5 × 40 mm, symétrique, bosse centrale), choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3950 MAX",
+    "polling_hz": 8000,
+    "switches": "Mécaniques Omron",
+    "mcu": "Nordic 52840",
+    "price_eur": 67.95,
+    "price_status": "verified",
+    "price_note": "Prix TTC en EUR affiché le 2026-12-03 par attackshark.fr (boutique officielle Attack Shark pour la France) : 67,95 €. attackshark.com, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze) et qui vend en dollars, affiche 59.49 USD : aucune conversion faite ici.",
+    "dimension_status": "verified",
+    "notes": "Ajout du 2026-12-03 (programme d'affiliation Attack Shark du propriétaire, GoAffPro, 8 %). Fiche officielle : PAW3950MAX, Nordic 52840, switchs Omron, 8 000 Hz sans fil, 125 × 63 × 39 mm. EloShapes : 125,5 × 63 × 40 mm, 55 g, symétrique, bosse « Center » → « Mid ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "Attack Shark — fiche officielle X8 Ultra (tableau comparatif X8, variante Black 50428650160426), relevée le 2026-12-03",
+        "url": "https://attackshark.com/products/attack-shark-x8-ultra-tri-mode-wireless-gaming-mouse-with-c06-ultra-cable?variant=50428650160426",
+        "fields": [
+          "height_mm",
+          "length_mm",
+          "mcu",
+          "model",
+          "polling_hz",
+          "sensor",
+          "switches",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — Attack Shark X8 Ultra (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-x8-ultra",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "weight_g",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "attackshark.fr (boutique officielle FR, prix TTC en EUR) — X8 ULTRA Noir : 67,95 €, en stock, relevé le 2026-12-03",
+        "url": "https://attackshark.fr/products/attack-shark-x8-ultra-tri-mode-wireless-gaming-mouse-with-c06-ultra-cable",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, ATK A9 Plus (125 × 63,5 × 40 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "id": "attackshark_r11_ultra",
+    "brand": "Attack Shark",
+    "model": "R11 Ultra",
+    "family": "Attack Shark R11",
+    "budget_tier": "Haut de Gamme",
+    "length_mm": 124.0,
+    "width_max_mm": 65.5,
+    "height_mm": 38.0,
+    "weight_g": 49.0,
+    "shape": "Symmetrical",
+    "hump_position": "Rear",
+    "palm_grip_fit": "Élevé",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Moyen",
+    "fit_rationale": "Attack Shark ne publie aucune recommandation de prise : compatibilités reprises de la Pulsar Buzz X Medium (124,6 × 65,4 × 40 mm, symétrique, bosse arrière), fingertip « Moyen » comme l'ATK A9 Plus au même gabarit ; choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3950 MAX",
+    "polling_hz": 8000,
+    "switches": "Optiques Omron",
+    "mcu": "Nordic 52840",
+    "price_eur": 99.95,
+    "price_status": "verified",
+    "price_note": "Prix TTC en EUR affiché le 2026-12-03 par attackshark.fr (boutique officielle Attack Shark pour la France) : 99,95 €. attackshark.com, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze) et qui vend en dollars, affiche 87.99 USD : aucune conversion faite ici.",
+    "dimension_status": "single_source",
+    "notes": "Ajout du 2026-12-03 (programme Attack Shark du propriétaire). Fiche officielle : coque en fibre de carbone, 49 g, PAW3950MAX, Nordic 52840, switchs optiques, 8 000 Hz ; aucune cote publiée en texte. EloShapes : 124 × 65,5 × 38 mm, symétrique, bosse « Back - minimal » → « Rear ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "Attack Shark — fiche officielle R11 Ultra (variante Forged Black 50518717104426), relevée le 2026-12-03",
+        "url": "https://attackshark.com/products/attack-shark-r11-ultra-carbon-fiber-wireless-8k-paw3950max-gaming-mouse?variant=50518717104426",
+        "fields": [
+          "mcu",
+          "model",
+          "polling_hz",
+          "sensor",
+          "switches",
+          "weight_g"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — Attack Shark R11 Ultra (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r11-ultra",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "attackshark.fr (boutique officielle FR, prix TTC en EUR) — R11 ULTRA Noir Forgé : 99,95 €, en stock, relevé le 2026-12-03",
+        "url": "https://attackshark.fr/products/attack-shark-r11-ultra-carbon-fiber-wireless-8k-paw3950max-gaming-mouse",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, Pulsar Buzz X Medium (124,6 × 65,4 × 40 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "id": "attackshark_x11_ultra",
+    "brand": "Attack Shark",
+    "model": "X11 Ultra",
+    "family": "Attack Shark X11",
+    "budget_tier": "Haut de Gamme",
+    "length_mm": 128.0,
+    "width_max_mm": 64.0,
+    "height_mm": 40.0,
+    "weight_g": 63.0,
+    "shape": "Symmetrical",
+    "hump_position": "Rear",
+    "palm_grip_fit": "Élevé",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Moyen",
+    "fit_rationale": "Attack Shark ne publie aucune recommandation de prise : compatibilités reprises de la MCHOSE K7 Ultra (127,3 × 63,8 × 39,9 mm, symétrique, bosse arrière), choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3950 MAX",
+    "polling_hz": 8000,
+    "switches": "Optiques Omron",
+    "mcu": "Nordic 54L15",
+    "price_eur": 101.95,
+    "price_status": "verified",
+    "price_note": "Prix TTC en EUR affiché le 2026-12-03 par attackshark.fr (boutique officielle Attack Shark pour la France) : 101,95 €. attackshark.com, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze) et qui vend en dollars, affiche 90.19 USD : aucune conversion faite ici.",
+    "dimension_status": "single_source",
+    "notes": "Ajout du 2026-12-03 (programme Attack Shark du propriétaire). Fiche officielle : fibre de carbone, 63 g, PAW3950MAX, Nordic 54L15, switchs optiques Omron, 8 000 Hz ; aucune cote publiée en texte. EloShapes : 128 × 64 × 40 mm (59 g), symétrique, bosse « Back - minimal » → « Rear ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "Attack Shark — fiche officielle X11 Ultra (variante Black 51130884784426), relevée le 2026-12-03",
+        "url": "https://attackshark.com/products/attack-shark-x11ultra?variant=51130884784426",
+        "fields": [
+          "mcu",
+          "model",
+          "polling_hz",
+          "sensor",
+          "switches",
+          "weight_g"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — Attack Shark X11 Ultra (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-x11-ultra",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "attackshark.fr (boutique officielle FR, prix TTC en EUR) — X11 ULTRA Noir : 101,95 €, en stock, relevé le 2026-12-03",
+        "url": "https://attackshark.fr/products/attack-shark-x11ultra",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, MCHOSE K7 Ultra (127,3 × 63,8 × 39,9 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
   }
 ]
