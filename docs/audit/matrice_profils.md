@@ -77,6 +77,8 @@ Cible longueur : 118.8–123.8 mm · Cible largeur de prise : 55.6–59.6 mm
 | MCHOSE K7 Ultra | ✅ 15/40 (boutons non documentés) | 127.3 mm (écart 3.5 mm) | 60.8 mm (estimée, écart 1.2) | Élevé | Rear | Inconnu | moyenne | hauteur des boutons non vérifiée |
 | MCHOSE L7 Ultra | ✅ 15/40 (boutons non documentés) | 115.6 mm (écart 3.2 mm) | 57.6 mm (estimée, écart 0.0) | Moyen | Rear | Inconnu | moyenne | hauteur des boutons non vérifiée |
 | MCHOSE L7 Ultra+ | ✅ 20/40 (boutons non documentés) | 119.6 mm (dans la plage) | 59.9 mm (estimée, écart 0.3) | Moyen | Rear | Inconnu | moyenne | hauteur des boutons non vérifiée |
+| G-Wolves HTS Plus Pro 8K | ❌ exclue — Prix 146.46 € au-dessus du budget maximal 75.00 € | 117.0 mm (écart 1.8 mm) | 58.0 mm (estimée, écart 0.0) | Moyen | Rear | Inconnu | — | Prix 146.46 € au-dessus du budget maximal 75.00 € |
+| G-Wolves VUK Medium 8K | ❌ exclue — Prix 128.04 € au-dessus du budget maximal 75.00 € | 117.0 mm (écart 1.8 mm) | 58.0 mm (estimée, écart 0.0) | Moyen | Mid | Inconnu | — | Prix 128.04 € au-dessus du budget maximal 75.00 € |
 | Waizowl Cloud 3950 | ❌ exclue — Largeur de prise hors plage de 5.4 mm (> 5 mm) | 126.0 mm (écart 2.2 mm) | 65.0 mm (estimée, écart 5.4) | Élevé | Mid | Inconnu | — | Largeur de prise hors plage de 5.4 mm (> 5 mm) |
 | Attack Shark X8 Ultra | ✅ 25/40 (boutons non documentés) | 125.0 mm (écart 1.2 mm) | 60.0 mm (estimée, écart 0.4) | Élevé | Mid | Inconnu | moyenne | hauteur des boutons non vérifiée |
 | Attack Shark R11 Ultra | ❌ exclue — Prix 99.95 € au-dessus du budget maximal 75.00 € | 124.0 mm (écart 0.2 mm) | 62.5 mm (estimée, écart 2.9) | Élevé | Rear | Inconnu | — | Prix 99.95 € au-dessus du budget maximal 75.00 € |
@@ -165,6 +167,8 @@ Cible longueur : 110.9–115.9 mm · Cible largeur de prise : 54.4–58.4 mm
 | MCHOSE K7 Ultra | ❌ exclue — Longueur hors plage de 11.4 mm (> 8 mm) | 127.3 mm (écart 11.4 mm) | 60.8 mm (estimée, écart 2.4) | Élevé | Rear | Inconnu | — | Longueur hors plage de 11.4 mm (> 8 mm) |
 | MCHOSE L7 Ultra | ✅ 35/40 (boutons non documentés) | 115.6 mm (dans la plage) | 57.6 mm (estimée, écart 0.0) | Élevé | Rear | Inconnu | moyenne | hauteur des boutons non vérifiée |
 | MCHOSE L7 Ultra+ | ✅ 20/40 (boutons non documentés) | 119.6 mm (écart 3.7 mm) | 59.9 mm (estimée, écart 1.5) | Élevé | Rear | Inconnu | moyenne | hauteur des boutons non vérifiée |
+| G-Wolves HTS Plus Pro 8K | ❌ exclue — Prix 146.46 € au-dessus du budget maximal 75.00 € | 117.0 mm (écart 1.1 mm) | 58.0 mm (estimée, écart 0.0) | Élevé | Rear | Inconnu | — | Prix 146.46 € au-dessus du budget maximal 75.00 € |
+| G-Wolves VUK Medium 8K | ❌ exclue — Prix 128.04 € au-dessus du budget maximal 75.00 € | 117.0 mm (écart 1.1 mm) | 58.0 mm (estimée, écart 0.0) | Élevé | Mid | Inconnu | — | Prix 128.04 € au-dessus du budget maximal 75.00 € |
 | Waizowl Cloud 3950 | ❌ exclue — Longueur hors plage de 10.1 mm (> 8 mm) | 126.0 mm (écart 10.1 mm) | 65.0 mm (estimée, écart 6.6) | Élevé | Mid | Inconnu | — | Longueur hors plage de 10.1 mm (> 8 mm) |
 | Attack Shark X8 Ultra | ❌ exclue — Longueur hors plage de 9.1 mm (> 8 mm) | 125.0 mm (écart 9.1 mm) | 60.0 mm (estimée, écart 1.6) | Élevé | Mid | Inconnu | — | Longueur hors plage de 9.1 mm (> 8 mm) |
 | Attack Shark R11 Ultra | ❌ exclue — Prix 99.95 € au-dessus du budget maximal 75.00 € | 124.0 mm (écart 8.1 mm) | 62.5 mm (estimée, écart 4.1) | Élevé | Rear | Inconnu | — | Prix 99.95 € au-dessus du budget maximal 75.00 € |
@@ -253,6 +257,8 @@ Cible longueur : ≤ 129.1 mm · Cible largeur de prise : 55.3–59.2 mm
 | MCHOSE K7 Ultra | ✅ 20/40 (boutons non documentés) | 127.3 mm (dans la plage) | 60.8 mm (estimée, écart 1.6) | Moyen | ignorée (Fingertip) | Inconnu | moyenne | hauteur des boutons non vérifiée |
 | MCHOSE L7 Ultra | ✅ 30/40 (boutons non documentés) | 115.6 mm (dans la plage) | 57.6 mm (estimée, écart 0.0) | Élevé | ignorée (Fingertip) | Inconnu | moyenne | hauteur des boutons non vérifiée |
 | MCHOSE L7 Ultra+ | ✅ 25/40 (boutons non documentés) | 119.6 mm (dans la plage) | 59.9 mm (estimée, écart 0.7) | Élevé | ignorée (Fingertip) | Inconnu | moyenne | hauteur des boutons non vérifiée |
+| G-Wolves HTS Plus Pro 8K | ❌ exclue — Prix 146.46 € au-dessus du budget maximal 75.00 € | 117.0 mm (dans la plage) | 58.0 mm (estimée, écart 0.0) | Élevé | ignorée (Fingertip) | Inconnu | — | Prix 146.46 € au-dessus du budget maximal 75.00 € |
+| G-Wolves VUK Medium 8K | ❌ exclue — Prix 128.04 € au-dessus du budget maximal 75.00 € | 117.0 mm (dans la plage) | 58.0 mm (estimée, écart 0.0) | Élevé | ignorée (Fingertip) | Inconnu | — | Prix 128.04 € au-dessus du budget maximal 75.00 € |
 | Waizowl Cloud 3950 | ❌ exclue — Largeur de prise hors plage de 5.8 mm (> 5 mm) | 126.0 mm (dans la plage) | 65.0 mm (estimée, écart 5.8) | Moyen | ignorée (Fingertip) | Inconnu | — | Largeur de prise hors plage de 5.8 mm (> 5 mm) |
 | Attack Shark X8 Ultra | ✅ 20/40 (boutons non documentés) | 125.0 mm (dans la plage) | 60.0 mm (estimée, écart 0.8) | Moyen | ignorée (Fingertip) | Inconnu | moyenne | hauteur des boutons non vérifiée |
 | Attack Shark R11 Ultra | ❌ exclue — Prix 99.95 € au-dessus du budget maximal 75.00 € | 124.0 mm (dans la plage) | 62.5 mm (estimée, écart 3.3) | Moyen | ignorée (Fingertip) | Inconnu | — | Prix 99.95 € au-dessus du budget maximal 75.00 € |

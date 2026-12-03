@@ -20,7 +20,9 @@ HUMP_POSITIONS = frozenset({"Front", "Mid", "Rear", "Mid-Front", "Mid-Rear", "An
 SHAPES = frozenset({"Symmetrical", "Ergonomic", UNKNOWN})
 
 DIMENSION_STATUSES = frozenset({"verified", "single_source", "conflicting", "owner_spec", "owner_spec_unverified"})
-PRICE_STATUSES = frozenset({"owner_spec_unverified", "verified", "unknown"})
+# « converted » (2026-12-03, demande du propriétaire) : boutique qui ne vend qu'en dollars et aucun prix en
+# euros publié ailleurs : prix en dollars de la boutique converti au taux BCE, affiché « ≈ … € ».
+PRICE_STATUSES = frozenset({"owner_spec_unverified", "verified", "converted", "unknown"})
 # Provenance des compatibilités de prise (palm / claw / fingertip) :
 # - « owner_spec »         : valeurs fournies par le propriétaire (cahier des charges) ;
 # - « manufacturer_guide » : valeurs reprises d'une recommandation ÉCRITE du fabricant

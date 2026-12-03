@@ -1745,11 +1745,13 @@ def test_a_prix_non_verifie_le_message_le_dit(monkeypatch):
     embeds = flow.results_embeds(session, selection)
     texte = "\n".join((embed.description or "") + "".join(f.value for f in embed.fields) for embed in embeds)
     montrees = [s for s in flow.result_slots(selection) if s is not None]
-    attendues = [s for s in montrees if s.mouse.price_status != "verified"]
+    attendues = [s for s in montrees if s.mouse.price_status not in {"verified", "converted"}]
     assert attendues, "aucune souris à prix non attesté dans ce profil : le test ne prouverait rien"
     for score in attendues:
         assert f"{score.mouse.price_eur:.2f}".replace(".", ",") + " € (prix non vérifié)" in texte
-    for score in (s for s in montrees if s.mouse.price_status == "verified"):
+    for score in (s for s in montrees if s.mouse.price_status == "converted"):
+        assert "≈ " + f"{score.mouse.price_eur:.2f}".replace(".", ",") + " €" in texte
+    for score in (s for s in montrees if s.mouse.price_status in {"verified", "converted"}):
         assert "(prix non vérifié)" not in flow._price_text(score, verified_hint=True)
 
 
@@ -1825,6 +1827,9 @@ def test_un_prix_absent_est_annonce_comme_non_renseigne():
     assert flow._price_text(score, verified_hint=True) == "prix non renseigné"
     # Un prix présent mais non attesté porte le marqueur ; un prix vérifié n'en porte aucun.
     assert flow._price_text(SimpleNamespace(mouse=SimpleNamespace(price_eur=91.95, price_status="verified"))) == "91,95 €"
+    # 2026-12-03 : un prix converti depuis les dollars porte « ≈ » et jamais « (prix non vérifié) ».
+    assert flow._price_text(SimpleNamespace(mouse=SimpleNamespace(price_eur=146.46, price_status="converted")),
+                            verified_hint=True) == "≈ 146,46 €"
     assert "(prix non vérifié)" in flow._price_text(
         SimpleNamespace(mouse=SimpleNamespace(price_eur=45.0, price_status="owner_spec_unverified")),
         verified_hint=True)

@@ -89,6 +89,10 @@ def _switch_tier(switches: str) -> int:
     text = (switches or "").lower()
     if "optique" in text or "optical" in text:
         return SWITCH_OPTICAL
+    # 2026-12-03 (G-Wolves HTS Plus Pro) : switchs magnétiques TMR, détection sans contact et sans
+    # anti-rebond comme les optiques — rangés avec eux, jamais au-dessus.
+    if "magnétique" in text or "magnetic" in text or "tmr" in text:
+        return SWITCH_OPTICAL
     if "mécanique" in text or "mechanical" in text or "lightblade" in text or "huano" in text:
         return SWITCH_MECHANICAL
     return 0

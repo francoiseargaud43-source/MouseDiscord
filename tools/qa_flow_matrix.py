@@ -252,8 +252,11 @@ def check_result_message(session, selection, embeds, ideal, alternative, economy
             problems.append(f"{role} au score partiel annoncée sans le dire : {mouse.label}")
         # Prix non attesté : le message doit le dire (décision du propriétaire, 2026-10-13 — le
         # marqueur existait dans le code mais aucun appelant ne l'activait depuis le 2026-10-11).
-        if mouse.price_status != "verified" and "prix non vérifié" not in texte:
+        if mouse.price_status not in {"verified", "converted"} and "prix non vérifié" not in texte:
             problems.append(f"prix non vérifié affiché sans le dire : {mouse.label}")
+        # Prix converti depuis les dollars (2026-12-03, demande du propriétaire) : affiché « ≈ ».
+        if mouse.price_status == "converted" and "≈" not in texte:
+            problems.append(f"prix converti affiché sans « ≈ » : {mouse.label}")
         if session.budget_mode is BudgetMode.CUSTOM and mouse.price_eur is not None \
                 and session.max_budget_eur is not None and mouse.price_eur > session.max_budget_eur:
             problems.append(f"{mouse.label} ({mouse.price_eur} €) au-dessus du budget {session.max_budget_eur} €")

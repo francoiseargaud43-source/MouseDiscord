@@ -97,8 +97,11 @@ def test_le_banc_ne_confond_pas_les_places_quand_l_alternative_est_vide():
 
 
 def test_le_banc_accepte_le_libelle_l_autre_option_quand_la_troisieme_place_coute_plus_cher():
-    """Décision du propriétaire du 2026-10-12 : la 3e place reste remplie, et le titre dit la vérité."""
-    session = _profil(Grip.PALM, 160.0, 70.0, Thenar.PETITE)
+    """Décision du propriétaire du 2026-10-12 : la 3e place reste remplie, et le titre dit la vérité.
+
+    Profil passé de 160 × 70 à 160 × 85 mm le 2026-12-03 : à 70 mm, la G-Wolves VUK Medium (≈ 128 €)
+    devient l'alternative et la 3e place redevient « L'économie »."""
+    session = _profil(Grip.PALM, 160.0, 85.0, Thenar.PETITE)
     problems, texte, (ideal, alternative, economy) = _juger(session)
     assert economy is not None and alternative is not None
     assert economy.mouse.price_eur > min(ideal.mouse.price_eur, alternative.mouse.price_eur)
@@ -120,7 +123,7 @@ def test_le_banc_accepte_le_libelle_economie_quand_la_troisieme_place_coute_moin
 
 def test_le_banc_detecte_un_libelle_de_troisieme_place_qui_ment():
     """Contre-épreuve : si le titre annoncé ne correspond plus au prix, le banc le dit."""
-    session = _profil(Grip.PALM, 160.0, 70.0, Thenar.PETITE)
+    session = _profil(Grip.PALM, 160.0, 85.0, Thenar.PETITE)
     problems, texte, (ideal, alternative, economy) = _juger(session)
     assert problems == []
     assert "➕ L'autre option" in texte

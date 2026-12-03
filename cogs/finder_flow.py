@@ -455,6 +455,10 @@ def _price_text(score: MouseScore, *, verified_hint: bool = False) -> str:
     if mouse.price_eur is None:
         return "prix non renseigné"
     text = f"{_num(mouse.price_eur, 2)} €"
+    if mouse.price_status == "converted":
+        # 2026-12-03, demande du propriétaire : boutique en dollars seulement, prix converti au taux
+        # BCE du jour du relevé — « ≈ » dit que c'est une conversion, pas un prix affiché en euros.
+        return "≈ " + text
     if verified_hint and mouse.price_status != "verified":
         text += " (prix non vérifié)"
     return text

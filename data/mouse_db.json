@@ -5869,6 +5869,168 @@
     ]
   },
   {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "id": "gwolves_hts_plus_pro",
+    "brand": "G-Wolves",
+    "model": "HTS Plus Pro 8K",
+    "family": "G-Wolves HTS",
+    "budget_tier": "Haut de Gamme",
+    "length_mm": 117.0,
+    "width_max_mm": 61.0,
+    "height_mm": 40.0,
+    "weight_g": 28.0,
+    "shape": "Symmetrical",
+    "hump_position": "Rear",
+    "palm_grip_fit": "Moyen",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Élevé",
+    "fit_rationale": "G-Wolves présente la forme comme « refined for claw-grip precision » sans guide de prise : compatibilités reprises de la Scyrox V6 (119 × 61 × 40 mm, même largeur et même hauteur), choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3955",
+    "polling_hz": 8000,
+    "switches": "Magnétiques (TMR)",
+    "mcu": "Nordic 54L15",
+    "price_eur": 146.46,
+    "price_status": "converted",
+    "price_note": "Prix converti, affiché « ≈ 146,46 € » (demande du propriétaire du 2026-12-03) : la boutique G-Wolves, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze), ne vend qu'en dollars (159 USD relevés le 2026-12-03) et aucun revendeur français ne publie de prix en EUR ; 159 USD × 0,92115 (taux BCE du 2026-12-02) = 146,46 €, hors frais de douane et de port éventuels.",
+    "dimension_status": "verified",
+    "notes": "Ajout du 2026-12-03 (programme d'affiliation G-Wolves du propriétaire, GoAffPro, code AZE -10 $). Fiche officielle : 117 × 61 × 40 mm, ~28 g, PixArt PAW3955, Nordic 54L, switchs magnétiques TMR, 8 000 Hz. EloShapes : mêmes cotes (27,7 g), symétrique, bosse « Back - minimal » → « Rear ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "G-Wolves — fiche officielle HTS Plus Pro 8K (« Technical specifications »), variante Black 45980009267397, relevée le 2026-12-03",
+        "url": "https://shop.g-wolves.com/products/hts-plus-pro-8k-wireless-gaming-mouse-28g?variant=45980009267397",
+        "fields": [
+          "height_mm",
+          "length_mm",
+          "mcu",
+          "model",
+          "polling_hz",
+          "price_eur",
+          "price_note",
+          "sensor",
+          "switches",
+          "weight_g",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Taux de référence BCE du 2026-12-02 (1 USD = 0,92115 EUR), lu le 2026-12-03 sur api.frankfurter.dev (données de la Banque centrale européenne)",
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — G-Wolves HTS Plus Pro (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=g-wolves-hts-plus-pro",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, Scyrox V6 (119 × 61 × 40 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "id": "gwolves_vuk_medium",
+    "brand": "G-Wolves",
+    "model": "VUK Medium 8K",
+    "family": "G-Wolves VUK",
+    "budget_tier": "Haut de Gamme",
+    "length_mm": 117.0,
+    "width_max_mm": 61.0,
+    "height_mm": 38.0,
+    "weight_g": 29.8,
+    "shape": "Symmetrical",
+    "hump_position": "Mid",
+    "palm_grip_fit": "Moyen",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Élevé",
+    "fit_rationale": "G-Wolves écrit « Shape refined for claw grip » sans autre guide : compatibilités reprises de l'ATK A9 Mini (118,4 × 61,2 × 38,6 mm, bosse centrale), paume ramenée à « Moyen » pour une forme annoncée pour le claw ; choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3955",
+    "polling_hz": 8000,
+    "switches": "Mécaniques SPDT",
+    "mcu": "Nordic 54L15",
+    "price_eur": 128.04,
+    "price_status": "converted",
+    "price_note": "Prix converti, affiché « ≈ 128,04 € » (demande du propriétaire du 2026-12-03) : la boutique G-Wolves, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze), ne vend qu'en dollars (139 USD relevés le 2026-12-03) et aucun revendeur français ne publie de prix en EUR ; 139 USD × 0,92115 (taux BCE du 2026-12-02) = 128,04 €, hors frais de douane et de port éventuels.",
+    "dimension_status": "verified",
+    "notes": "Ajout du 2026-12-03 (programme d'affiliation G-Wolves du propriétaire). Fiche officielle : 117 × 61 × 38 mm, ~29,8 g, PixArt PAW3955, Nordic 54L, switchs SPDT, 8 000 Hz. EloShapes : 117,2 × 61,2 × 38 mm (concordant), symétrique, bosse « Center » → « Mid ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "G-Wolves — fiche officielle VUK Medium 8K (« Technical specifications »), variante Black 46741936636101, relevée le 2026-12-03",
+        "url": "https://shop.g-wolves.com/products/g-wolves-vuk-medium?variant=46741936636101",
+        "fields": [
+          "height_mm",
+          "length_mm",
+          "mcu",
+          "model",
+          "polling_hz",
+          "price_eur",
+          "price_note",
+          "sensor",
+          "switches",
+          "weight_g",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Taux de référence BCE du 2026-12-02 (1 USD = 0,92115 EUR), lu le 2026-12-03 sur api.frankfurter.dev (données de la Banque centrale européenne)",
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — G-Wolves VUK Medium (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=g-wolves-vuk-medium",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, ATK A9 Mini (118,4 × 61,2 × 38,6 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
+  },
+  {
     "id": "waizowl_cloud_3950",
     "brand": "Waizowl",
     "model": "Cloud 3950",

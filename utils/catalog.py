@@ -158,7 +158,7 @@ def parse_mouse(raw: Mapping[str, Any], index: int) -> Mouse:
         notes=raw.get("notes", ""),
         price_note=raw.get("price_note", ""),
     )
-    if values["price_eur"] is None and price_status == "verified":
+    if values["price_eur"] is None and price_status in {"verified", "converted"}:
         raise CatalogError(f"{mouse_id} : price_status 'verified' exige un prix")
     return Mouse(**values)
 
@@ -219,7 +219,8 @@ AFFILIATE_PARAMS = {
     # 2026-11-18 : programme MCHOSE du propriétaire (GoAffPro).
     "www.mchose.store": "ref",
     "mchose.store": "ref",
-    # 2026-12-03 : programmes Waizowl et Attack Shark du propriétaire (GoAffPro).
+    # 2026-12-03 : programmes G-Wolves, Waizowl et Attack Shark du propriétaire (GoAffPro).
+    "shop.g-wolves.com": "ref",
     "waizowl.com": "ref",
     "www.waizowl.com": "ref",
     "attackshark.com": "ref",
