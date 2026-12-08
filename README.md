@@ -180,6 +180,25 @@ Ce que fait la commande :
 
 Le bouton est une vue persistante (`custom_id` fixe, enregistrée au démarrage) : il répond encore après un redémarrage du bot.
 
+## Voir l'usage du bot : `!stats_finder`
+
+Commande réservée aux membres ayant la permission **Gérer le serveur** (2026-12-08). Elle répond dans le salon
+où elle est tapée — de préférence un salon d'administration :
+
+```
+📊 AzeMouse — usage du Mouse Shape Finder (compteurs anonymes : aucun membre, aucune réponse)
+• 7 derniers jours : 12 test(s) commencé(s), 9 résultat(s) affiché(s) (75 % vont au bout)
+• 30 derniers jours : …
+• Match idéal le plus fréquent (30 jours) : ATK ZERO (4), VXE Dragonfly R1 (2), …
+```
+
+- Compteurs **anonymes** (`utils/compteurs.py`, fichier `state/compteurs.json`, ignoré par Git et jamais touché
+  par le déploiement) : des totaux par jour — tests commencés, résultats affichés, souris en tête — gardés 120
+  jours. Ni identifiant Discord, ni mesure de main, ni réponse, ni heure. Un clic rejoué par Discord n'est pas
+  recompté.
+- Les clics sur « Acheter » ne passent pas par le bot (Discord ouvre le lien) : ils se lisent dans chaque espace
+  affilié. Rapprocher les deux dit combien de résultats mènent à une visite de boutique.
+
 ---
 
 ## Personnaliser les images
@@ -272,6 +291,24 @@ Les liens d'affiliation sont dans **`data/commercial_links.json`**, séparés du
   une telle adresse n'est pas une URL utilisable, et Discord la refuse au moment de l'envoi — ce qui ferait
   échouer **tout** le résultat, pas seulement ce bouton.
 - Modification à chaud : rechargé à chaque résultat, sans redémarrage.
+- **Ligne d'achat en haut du résultat** (2026-12-08) : sous chaque souris écrite, « 🛒 Acheter sur atk.store »
+  ouvre le même lien que le bouton du bas (les boutons restaient sous cinq grandes illustrations), suivi du
+  code promo de la boutique s'il en a un (`utils/achat.py`).
+
+### Codes promo (`data/codes_promo.json`)
+
+Un code par boutique (clé = hôte du lien d'achat, par exemple `www.atk.store`), avec la remise relevée :
+
+```json
+"www.atk.store": {"code": "AZE", "remise": {"type": "pourcentage", "valeur": 5}, "verifie_le": "2026-12-08", "source": "…"}
+```
+
+- Affiché sous chaque souris vendue par cette boutique : « 🏷️ code promo **AZE** (−5 %) ». GoAffPro attribue
+  la commande au code seul, même quand l'achat se fait plus tard sur un autre appareil.
+- Jamais inventé : un code n'entre dans le fichier qu'une fois donné par le propriétaire **et** essayé dans un
+  panier de la boutique avec une remise réelle. Sans remise (0 %), refusé par la boutique ou incomplet, il
+  n'est pas affiché (`_non_affiches` dit pourquoi, boutique par boutique).
+- Fichier absent ou illisible : le résultat s'affiche sans code. Modification à chaud, comme les liens.
 
 ---
 
@@ -458,12 +495,15 @@ MouseDiscord/
 │   ├── slots.py              # Les trois places du résultat et leurs titres (calcul pur, sans Discord)
 │   ├── models.py             # Grip, BudgetMode, Mouse, Source, HandMeasure
 │   ├── catalog.py            # Chargement / validation de mouse_db.json et des liens
+│   ├── achat.py              # Ligne d'achat sous chaque souris du résultat : lien et code promo (2026-12-08)
+│   ├── compteurs.py          # Compteurs anonymes d'usage (state/compteurs.json) lus par !stats_finder (2026-12-08)
 │   ├── assets.py             # Lecture de assets/images.json
 │   ├── session.py            # Parcours : rattachement au membre, TTL, reprise après redémarrage (state/sessions.json)
 │   └── validation.py         # Validation des saisies des modals
 ├── data/
 │   ├── mouse_db.json         # Catalogue v2 (géométrie + sources, compatibilité, prix)
-│   ├── commercial_links.json # Liens d'achat (44/44 fournis et vérifiés ; les clés _ sont de la documentation)
+│   ├── commercial_links.json # Liens d'achat (70/70 fournis et vérifiés ; les clés _ sont de la documentation)
+│   ├── codes_promo.json      # Codes promo affiliés par boutique, essayés dans un panier (2026-12-08)
 │   └── versions.json         # Versions d'une même souris (prix EUR, ce qui change, lien affilié) — 2026-11-12
 ├── assets/
 │   ├── images.json           # Clé -> nom de fichier (résolu par IMAGES_BASE_URL) ou URL https complète
@@ -634,6 +674,15 @@ python tools/releve_boutiques.py --appliquer --csv docs/audit/RELEVE_BOUTIQUES_2
   passages ; et `tools/check_links.py` est essayé hors
   réseau sur une fausse boutique (cohérent, variante disparue, prix changé, fiche en dollars, réseau
   bloqué) — c'est ce test qui a rattrapé le statut composé mal reconnu.
+- `tests/test_achat.py` : **la ligne d'achat et les codes promo** (`utils/achat.py`, 2026-12-08) — la ligne porte le
+  lien du bouton octet pour octet ; sans lien utilisable (absent, sans affiliation, ou qui casserait le texte
+  Discord), pas de ligne ; un code ne s'affiche que pour sa boutique et avec une remise réelle (les trois codes
+  du dépôt sont ceux essayés dans un panier le 2026-12-08) ; dans le message, chaque souris écrite a sa ligne
+  et les boutons du bas sont exactement les souris écrites.
+- `tests/test_compteurs.py` : **les compteurs anonymes d'usage** (`utils/compteurs.py`, 2026-12-08) — un test commencé
+  et un résultat affiché ajoutent 1 au total du jour, la souris en tête aussi ; un clic rejoué n'est pas recompté ;
+  le fichier ne contient ni identifiant, ni mesure, ni réponse, ni heure ; un fichier abîmé ou impossible à écrire
+  ne bloque jamais un test ; `!stats_finder` est réservée à « Gérer le serveur » et ne publie que des totaux.
 - `tests/test_releve_boutiques.py` : **le relevé des prix et du stock** (`tools/releve_boutiques.py`, 2026-12-08),
   essayé hors réseau sur une fausse boutique — une couleur épuisée n'est remplacée que par une autre couleur
   de la même version (même modèle, même taille), en stock, au même prix et dans la même monnaie ; une

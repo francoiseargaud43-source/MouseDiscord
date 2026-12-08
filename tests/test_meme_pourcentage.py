@@ -87,7 +87,7 @@ def test_le_bloc_liste_les_souris_au_meme_pourcentage_une_par_coque_triees_par_c
 
 
 def test_le_bloc_est_plafonne_et_annonce_le_reste(monkeypatch):
-    monkeypatch.setattr(flow, "_slot_text", lambda score, mode, partial_hint=False: score.mouse.label)
+    monkeypatch.setattr(flow, "_slot_text", lambda score, mode, partial_hint=False, achat="": score.mouse.label)
     scores = [_score(_mouse(f"m{i}", 10.0 + i, shell_id=f"coque{i}"), 30) for i in range(8)]
     selection = _selection(scores)
     listed, others = equal_choices(selection)

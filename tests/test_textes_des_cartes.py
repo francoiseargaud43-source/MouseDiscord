@@ -43,7 +43,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import recommendation_stats as rs  # noqa: E402  (outil du dépôt : la grille des profils)
 from cogs import finder_flow as flow  # noqa: E402
-from config import MOUSE_DB_PATH  # noqa: E402
+from config import CODES_PROMO_PATH, COMMERCIAL_LINKS_PATH, MOUSE_DB_PATH  # noqa: E402
+from utils.achat import load_codes, texte_visible  # noqa: E402
+from utils.catalog import load_commercial_links  # noqa: E402
 from utils.catalog import load_catalog  # noqa: E402
 from utils.matcher import MAX_SCORE, evaluate_mouse  # noqa: E402
 from utils.models import BudgetMode, Grip, HandMeasure  # noqa: E402
@@ -170,12 +172,19 @@ def test_toute_la_grille_resserree_respecte_les_limites_discord_et_la_lecture_mo
     Mêmes plafonds, mais mesurés sur toute la grille resserrée (prises, longueurs, largeurs, gammes et
     budgets mêlés) : champs ≤ 700 (mobile), description ≤ 4 096, bloc ≤ 6 000, message ≤ 6 000, et dix
     blocs au plus par message (limite Discord).
+
+    Message rendu comme le bot l'envoie depuis le 2026-12-08 : avec la ligne d'achat et le code promo
+    sous chaque souris. Le plafond mobile porte sur le texte **lu** (l'adresse d'un lien masqué ne
+    s'affiche pas) ; les limites Discord, elles, comptent l'adresse : champ ≤ 1 024 sur le texte brut.
     """
-    pires = {"champ": 0, "description": 0, "bloc": 0, "message": 0, "blocs": 0, "profil": None}
+    liens, codes = load_commercial_links(COMMERCIAL_LINKS_PATH), load_codes(CODES_PROMO_PATH)
+    pires = {"champ": 0, "champ_brut": 0, "description": 0, "bloc": 0, "message": 0, "blocs": 0, "profil": None}
+    lignes_d_achat = 0
     for grip, thenar, length, width, mode, budget in rs.profiles(fast=True):
         session = rs.make_session(grip, thenar, length, width, mode, budget)
         selection = flow.compute_selection(session)
-        embeds = flow.results_embeds(session, selection)
+        embeds = flow.results_embeds(session, selection, links=liens, codes=codes)
+        lignes_d_achat += str(embeds[0].to_dict()).count("🛒 [Acheter sur ")
         profil = (grip.value, length, width, mode.value if mode else None, budget)
         pires["blocs"] = max(pires["blocs"], len(embeds))
         pires["message"] = max(pires["message"], sum(len(e) for e in embeds))
@@ -183,9 +192,12 @@ def test_toute_la_grille_resserree_respecte_les_limites_discord_et_la_lecture_mo
             pires["bloc"] = max(pires["bloc"], len(embed))
             pires["description"] = max(pires["description"], len(embed.description or ""))
             for champ in embed.fields:
-                if len(champ.value) > pires["champ"]:
-                    pires["champ"], pires["profil"] = len(champ.value), (champ.name, profil)
+                pires["champ_brut"] = max(pires["champ_brut"], len(champ.value))
+                if len(texte_visible(champ.value)) > pires["champ"]:
+                    pires["champ"], pires["profil"] = len(texte_visible(champ.value)), (champ.name, profil)
 
+    assert lignes_d_achat > 0, "la grille n'a rendu aucune ligne d'achat : le message n'est pas celui du bot"
+    assert pires["champ_brut"] <= LIMITE_CHAMP_EMBED, f"un champ fait {pires['champ_brut']} caractères"
     assert pires["blocs"] <= 10, f"{pires['blocs']} blocs dans un message"
     assert pires["bloc"] <= 6000, f"un bloc fait {pires['bloc']} caractères"
     assert pires["message"] <= 6000, f"un message fait {pires['message']} caractères"

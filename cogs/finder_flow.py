@@ -59,7 +59,10 @@ from typing import Mapping, Sequence
 
 import discord
 
-from config import COMMERCIAL_LINKS_PATH, IMAGES_CONFIG_PATH, MOUSE_DB_PATH, SESSION_TTL_SECONDS, VERSIONS_PATH
+from config import (CODES_PROMO_PATH, COMMERCIAL_LINKS_PATH, COMPTEURS_PATH, IMAGES_CONFIG_PATH, MOUSE_DB_PATH,
+                    SESSION_TTL_SECONDS, VERSIONS_PATH)
+from utils.achat import CodePromo, ligne_achat, load_codes, texte_visible
+from utils.compteurs import COMMENCES, RESULTATS, compter
 from utils.assets import load_image_urls
 from utils.catalog import CatalogError, load_catalog, load_commercial_links
 from utils.versions import Gamme, load_versions
@@ -536,7 +539,8 @@ def _components_text(mouse) -> str:
     return " · ".join(parts)
 
 
-def _slot_text(score: MouseScore, mode: BudgetMode | None = None, *, partial_hint: bool = False) -> str:
+def _slot_text(score: MouseScore, mode: BudgetMode | None = None, *, partial_hint: bool = False,
+               achat: str = "") -> str:
     """Une souris recommandée : nom · poids · prix · pourcentage · forme, sur une ligne.
 
     Le poids documenté et la forme de coque (« Symétrique » / « Ergonomique », tout à droite) sont
@@ -553,6 +557,9 @@ def _slot_text(score: MouseScore, mode: BudgetMode | None = None, *, partial_hin
     et 5 310 en 3e, re-mesuré le 2026-10-14 sur les 21 736 profils du banc ; la valeur d'origine,
     8 187 places sur la grille de 27 170, datait d'avant son dédoublonnage). Le marqueur ne touche ni
     le score ni le classement.
+
+    ``achat`` (2026-12-08) : la ligne « 🛒 Acheter sur … · 🏷️ code promo … » de ``utils/achat.py``,
+    écrite en dernier, juste sous la souris — les boutons du bas restaient sous cinq illustrations.
     """
     mouse = score.mouse
     parts = [f"**{mouse.label}**"]
@@ -568,13 +575,18 @@ def _slot_text(score: MouseScore, mode: BudgetMode | None = None, *, partial_hin
     if partial_hint and score.is_partial:
         parts.append(PARTIAL_HINT)   # score calculé sans les boutons : le dire (2026-10-13)
     line = " · ".join(parts)
-    if mode is not BudgetMode.PEU_IMPORTE_PRIX:
-        return line
-    small = f"-# 💰 {_price_text(score, verified_hint=True)} — sans effet sur ce classement"
-    components = _components_text(mouse)
-    if components:
-        small += f" · ⚙️ {components}"
-    return f"{line}\n{small}"
+    if mode is BudgetMode.PEU_IMPORTE_PRIX:
+        small = f"-# 💰 {_price_text(score, verified_hint=True)} — sans effet sur ce classement"
+        components = _components_text(mouse)
+        if components:
+            small += f" · ⚙️ {components}"
+        line = f"{line}\n{small}"
+    return f"{line}\n{achat}" if achat else line
+
+
+def _achat(score: MouseScore, links: Mapping[str, str] | None, codes: Mapping[str, CodePromo] | None) -> str:
+    """La ligne d'achat d'une souris affichée : "" sans lien fourni (jamais de lien inventé)."""
+    return ligne_achat((links or {}).get(score.mouse.id), codes or {})
 
 
 # ---------------------------------------------------------------------------
@@ -865,44 +877,51 @@ def _buttons_guide_embed(session: FinderSession, ideal: MouseScore | None = None
 EQUAL_INTRO = "-# Même note que le match idéal : elles iront aussi bien à votre main, choisissez au prix ou au goût."
 
 
-def _equal_block(selection: Selection, mode: BudgetMode | None) -> tuple[list[MouseScore], str]:
+def _equal_block(selection: Selection, mode: BudgetMode | None, links: Mapping[str, str] | None = None,
+                 codes: Mapping[str, CodePromo] | None = None) -> tuple[list[MouseScore], str]:
     """Bloc « 🟰 Au même pourcentage » (2026-11-18) : les autres souris aussi bien notées que le match
-    idéal, une par ligne, au format des trois places — et la liste exacte des souris écrites, pour que
-    les boutons d'achat suivent le texte. Vide quand il n'y en a aucune."""
+    idéal, au format des trois places (ligne d'achat comprise) — et la liste exacte des souris écrites,
+    pour que les boutons d'achat suivent le texte. Vide quand il n'y en a aucune."""
     listed, others = equal_choices(selection)
     if not listed:
         return [], ""
     listed = list(listed)
     while True:
-        lines = [EQUAL_INTRO] + [_slot_text(score, mode, partial_hint=True) for score in listed]
+        lines = [EQUAL_INTRO] + [_slot_text(score, mode, partial_hint=True, achat=_achat(score, links, codes))
+                                 for score in listed]
         if others:
             lines.append(f"-# Et {others} autre{'s' if others > 1 else ''} au même pourcentage.")
         text = "\n".join(lines)
-        # Lecture sur téléphone (2026-12-08) : un champ reste sous 700 caractères. En mode « Peu importe le
-        # prix », chaque souris prend deux lignes et trois souris pouvaient dépasser (704) : la dernière
-        # passe alors dans « Et N autres », jamais coupée au milieu.
-        if len(text) <= EQUAL_FIELD_MAX or len(listed) == 1:
-            return listed, text[:1024]
+        # Lecture sur téléphone (2026-12-08) : un champ reste sous 700 caractères LUS (l'adresse d'un lien
+        # masqué ne s'affiche pas) et sous les 1 024 caractères d'un champ Discord, adresses comprises. Au-delà,
+        # la dernière souris passe dans « Et N autres », jamais coupée au milieu.
+        if (len(texte_visible(text)) <= EQUAL_FIELD_MAX and len(text) <= FIELD_VALUE_MAX) or len(listed) == 1:
+            return listed, text[:FIELD_VALUE_MAX]
         listed.pop()
         others += 1
 
 
-def _equal_text(selection: Selection, mode: BudgetMode | None) -> str:
-    return _equal_block(selection, mode)[1]
+def _equal_text(selection: Selection, mode: BudgetMode | None, links: Mapping[str, str] | None = None,
+                codes: Mapping[str, CodePromo] | None = None) -> str:
+    return _equal_block(selection, mode, links, codes)[1]
 
 
-EQUAL_FIELD_MAX = 700   # même plafond « lecture mobile » que les autres champs du résultat
+EQUAL_FIELD_MAX = 700   # même plafond « lecture mobile » que les autres champs du résultat (texte lu)
+FIELD_VALUE_MAX = 1024  # limite Discord d'un champ, adresses des liens masqués comprises
 
 
 def results_embeds(session: FinderSession, selection: Selection,
-                   versions: Mapping[str, Gamme] | None = None) -> list[discord.Embed]:
+                   versions: Mapping[str, Gamme] | None = None, *,
+                   links: Mapping[str, str] | None = None,
+                   codes: Mapping[str, CodePromo] | None = None) -> list[discord.Embed]:
     """Résultat en un seul message, jamais en onglet : la recommandation, puis l'explication plus bas.
 
     Bloc 1 — **la recommandation** : la ligne du parcours, puis le match idéal, l'alternative et, si
     elle existe, l'économie (nom · prix · pourcentage du maximum théorique). Sous le match idéal, le
     bloc « 🟰 Au même pourcentage » liste jusqu'à trois autres souris aussi bien notées (2026-11-18).
     Rien d'autre à l'écran :
-    ni score, ni badge, ni terme technique, ni image.
+    ni score, ni badge, ni terme technique, ni image. Sous chaque souris, sa ligne d'achat (2026-12-08,
+    ``links`` et ``codes``) : « 🛒 Acheter sur … », et le code promo de la boutique s'il en a un.
 
     Puis les blocs de compréhension, du plus particulier au plus général : pourquoi ce choix (le score,
     la souris en clair, le rôle de la gamme), puis, dans l'ordre de l'outil de référence, les repères
@@ -936,17 +955,20 @@ def results_embeds(session: FinderSession, selection: Selection,
         main.set_footer(text=SCORE_DISCLAIMER)
         return [main]
 
-    main.add_field(name="🥇 Le match idéal", value=_slot_text(ideal, session.budget_mode), inline=False)
-    equal = _equal_text(selection, session.budget_mode)
+    main.add_field(name="🥇 Le match idéal",
+                   value=_slot_text(ideal, session.budget_mode, achat=_achat(ideal, links, codes)), inline=False)
+    equal = _equal_text(selection, session.budget_mode, links, codes)
     if equal:
         main.add_field(name=EQUAL_TITLE, value=equal, inline=False)
     if alternative is not None:
         main.add_field(name=alternative_slot_title(alternative, ideal, selection.reference_score,
                                                   mode_tolerance(selection.mode)),
-                       value=_slot_text(alternative, session.budget_mode, partial_hint=True), inline=False)
+                       value=_slot_text(alternative, session.budget_mode, partial_hint=True,
+                                        achat=_achat(alternative, links, codes)), inline=False)
     if economy is not None:
         main.add_field(name=third_slot_title(economy, ideal, alternative, selection.reference_score),
-                       value=_slot_text(economy, session.budget_mode, partial_hint=True), inline=False)
+                       value=_slot_text(economy, session.budget_mode, partial_hint=True,
+                                        achat=_achat(economy, links, codes)), inline=False)
 
     if session.grip is None or not session.has_measures:
         # Parcours incomplet : rien à expliquer, et surtout aucune valeur inventée — et donc aucun
@@ -1163,6 +1185,7 @@ class StartView(FinderView):
             # il n'y en a jamais deux vivants (vérifié par
             # tests/test_flow.py::test_deux_appuis_sur_le_panneau_ne_laissent_qu_un_parcours_vivant).
             return
+        compter(COMPTEURS_PATH, COMMENCES)   # compteur anonyme du jour (2026-12-08) : rien sur le membre
 
 
 # ---------------------------------------------------------------------------
@@ -1421,13 +1444,18 @@ async def _show_results(interaction: discord.Interaction, session: FinderSession
         )
         return
     links = load_commercial_links(COMMERCIAL_LINKS_PATH)
-    embeds = results_embeds(session, selection, load_versions(VERSIONS_PATH))
+    codes = load_codes(CODES_PROMO_PATH)
+    embeds = results_embeds(session, selection, load_versions(VERSIONS_PATH), links=links, codes=codes)
     # Les boutons d'achat suivent EXACTEMENT les souris affichées (match idéal, alternative,
     # économie). Avant, ils suivaient les deux premiers du classement interne — qui ne sont pas
     # toujours les souris montrées : le membre voyait une souris sans bouton, et un bouton pour une
     # souris absente du message.
     displayed = [score for score in result_slots(selection) if score is not None]
-    displayed += _equal_block(selection, session.budget_mode)[0]   # boutons du bloc « au même pourcentage »
+    displayed += _equal_block(selection, session.budget_mode, links, codes)[0]   # bloc « au même pourcentage »
+    if not session.finished:
+        # Compteur anonyme (2026-12-08) : un résultat de plus aujourd'hui, et la souris en tête — rien sur
+        # le membre. Un clic rejoué par Discord (parcours déjà terminé) n'est pas recompté.
+        compter(COMPTEURS_PATH, RESULTATS, displayed[0].mouse.id if displayed else None)
     # Minimisation : le parcours est TERMINÉ (ses réponses sont retirées du fichier d'état) ; il
     # reste quelques minutes en mémoire pour qu'un clic rejoué par Discord reçoive le même résultat
     # au lieu du message « ce parcours n'est plus actif ».

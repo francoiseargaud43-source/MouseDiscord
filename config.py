@@ -19,6 +19,7 @@ ASSETS_DIR = ROOT_DIR / "assets"
 MOUSE_DB_PATH = DATA_DIR / "mouse_db.json"
 COMMERCIAL_LINKS_PATH = DATA_DIR / "commercial_links.json"
 VERSIONS_PATH = DATA_DIR / "versions.json"   # versions d'une même souris (2026-11-12)
+CODES_PROMO_PATH = DATA_DIR / "codes_promo.json"   # codes promo affiliés, par boutique (2026-12-08)
 IMAGES_CONFIG_PATH = ASSETS_DIR / "images.json"
 
 load_dotenv(ENV_FILE)  # chemin explicite : ne dépend pas du répertoire courant
@@ -33,6 +34,9 @@ FINDER_STATE_PATH = ROOT_DIR / "state" / "finder_message.json"
 # Mémoire locale des parcours EN COURS (ignorée par Git) : elle permet à un questionnaire commencé
 # de survivre à un redémarrage du bot. Les réponses d'un parcours terminé n'y sont jamais écrites.
 SESSION_STATE_PATH = ROOT_DIR / "state" / "sessions.json"
+# Compteurs anonymes d'usage (2026-12-08) : totaux par jour seulement — tests commencés, résultats,
+# match idéal — sans identifiant ni réponse de membre (utils/compteurs.py). Ignoré par Git.
+COMPTEURS_PATH = ROOT_DIR / "state" / "compteurs.json"
 
 
 class ConfigError(ValueError):

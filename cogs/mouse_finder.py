@@ -15,8 +15,10 @@ from pathlib import Path
 import discord
 from discord.ext import commands
 
-from config import FINDER_CHANNEL_ID, FINDER_STATE_PATH, LOCK_FINDER_CHANNEL
+from config import COMPTEURS_PATH, FINDER_CHANNEL_ID, FINDER_STATE_PATH, LOCK_FINDER_CHANNEL, MOUSE_DB_PATH
 from cogs.finder_flow import StartView, banner_embed
+from utils.catalog import CatalogError, load_catalog
+from utils.compteurs import resume
 
 log = logging.getLogger(__name__)
 
@@ -51,9 +53,11 @@ def save_state(path: Path, channel_id: int, message_id: int) -> None:
 
 
 class MouseFinderCog(commands.Cog, name="Mouse Finder"):
-    def __init__(self, bot: commands.Bot, state_path: Path = FINDER_STATE_PATH) -> None:
+    def __init__(self, bot: commands.Bot, state_path: Path = FINDER_STATE_PATH,
+                 compteurs_path: Path = COMPTEURS_PATH) -> None:
         self.bot = bot
         self.state_path = Path(state_path)
+        self.compteurs_path = Path(compteurs_path)
 
     def _target_channel(self, ctx: commands.Context, explicit: discord.TextChannel | None):
         if explicit is not None:
@@ -132,6 +136,29 @@ class MouseFinderCog(commands.Cog, name="Mouse Finder"):
         else:
             log.exception("Erreur dans !setup_finder", exc_info=error)
             await ctx.send("⚠️ Erreur inattendue lors de la publication du message.")
+
+
+    @commands.command(name="stats_finder")
+    @commands.guild_only()
+    @commands.has_permissions(manage_guild=True)
+    async def stats_finder(self, ctx: commands.Context) -> None:
+        """Compteurs anonymes d'usage (2026-12-08) : tests commencés et terminés, souris le plus souvent en
+        tête. Totaux par jour seulement — aucun membre, aucune réponse (``utils/compteurs.py``)."""
+        try:
+            noms = {mouse.id: mouse.label for mouse in load_catalog(MOUSE_DB_PATH)}
+        except (CatalogError, OSError, ValueError):
+            noms = {}             # sans catalogue lisible, les identifiants suffisent
+        await ctx.send(resume(self.compteurs_path, noms))
+
+    @stats_finder.error
+    async def stats_finder_error(self, ctx: commands.Context, error: commands.CommandError) -> None:
+        if isinstance(error, commands.MissingPermissions):
+            await ctx.send("⛔ Cette commande est réservée aux membres ayant la permission « Gérer le serveur ».")
+        elif isinstance(error, commands.NoPrivateMessage):
+            await ctx.send("❌ Cette commande doit être utilisée sur un serveur.")
+        else:
+            log.exception("Erreur dans !stats_finder", exc_info=error)
+            await ctx.send("⚠️ Erreur inattendue en lisant les compteurs.")
 
 
 async def setup(bot: commands.Bot) -> None:

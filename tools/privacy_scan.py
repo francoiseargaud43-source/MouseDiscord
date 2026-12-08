@@ -42,7 +42,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 SCANNED_FILES = ("bot.py", "config.py", "cogs/finder_flow.py", "cogs/mouse_finder.py", "cogs/__init__.py",
                  "utils/session.py", "utils/assets.py", "utils/catalog.py", "utils/validation.py", "utils/versions.py",
-                 "utils/matcher.py", "utils/selection.py", "utils/slots.py", "utils/models.py")
+                 "utils/matcher.py", "utils/selection.py", "utils/slots.py", "utils/models.py", "utils/achat.py",
+                 "utils/compteurs.py")
 
 SEND_METHODS_REQUIRING_EPHEMERAL = frozenset({"send_message", "defer"})   # R1
 EDIT_METHODS = frozenset({"edit_message", "edit_original_response", "edit"})  # R4
@@ -61,7 +62,9 @@ EDIT_ALLOWED_FUNCTIONS = {
 }
 # Fonctions autorisées à publier : commande d'administration et panneau public, jamais de données individuelles.
 PUBLIC_ALLOWLIST = {
-    "cogs/mouse_finder.py": {"setup_finder", "setup_finder_error", "_edit_existing"},
+    # ``stats_finder`` (2026-12-08) : des totaux par jour, sans aucun identifiant ni réponse de membre.
+    "cogs/mouse_finder.py": {"setup_finder", "setup_finder_error", "_edit_existing", "stats_finder",
+                             "stats_finder_error"},
 }
 
 
