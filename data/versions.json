@@ -2,12 +2,12 @@
   "_lisez_moi": "Versions d'une même souris (même coque, autres composants), affichées sous le résultat (utils/versions.py). Relevé du 2026-11-12 sur les fiches officielles ATK, page France (https://www.atk.store/en-fr/products/<handle>?country=FR) : prix en euros tels qu'affichés par la boutique (elle encaisse en dollars, au taux qu'elle affiche), aucune conversion faite ici. Autonomie : heures à 1000 Hz du comparateur officiel ATK (« Product Finder & Comparison »). Une valeur absente de la fiche reste absente. « resultat » marque la version décrite par la fiche du catalogue. Une version épuisée a « dispo » à false et n'est pas proposée. Pulsar (prix réellement en euros) et Scyrox (dollars, euros affichés par la boutique) : docs/audit/VERSIONS_PULSAR_SCYROX_2026-11-12.csv, même relevé. Fabriqué par tools/fabriquer_versions.py.",
   "_affiliation": "Programme ATK (GoAffPro) : « When people visit the store using your link, you get commissions on everything they buy » — la commission vaut quelle que soit la version achetée ; chaque lien porte quand même ?ref=aze. Pulsar (« Commissions of up to 5% on the sale of all products », cookie de 30 jours) et Scyrox (« 5% commission on each referral », cookie de 30 jours) : pages publiques des programmes, relevées le 2026-11-12.",
   "atk_f1_ultimate": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-blazing-sky-f1-v3-series-esports-wireless-mouse?country=FR",
     "versions": [
       {
         "nom": "Ultimate+",
-        "prix_eur": 57.1,
+        "prix_eur": 61.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-f1-v3-series-esports-wireless-mouse?country=FR&ref=aze&variant=48175399370970",
         "capteur": "PAW3955 Master",
@@ -20,7 +20,7 @@
       },
       {
         "nom": "Ultimate+ (Frosted Edition)",
-        "prix_eur": 61.49,
+        "prix_eur": 65.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-f1-v3-series-esports-wireless-mouse?country=FR&ref=aze&variant=67575704092890",
         "capteur": "PAW3955 Master",
@@ -32,7 +32,7 @@
       },
       {
         "nom": "Extreme+",
-        "prix_eur": 79.07,
+        "prix_eur": 93.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-f1-v3-series-esports-wireless-mouse?country=FR&ref=aze&variant=48638230429914",
         "capteur": "PAW3955 Master",
@@ -45,12 +45,12 @@
     ]
   },
   "atk_x1_ultra_max": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-blazing-sky-x1-v2-series-esports-wireless-mouse?country=FR",
     "versions": [
       {
         "nom": "Ultra Max 2.0",
-        "prix_eur": 39.53,
+        "prix_eur": 42.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-x1-v2-series-esports-wireless-mouse?country=FR&ref=aze&variant=47058382782682",
         "capteur": "PAW3950 Ultra",
@@ -63,7 +63,7 @@
       },
       {
         "nom": "Ultimate 2.0",
-        "prix_eur": 52.71,
+        "prix_eur": 61.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-x1-v2-series-esports-wireless-mouse?country=FR&ref=aze&variant=47058382848218",
         "capteur": "PAW3950 Ultra",
@@ -75,7 +75,7 @@
       },
       {
         "nom": "Ultimate 2.0+",
-        "prix_eur": 57.1,
+        "prix_eur": 65.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-x1-v2-series-esports-wireless-mouse?country=FR&ref=aze&variant=48252639641818",
         "capteur": "PAW3955 Master",
@@ -87,7 +87,7 @@
       },
       {
         "nom": "Extreme 2.0",
-        "prix_eur": 70.28,
+        "prix_eur": 84.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-x1-v2-series-esports-wireless-mouse?country=FR&ref=aze&variant=47058383012058",
         "capteur": "PAW3950 Ultra",
@@ -99,7 +99,7 @@
       },
       {
         "nom": "Extreme 2.0+",
-        "prix_eur": 79.07,
+        "prix_eur": 93.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-x1-v2-series-esports-wireless-mouse?country=FR&ref=aze&variant=48252639772890",
         "capteur": "PAW3955 Master",
@@ -111,7 +111,7 @@
       },
       {
         "nom": "Air+",
-        "prix_eur": 57.1,
+        "prix_eur": 70.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-x1-v2-series-esports-wireless-mouse?country=FR&ref=aze&variant=47915601232090",
         "capteur": "PAW3955 Master",
@@ -124,12 +124,12 @@
     ]
   },
   "atk_z1_ultra": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-blazing-sky-z1-v2-gaming-wireless-mouse?country=FR",
     "versions": [
       {
         "nom": "Ultimate",
-        "prix_eur": 52.71,
+        "prix_eur": 75.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-z1-v2-gaming-wireless-mouse?country=FR&ref=aze&variant=47222052290778",
         "capteur": "PAW3950 Ultra",
@@ -142,7 +142,7 @@
       },
       {
         "nom": "Ultimate+",
-        "prix_eur": 57.1,
+        "prix_eur": 84.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-z1-v2-gaming-wireless-mouse?country=FR&ref=aze&variant=48228324114650",
         "capteur": "PAW3955 Master",
@@ -155,12 +155,12 @@
     ]
   },
   "atk_u2_v2_ultimate": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-v2-superlight-wireless-gaming-mouse?country=FR",
     "versions": [
       {
         "nom": "Ultimate",
-        "prix_eur": 52.71,
+        "prix_eur": 75.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-v2-superlight-wireless-gaming-mouse?country=FR&ref=aze&variant=47201864974554",
         "capteur": "PAW3950 Ultra",
@@ -173,7 +173,7 @@
       },
       {
         "nom": "Ultimate+",
-        "prix_eur": 65.89,
+        "prix_eur": 70.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-v2-superlight-wireless-gaming-mouse?country=FR&ref=aze&variant=68048755163354",
         "hz": 8000,
@@ -185,14 +185,14 @@
     ]
   },
   "atk_u2_v2_mini": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-v2-superlight-wireless-gaming-mouse?country=FR",
     "versions": [
       {
         "nom": "Mini",
-        "prix_eur": 52.71,
+        "prix_eur": 75.95,
         "dispo": true,
-        "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-v2-superlight-wireless-gaming-mouse?country=FR&ref=aze&variant=47204034150618",
+        "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-v2-superlight-wireless-gaming-mouse?country=FR&ref=aze&variant=47204034183386",
         "capteur": "PAW3950 Ultra",
         "hz": 8000,
         "poids_g": 39.0,
@@ -203,7 +203,7 @@
       },
       {
         "nom": "Mini+",
-        "prix_eur": 65.89,
+        "prix_eur": 70.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-v2-superlight-wireless-gaming-mouse?country=FR&ref=aze&variant=68048755294426",
         "capteur": "PAW3955 Master",
@@ -216,14 +216,14 @@
     ]
   },
   "atk_zero": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-blazing-sky-zero-ultralight-wireless-gaming-mouse?country=FR",
     "versions": [
       {
         "nom": "ZERO",
-        "prix_eur": 48.31,
+        "prix_eur": 56.95,
         "dispo": true,
-        "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-zero-ultralight-wireless-gaming-mouse?country=FR&ref=aze&variant=47655307804890",
+        "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-zero-ultralight-wireless-gaming-mouse?country=FR&ref=aze&variant=47655307968730",
         "capteur": "PAW3950 Ultra",
         "hz": 8000,
         "poids_g": 39.0,
@@ -234,7 +234,7 @@
       },
       {
         "nom": "ZERO+",
-        "prix_eur": 61.49,
+        "prix_eur": 75.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-zero-ultralight-wireless-gaming-mouse?country=FR&ref=aze&variant=48301857636570",
         "capteur": "PAW3955 Master",
@@ -246,7 +246,7 @@
       },
       {
         "nom": "ZERO Extreme",
-        "prix_eur": 79.07,
+        "prix_eur": 93.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-zero-ultralight-wireless-gaming-mouse?country=FR&ref=aze&variant=47655308493018",
         "capteur": "PAW3950 Ultra",
@@ -258,7 +258,7 @@
       },
       {
         "nom": "ZERO Extreme+",
-        "prix_eur": 87.86,
+        "prix_eur": 103.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-zero-ultralight-wireless-gaming-mouse?country=FR&ref=aze&variant=48301857702106",
         "capteur": "PAW3955 Master",
@@ -271,12 +271,12 @@
     ]
   },
   "atk_ghost_ultimate": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR",
     "versions": [
       {
         "nom": "Ultimate",
-        "prix_eur": 65.89,
+        "prix_eur": 70.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR&ref=aze&variant=47320425595098",
         "capteur": "PAW3950 Ultra",
@@ -289,7 +289,7 @@
       },
       {
         "nom": "Ultimate+",
-        "prix_eur": 74.67,
+        "prix_eur": 79.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR&ref=aze&variant=48274437570778",
         "capteur": "PAW3955 Master",
@@ -301,7 +301,7 @@
       },
       {
         "nom": "Extreme",
-        "prix_eur": 83.46,
+        "prix_eur": 89.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR&ref=aze&variant=47320425627866",
         "capteur": "PAW3950 Ultra",
@@ -313,7 +313,7 @@
       },
       {
         "nom": "Extreme+",
-        "prix_eur": 92.25,
+        "prix_eur": 98.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR&ref=aze&variant=48274437669082",
         "capteur": "PAW3955 Master",
@@ -326,12 +326,12 @@
     ]
   },
   "atk_ghost_extreme": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR",
     "versions": [
       {
         "nom": "Ultimate",
-        "prix_eur": 65.89,
+        "prix_eur": 70.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR&ref=aze&variant=47320425595098",
         "capteur": "PAW3950 Ultra",
@@ -343,7 +343,7 @@
       },
       {
         "nom": "Ultimate+",
-        "prix_eur": 74.67,
+        "prix_eur": 79.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR&ref=aze&variant=48274437570778",
         "capteur": "PAW3955 Master",
@@ -355,7 +355,7 @@
       },
       {
         "nom": "Extreme",
-        "prix_eur": 83.46,
+        "prix_eur": 89.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR&ref=aze&variant=47320425627866",
         "capteur": "PAW3950 Ultra",
@@ -368,7 +368,7 @@
       },
       {
         "nom": "Extreme+",
-        "prix_eur": 92.25,
+        "prix_eur": 98.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-blazing-sky-ghost-hollow-carbon-fiber-wireless-gaming-mouse?country=FR&ref=aze&variant=48274437669082",
         "capteur": "PAW3955 Master",
@@ -381,12 +381,12 @@
     ]
   },
   "atk_a9_ultimate": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR",
     "versions": [
       {
         "nom": "Ultra Max 2.0",
-        "prix_eur": 39.53,
+        "prix_eur": 42.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=46878654136538",
         "capteur": "PAW3950 Ultra",
@@ -398,7 +398,7 @@
       },
       {
         "nom": "Ultimate",
-        "prix_eur": 52.71,
+        "prix_eur": 61.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=46878654005466",
         "capteur": "PAW3950 Ultra",
@@ -411,7 +411,7 @@
       },
       {
         "nom": "Ultimate+",
-        "prix_eur": 61.49,
+        "prix_eur": 75.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=47895182311642",
         "capteur": "PAW3955 Master",
@@ -423,7 +423,7 @@
       },
       {
         "nom": "Ultimate+ (Magnetic Charging)",
-        "prix_eur": 65.89,
+        "prix_eur": 79.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=48638057414874",
         "capteur": "PAW3955 Master",
@@ -438,7 +438,7 @@
       },
       {
         "nom": "Air",
-        "prix_eur": 52.71,
+        "prix_eur": 61.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=47193565364442",
         "capteur": "PAW3950 Ultra",
@@ -450,7 +450,7 @@
       },
       {
         "nom": "Air+",
-        "prix_eur": 61.49,
+        "prix_eur": 75.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=47895180574938",
         "capteur": "PAW3955 Master",
@@ -463,12 +463,12 @@
     ]
   },
   "atk_a9_air": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR",
     "versions": [
       {
         "nom": "Ultra Max 2.0",
-        "prix_eur": 39.53,
+        "prix_eur": 42.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=46878654136538",
         "capteur": "PAW3950 Ultra",
@@ -480,7 +480,7 @@
       },
       {
         "nom": "Ultimate",
-        "prix_eur": 52.71,
+        "prix_eur": 61.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=46878654005466",
         "capteur": "PAW3950 Ultra",
@@ -492,7 +492,7 @@
       },
       {
         "nom": "Ultimate+",
-        "prix_eur": 61.49,
+        "prix_eur": 75.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=47895182311642",
         "capteur": "PAW3955 Master",
@@ -504,7 +504,7 @@
       },
       {
         "nom": "Ultimate+ (Magnetic Charging)",
-        "prix_eur": 65.89,
+        "prix_eur": 79.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=48638057414874",
         "capteur": "PAW3955 Master",
@@ -519,7 +519,7 @@
       },
       {
         "nom": "Air",
-        "prix_eur": 52.71,
+        "prix_eur": 61.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=47193565364442",
         "capteur": "PAW3950 Ultra",
@@ -532,7 +532,7 @@
       },
       {
         "nom": "Air+",
-        "prix_eur": 61.49,
+        "prix_eur": 75.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=47895180574938",
         "capteur": "PAW3955 Master",
@@ -545,12 +545,12 @@
     ]
   },
   "atk_a9_mini": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "page": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR",
     "versions": [
       {
         "nom": "Mini",
-        "prix_eur": 52.71,
+        "prix_eur": 61.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=47852235718874",
         "capteur": "PAW3950 Ultra",
@@ -563,7 +563,7 @@
       },
       {
         "nom": "Mini+",
-        "prix_eur": 61.49,
+        "prix_eur": 75.95,
         "dispo": true,
         "lien": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?country=FR&ref=aze&variant=47852235784410",
         "capteur": "PAW3955 Master",
@@ -655,7 +655,7 @@
     ]
   },
   "pulsar_zywoo_chosen_gen3_medium": {
-    "releve": "2026-11-12",
+    "releve": "2026-12-08",
     "versions": [
       {
         "nom": "Noir",
@@ -669,7 +669,7 @@
       {
         "nom": "Jaune",
         "prix_eur": 159.99,
-        "dispo": true,
+        "dispo": false,
         "lien": "https://eu.pulsar.gg/products/zywoo-the-chosen-mouse-gen-3?variant=55737285738825&ref=AZE",
         "capteur": "XS-2",
         "poids_g": 62.0,

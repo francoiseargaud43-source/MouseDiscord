@@ -865,16 +865,33 @@ def _buttons_guide_embed(session: FinderSession, ideal: MouseScore | None = None
 EQUAL_INTRO = "-# Même note que le match idéal : elles iront aussi bien à votre main, choisissez au prix ou au goût."
 
 
-def _equal_text(selection: Selection, mode: BudgetMode | None) -> str:
+def _equal_block(selection: Selection, mode: BudgetMode | None) -> tuple[list[MouseScore], str]:
     """Bloc « 🟰 Au même pourcentage » (2026-11-18) : les autres souris aussi bien notées que le match
-    idéal, une par ligne, au format des trois places. Vide quand il n'y en a aucune."""
+    idéal, une par ligne, au format des trois places — et la liste exacte des souris écrites, pour que
+    les boutons d'achat suivent le texte. Vide quand il n'y en a aucune."""
     listed, others = equal_choices(selection)
     if not listed:
-        return ""
-    lines = [EQUAL_INTRO] + [_slot_text(score, mode, partial_hint=True) for score in listed]
-    if others:
-        lines.append(f"-# Et {others} autre{'s' if others > 1 else ''} au même pourcentage.")
-    return "\n".join(lines)[:1024]
+        return [], ""
+    listed = list(listed)
+    while True:
+        lines = [EQUAL_INTRO] + [_slot_text(score, mode, partial_hint=True) for score in listed]
+        if others:
+            lines.append(f"-# Et {others} autre{'s' if others > 1 else ''} au même pourcentage.")
+        text = "\n".join(lines)
+        # Lecture sur téléphone (2026-12-08) : un champ reste sous 700 caractères. En mode « Peu importe le
+        # prix », chaque souris prend deux lignes et trois souris pouvaient dépasser (704) : la dernière
+        # passe alors dans « Et N autres », jamais coupée au milieu.
+        if len(text) <= EQUAL_FIELD_MAX or len(listed) == 1:
+            return listed, text[:1024]
+        listed.pop()
+        others += 1
+
+
+def _equal_text(selection: Selection, mode: BudgetMode | None) -> str:
+    return _equal_block(selection, mode)[1]
+
+
+EQUAL_FIELD_MAX = 700   # même plafond « lecture mobile » que les autres champs du résultat
 
 
 def results_embeds(session: FinderSession, selection: Selection,
@@ -1049,7 +1066,9 @@ def compute_selection(session: FinderSession) -> Selection:
     """Lecture à chaud du catalogue (les données ne sont jamais mises en cache)."""
     if session.grip is None or not session.has_measures:
         raise ValueError("Parcours incomplet : la prise et les mesures de la main sont nécessaires.")
-    mice = load_catalog(MOUSE_DB_PATH)
+    # Une souris épuisée partout (« en_stock » à false, relevé des boutiques) n'est jamais proposée :
+    # son bouton d'achat ouvrirait une page « épuisé » (2026-12-08).
+    mice = [mouse for mouse in load_catalog(MOUSE_DB_PATH) if mouse.en_stock]
     hand = HandMeasure(session.hand_length_mm, session.hand_width_mm)
     scores = [
         evaluate_mouse(mouse, hand, session.grip, session.budget_mode, session.max_budget_eur,
@@ -1408,7 +1427,7 @@ async def _show_results(interaction: discord.Interaction, session: FinderSession
     # toujours les souris montrées : le membre voyait une souris sans bouton, et un bouton pour une
     # souris absente du message.
     displayed = [score for score in result_slots(selection) if score is not None]
-    displayed += list(equal_choices(selection)[0])     # boutons d'achat du bloc « au même pourcentage »
+    displayed += _equal_block(selection, session.budget_mode)[0]   # boutons du bloc « au même pourcentage »
     # Minimisation : le parcours est TERMINÉ (ses réponses sont retirées du fichier d'état) ; il
     # reste quelques minutes en mémoire pour qu'un clic rejoué par Discord reçoive le même résultat
     # au lieu du message « ce parcours n'est plus actif ».

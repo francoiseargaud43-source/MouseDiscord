@@ -474,6 +474,9 @@ MouseDiscord/
 │   │                         #   orphelins ; `--purge` nettoie — le banc refuse de mesurer sans ce contrôle)
 │   ├── check_links.py        # Chaque lien d'achat ouvre-t-il le modèle ET le prix publiés ? (réseau requis)
 │   │                         #   code 0 cohérent · 1 écart · 2 rien n'a pu être vérifié (réseau bloqué)
+│   ├── releve_boutiques.py   # Prix en euros ET stock de chaque lien (réseau requis) ; --appliquer met les prix
+│   │                         #   à jour, passe un lien épuisé sur une couleur en stock au même prix et retire
+│   │                         #   des résultats une souris épuisée dans toutes ses couleurs (« en_stock »: false)
 │   ├── build_mouse_db.py     # Génère le catalogue v2 à partir des données sourcées
 │   ├── build_ai_bundle.py    # Prépare le pack (prompt + règles + catalogue) pour une IA de recherche
 │   ├── measure_grip_width.py # Largeur de prise en mm depuis une capture vue de dessus (méthode Oblivity)
@@ -541,6 +544,8 @@ python tools/campagne_boutons.py analyser docs/campagne_boutons/releve_2026-10-1
 python tools/campagne_boutons.py sensibilite   # ce que les hauteurs de boutons inconnues peuvent encore changer
 python tools/measure_grip_width.py IMG --length 118.2   # largeur au capteur (méthode Oblivity)
 python tools/build_mouse_db.py       # traçabilité du premier relevé — refuse d'écraser le catalogue réel
+python tools/releve_boutiques.py     # prix en euros et stock de chaque lien (rapport seulement, réseau requis)
+python tools/releve_boutiques.py --appliquer --csv docs/audit/RELEVE_BOUTIQUES_2026-12-08.csv   # relevé du 2026-12-08
 ```
 
 - `tests/test_matcher.py` : plages cibles, points pour 180 × 90 mm en Palm (non-régression), bornes strictes, largeur mesurée vs estimée, statuts `scored` / `pending` / `excluded`, budget personnalisé.
@@ -618,7 +623,7 @@ python tools/build_mouse_db.py       # traçabilité du premier relevé — refu
 - `tests/test_setup_command.py` : publication, édition sans doublon, message supprimé, autre salon, fichier d'état corrompu.
 - `tests/test_versions.py` : **les versions d'une même souris** (`data/versions.json`, 2026-11-12) — une version épuisée, sans prix en euros ou sans paramètre d'affiliation n'est jamais proposée ; la version « du résultat » est celle que le bouton d'achat ouvre, au prix du catalogue ; le bloc « 🧩 Plusieurs versions » tient dans les limites Discord.
 - `tests/test_meme_pourcentage.py` : **les souris au même pourcentage** (2026-11-18) — le bloc « 🟰 Au même pourcentage » liste sous le match idéal jusqu'à trois autres souris aussi bien notées, une par coque, avec leur bouton d'achat ; à pourcentage égal, le meilleur capteur passe devant, puis le MCU, puis les switchs, puis la moins chère, chaque gamme gardant son critère de tête.
-- `tests/test_liens_achat.py` : **les 57 liens d'achat ouverts un par un** — le tableau §8.1 de
+- `tests/test_liens_achat.py` : **les 70 liens d'achat ouverts un par un** — le tableau §8.1 de
   `docs/VERIFICATION_LIENS_SPONSORISES_2026-10-11.md` est relu contre `data/commercial_links.json` (handle
   et variante figée) et `data/mouse_db.json` (prix publié), dans les deux sens ; une note qui annonce
   « la variante que le bouton ouvre » exige un lien qui la fige ; la **liste de travail**
@@ -629,6 +634,12 @@ python tools/build_mouse_db.py       # traçabilité du premier relevé — refu
   passages ; et `tools/check_links.py` est essayé hors
   réseau sur une fausse boutique (cohérent, variante disparue, prix changé, fiche en dollars, réseau
   bloqué) — c'est ce test qui a rattrapé le statut composé mal reconnu.
+- `tests/test_releve_boutiques.py` : **le relevé des prix et du stock** (`tools/releve_boutiques.py`, 2026-12-08),
+  essayé hors réseau sur une fausse boutique — une couleur épuisée n'est remplacée que par une autre couleur
+  de la même version (même modèle, même taille), en stock, au même prix et dans la même monnaie ; une
+  boutique en dollars n'est jamais convertie ; une souris épuisée dans toutes ses couleurs n'est plus
+  proposée (`"en_stock": false`) puis l'est de nouveau à son retour ; relancé sur des fichiers à jour,
+  l'outil ne change rien (code 0) et, sans réseau, il n'écrit rien (code 2).
 
 **Ce que les tests ne couvrent pas** : une vraie connexion Discord. Les vérifications suivantes doivent être faites à la main
 (voir `docs/audit/RAPPORT_FINAL.md`, §8 « Vérifications Discord manuelles (non exécutées) », le protocole `docs/audit/PROTOCOLE_DISCORD_CONFIDENTIALITE.md` et la liste de contrôle `docs/audit/ROBUSTESSE_2026-10-12.md` §4) : isolation des sessions entre deux utilisateurs,

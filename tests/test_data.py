@@ -175,7 +175,8 @@ def test_le_prix_de_l_a9_plus_est_celui_de_la_variante_ouverte_par_le_bouton(mic
     pas effacés, seulement plus publiés.
     """
     a9 = mice["atk_a9_plus"]
-    assert (a9.model, a9.price_eur, a9.price_status) == ("A9 Plus", 26.34, "verified")   # 27,95 € jusqu'au relevé du 2026-11-12
+    # 27,95 € jusqu'au relevé du 2026-11-12, 26,34 € ce jour-là, 28,95 € au relevé des boutiques du 2026-12-08.
+    assert (a9.model, a9.price_eur, a9.price_status) == ("A9 Plus", 28.95, "verified")
     liens = json.loads((ROOT / "data" / "commercial_links.json").read_text(encoding="utf-8"))
     assert liens["atk_a9_plus"].endswith("variant=46320046047450")   # la variante dont le prix est publié
     for montant in ("27,95", "45,00", "44,90"):
@@ -380,8 +381,14 @@ def test_light_versions_can_never_pass_their_cheaper_twin(mice):
 
     modes = (None, BudgetMode.ECONOMIQUE, BudgetMode.QUALITE_PRIX, BudgetMode.HAUT_DE_GAMME,
              BudgetMode.PEU_IMPORTE_PRIX, BudgetMode.CUSTOM)
+    epuisees = 0
     for allegee, jumelle in PAIRES_DOMINEES:
         a, b = mice[allegee], mice[jumelle]
+        if not (a.en_stock and b.en_stock):
+            # Une souris épuisée n'est jamais proposée (relevé des boutiques, 2026-12-08) : la question de
+            # savoir laquelle des deux passe devant ne se pose plus tant qu'elle n'est pas de retour.
+            epuisees += 1
+            continue
         assert a.shell_id and a.shell_id == b.shell_id, (allegee, a.shell_id, b.shell_id)
         for champ in CHAMPS_DE_SCORE:
             assert getattr(a, champ) == getattr(b, champ), (allegee, champ)
@@ -399,6 +406,7 @@ def test_light_versions_can_never_pass_their_cheaper_twin(mice):
                     vus += 1
                     assert ranked.index(jumelle) < ranked.index(allegee), (allegee, mode, grip, hand)
         assert vus > 0, f"aucun cas testé pour {allegee} : le contrôle serait vide"
+    assert len(PAIRES_DOMINEES) - epuisees >= 2, "trop peu de paires en stock : le contrôle ne prouve plus rien"
 
 
 def test_zero_button_height_measured_on_two_official_views(mice):
@@ -530,7 +538,7 @@ def test_bosse_des_xlite_et_prix_de_l_a9_mini_sont_sources(mice):
         # convient pas à une main de 180 mm), mais elle n'est plus mise en attente.
         assert not evaluate_mouse(mouse, HandMeasure(180, 90), Grip.PALM).is_pending, ident
     a9 = mice["atk_a9_mini"]
-    assert (a9.price_eur, a9.price_status) == (52.71, "verified")   # relevé du 2026-11-12
+    assert (a9.price_eur, a9.price_status) == (61.95, "verified")   # relevé des boutiques du 2026-12-08
     assert (a9.hump_position, a9.dimension_status) == ("Mid", "verified")
     assert any(s.url.startswith("https://www.atk.store/") and "price_eur" in s.fields for s in a9.sources)
     score = evaluate_mouse(a9, HandMeasure(180, 90), Grip.PALM)
@@ -572,11 +580,12 @@ def test_duckbill_price_matches_the_only_variant_on_sale(mice):
     de ce modèle.
     """
     duck = mice["atk_duckbill"]
-    assert (duck.price_eur, duck.price_status) == (79.07, "verified")   # relevé du 2026-11-12
+    assert (duck.price_eur, duck.price_status) == (122.95, "verified")   # relevé du 2026-12-08
     assert any(s.url.startswith("https://www.atk.store/") and "price_eur" in s.fields
                for s in duck.sources)
     assert "« Ultra / " in duck.price_note     # modèle unique : le prix est celui de ce modèle
-    assert "2026-11-12" in duck.price_note      # la date du relevé qui fait foi est écrite
+    assert "2026-12-08" in duck.price_note      # la date du relevé qui fait foi est écrite
+    assert "79,07" in duck.price_note           # le relevé précédent (2026-11-12) reste lisible
     assert "81,95" in duck.price_note           # l'oscillation reste expliquée, pas effacée
     assert "82,95" in duck.price_note           # les relevés précédents restent lisibles
 
@@ -612,7 +621,7 @@ def test_ghost_prices_are_read_variant_by_variant(mice):
     remplacer par le minimum de la famille (68,95 €) ou par son maximum (95,95 €).
     """
     ultimate, extreme = mice["atk_ghost_ultimate"], mice["atk_ghost_extreme"]
-    assert (ultimate.price_eur, extreme.price_eur) == (65.89, 83.46)   # relevé du 2026-11-12
+    assert (ultimate.price_eur, extreme.price_eur) == (70.95, 89.95)   # relevé du 2026-12-08
     assert extreme.price_eur > ultimate.price_eur
     for mouse, variante in ((ultimate, "Ultimate"), (extreme, "Extreme")):
         assert mouse.price_status == "verified", mouse.id
@@ -1538,12 +1547,13 @@ def test_le_prix_de_l_a9_ultimate_est_celui_de_sa_variante(mice):
     gèle le prix, la provenance et la variante.
     """
     a9 = mice["atk_a9_ultimate"]
-    assert (a9.price_eur, a9.price_status) == (52.71, "verified")   # relevé du 2026-11-12
+    assert (a9.price_eur, a9.price_status) == (61.95, "verified")   # relevé du 2026-12-08
     assert "« Ultimate / Black »" in a9.price_note
     assert "59,95" in a9.price_note                                 # l'ancien relevé reste écrit
     source = [s for s in a9.sources if "46878654005466" in s.url]
-    assert len(source) == 2, "la variante figée par le bouton doit être citée par une source datée"
-    assert "price_eur" in source[-1].fields and source[-1].date_checked == "2026-11-12"
+    assert len(source) >= 2, "la variante figée par le bouton doit être citée par une source datée"
+    derniere = max(source, key=lambda s: s.date_checked)
+    assert "price_eur" in derniere.fields and derniere.date_checked == "2026-12-08"
 
 
 def test_chaque_lien_a_variante_est_trace_par_une_source(mice):

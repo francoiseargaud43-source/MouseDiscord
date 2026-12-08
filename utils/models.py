@@ -193,6 +193,10 @@ class Mouse:
     polling_hz: int | None = None
     switches: str = ""                        # type de switchs documenté (texte libre, jamais deviné)
     mcu: str = ""                             # microcontrôleur documenté (texte libre)
+    # Stock relevé sur la boutique du bouton d'achat (tools/releve_boutiques.py, 2026-12-08) : False quand
+    # la souris est épuisée dans toutes ses couleurs. Elle n'est alors plus proposée (règle du propriétaire
+    # du 2026-11-12 : pas de souris épuisée dans le résultat) ; ses données restent, pour son retour.
+    en_stock: bool = True
     # Métadonnées de compatibilité
     fit_status: str = "owner_spec"
     family: str = ""
