@@ -180,6 +180,25 @@ Ce que fait la commande :
 
 Le bouton est une vue persistante (`custom_id` fixe, enregistrée au démarrage) : il répond encore après un redémarrage du bot.
 
+## Voir l'usage du bot : `!stats_finder`
+
+Commande réservée aux membres ayant la permission **Gérer le serveur** (2026-12-08). Elle répond dans le salon
+où elle est tapée — de préférence un salon d'administration :
+
+```
+📊 AzeMouse — usage du Mouse Shape Finder (compteurs anonymes : aucun membre, aucune réponse)
+• 7 derniers jours : 12 test(s) commencé(s), 9 résultat(s) affiché(s) (75 % vont au bout)
+• 30 derniers jours : …
+• Match idéal le plus fréquent (30 jours) : ATK ZERO (4), VXE Dragonfly R1 (2), …
+```
+
+- Compteurs **anonymes** (`utils/compteurs.py`, fichier `state/compteurs.json`, ignoré par Git et jamais touché
+  par le déploiement) : des totaux par jour — tests commencés, résultats affichés, souris en tête — gardés 120
+  jours. Ni identifiant Discord, ni mesure de main, ni réponse, ni heure. Un clic rejoué par Discord n'est pas
+  recompté.
+- Les clics sur « Acheter » ne passent pas par le bot (Discord ouvre le lien) : ils se lisent dans chaque espace
+  affilié. Rapprocher les deux dit combien de résultats mènent à une visite de boutique.
+
 ---
 
 ## Personnaliser les images
@@ -272,6 +291,24 @@ Les liens d'affiliation sont dans **`data/commercial_links.json`**, séparés du
   une telle adresse n'est pas une URL utilisable, et Discord la refuse au moment de l'envoi — ce qui ferait
   échouer **tout** le résultat, pas seulement ce bouton.
 - Modification à chaud : rechargé à chaque résultat, sans redémarrage.
+- **Ligne d'achat en haut du résultat** (2026-12-08) : sous chaque souris écrite, « 🛒 Acheter sur atk.store »
+  ouvre le même lien que le bouton du bas (les boutons restaient sous cinq grandes illustrations), suivi du
+  code promo de la boutique s'il en a un (`utils/achat.py`).
+
+### Codes promo (`data/codes_promo.json`)
+
+Un code par boutique (clé = hôte du lien d'achat, par exemple `www.atk.store`), avec la remise relevée :
+
+```json
+"www.atk.store": {"code": "AZE", "remise": {"type": "pourcentage", "valeur": 5}, "verifie_le": "2026-12-08", "source": "…"}
+```
+
+- Affiché sous chaque souris vendue par cette boutique : « 🏷️ code promo **AZE** (−5 %) ». GoAffPro attribue
+  la commande au code seul, même quand l'achat se fait plus tard sur un autre appareil.
+- Jamais inventé : un code n'entre dans le fichier qu'une fois donné par le propriétaire **et** essayé dans un
+  panier de la boutique avec une remise réelle. Sans remise (0 %), refusé par la boutique ou incomplet, il
+  n'est pas affiché (`_non_affiches` dit pourquoi, boutique par boutique).
+- Fichier absent ou illisible : le résultat s'affiche sans code. Modification à chaud, comme les liens.
 
 ---
 
@@ -458,12 +495,15 @@ MouseDiscord/
 │   ├── slots.py              # Les trois places du résultat et leurs titres (calcul pur, sans Discord)
 │   ├── models.py             # Grip, BudgetMode, Mouse, Source, HandMeasure
 │   ├── catalog.py            # Chargement / validation de mouse_db.json et des liens
+│   ├── achat.py              # Ligne d'achat sous chaque souris du résultat : lien et code promo (2026-12-08)
+│   ├── compteurs.py          # Compteurs anonymes d'usage (state/compteurs.json) lus par !stats_finder (2026-12-08)
 │   ├── assets.py             # Lecture de assets/images.json
 │   ├── session.py            # Parcours : rattachement au membre, TTL, reprise après redémarrage (state/sessions.json)
 │   └── validation.py         # Validation des saisies des modals
 ├── data/
 │   ├── mouse_db.json         # Catalogue v2 (géométrie + sources, compatibilité, prix)
-│   ├── commercial_links.json # Liens d'achat (44/44 fournis et vérifiés ; les clés _ sont de la documentation)
+│   ├── commercial_links.json # Liens d'achat (70/70 fournis et vérifiés ; les clés _ sont de la documentation)
+│   ├── codes_promo.json      # Codes promo affiliés par boutique, essayés dans un panier (2026-12-08)
 │   └── versions.json         # Versions d'une même souris (prix EUR, ce qui change, lien affilié) — 2026-11-12
 ├── assets/
 │   ├── images.json           # Clé -> nom de fichier (résolu par IMAGES_BASE_URL) ou URL https complète
@@ -474,6 +514,9 @@ MouseDiscord/
 │   │                         #   orphelins ; `--purge` nettoie — le banc refuse de mesurer sans ce contrôle)
 │   ├── check_links.py        # Chaque lien d'achat ouvre-t-il le modèle ET le prix publiés ? (réseau requis)
 │   │                         #   code 0 cohérent · 1 écart · 2 rien n'a pu être vérifié (réseau bloqué)
+│   ├── releve_boutiques.py   # Prix en euros ET stock de chaque lien (réseau requis) ; --appliquer met les prix
+│   │                         #   à jour, passe un lien épuisé sur une couleur en stock au même prix et retire
+│   │                         #   des résultats une souris épuisée dans toutes ses couleurs (« en_stock »: false)
 │   ├── build_mouse_db.py     # Génère le catalogue v2 à partir des données sourcées
 │   ├── build_ai_bundle.py    # Prépare le pack (prompt + règles + catalogue) pour une IA de recherche
 │   ├── measure_grip_width.py # Largeur de prise en mm depuis une capture vue de dessus (méthode Oblivity)
@@ -541,6 +584,8 @@ python tools/campagne_boutons.py analyser docs/campagne_boutons/releve_2026-10-1
 python tools/campagne_boutons.py sensibilite   # ce que les hauteurs de boutons inconnues peuvent encore changer
 python tools/measure_grip_width.py IMG --length 118.2   # largeur au capteur (méthode Oblivity)
 python tools/build_mouse_db.py       # traçabilité du premier relevé — refuse d'écraser le catalogue réel
+python tools/releve_boutiques.py     # prix en euros et stock de chaque lien (rapport seulement, réseau requis)
+python tools/releve_boutiques.py --appliquer --csv docs/audit/RELEVE_BOUTIQUES_2026-12-08.csv   # relevé du 2026-12-08
 ```
 
 - `tests/test_matcher.py` : plages cibles, points pour 180 × 90 mm en Palm (non-régression), bornes strictes, largeur mesurée vs estimée, statuts `scored` / `pending` / `excluded`, budget personnalisé.
@@ -618,7 +663,7 @@ python tools/build_mouse_db.py       # traçabilité du premier relevé — refu
 - `tests/test_setup_command.py` : publication, édition sans doublon, message supprimé, autre salon, fichier d'état corrompu.
 - `tests/test_versions.py` : **les versions d'une même souris** (`data/versions.json`, 2026-11-12) — une version épuisée, sans prix en euros ou sans paramètre d'affiliation n'est jamais proposée ; la version « du résultat » est celle que le bouton d'achat ouvre, au prix du catalogue ; le bloc « 🧩 Plusieurs versions » tient dans les limites Discord.
 - `tests/test_meme_pourcentage.py` : **les souris au même pourcentage** (2026-11-18) — le bloc « 🟰 Au même pourcentage » liste sous le match idéal jusqu'à trois autres souris aussi bien notées, une par coque, avec leur bouton d'achat ; à pourcentage égal, le meilleur capteur passe devant, puis le MCU, puis les switchs, puis la moins chère, chaque gamme gardant son critère de tête.
-- `tests/test_liens_achat.py` : **les 57 liens d'achat ouverts un par un** — le tableau §8.1 de
+- `tests/test_liens_achat.py` : **les 70 liens d'achat ouverts un par un** — le tableau §8.1 de
   `docs/VERIFICATION_LIENS_SPONSORISES_2026-10-11.md` est relu contre `data/commercial_links.json` (handle
   et variante figée) et `data/mouse_db.json` (prix publié), dans les deux sens ; une note qui annonce
   « la variante que le bouton ouvre » exige un lien qui la fige ; la **liste de travail**
@@ -629,6 +674,21 @@ python tools/build_mouse_db.py       # traçabilité du premier relevé — refu
   passages ; et `tools/check_links.py` est essayé hors
   réseau sur une fausse boutique (cohérent, variante disparue, prix changé, fiche en dollars, réseau
   bloqué) — c'est ce test qui a rattrapé le statut composé mal reconnu.
+- `tests/test_achat.py` : **la ligne d'achat et les codes promo** (`utils/achat.py`, 2026-12-08) — la ligne porte le
+  lien du bouton octet pour octet ; sans lien utilisable (absent, sans affiliation, ou qui casserait le texte
+  Discord), pas de ligne ; un code ne s'affiche que pour sa boutique et avec une remise réelle (les trois codes
+  du dépôt sont ceux essayés dans un panier le 2026-12-08) ; dans le message, chaque souris écrite a sa ligne
+  et les boutons du bas sont exactement les souris écrites.
+- `tests/test_compteurs.py` : **les compteurs anonymes d'usage** (`utils/compteurs.py`, 2026-12-08) — un test commencé
+  et un résultat affiché ajoutent 1 au total du jour, la souris en tête aussi ; un clic rejoué n'est pas recompté ;
+  le fichier ne contient ni identifiant, ni mesure, ni réponse, ni heure ; un fichier abîmé ou impossible à écrire
+  ne bloque jamais un test ; `!stats_finder` est réservée à « Gérer le serveur » et ne publie que des totaux.
+- `tests/test_releve_boutiques.py` : **le relevé des prix et du stock** (`tools/releve_boutiques.py`, 2026-12-08),
+  essayé hors réseau sur une fausse boutique — une couleur épuisée n'est remplacée que par une autre couleur
+  de la même version (même modèle, même taille), en stock, au même prix et dans la même monnaie ; une
+  boutique en dollars n'est jamais convertie ; une souris épuisée dans toutes ses couleurs n'est plus
+  proposée (`"en_stock": false`) puis l'est de nouveau à son retour ; relancé sur des fichiers à jour,
+  l'outil ne change rien (code 0) et, sans réseau, il n'écrit rien (code 2).
 
 **Ce que les tests ne couvrent pas** : une vraie connexion Discord. Les vérifications suivantes doivent être faites à la main
 (voir `docs/audit/RAPPORT_FINAL.md`, §8 « Vérifications Discord manuelles (non exécutées) », le protocole `docs/audit/PROTOCOLE_DISCORD_CONFIDENTIALITE.md` et la liste de contrôle `docs/audit/ROBUSTESSE_2026-10-12.md` §4) : isolation des sessions entre deux utilisateurs,

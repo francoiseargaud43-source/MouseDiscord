@@ -268,9 +268,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "owner_spec",
     "dimension_status": "verified",
-    "price_eur": 57.1,
+    "price_eur": 61.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 57,10 € (variante « Ultimate+ / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59.95 € (boutique ATK, pays France, modèle « Ultimate+ » (prix normal 81,95 € ; variante en précommande au moment du relevé)). L'ancienne valeur (70.00 €) venait du cahier des charges, sans relevé : elle est remplacée par le prix officiel daté. Vérification du 2026-10-13 : la variante « Ultimate+ / Black » est EN STOCK à 59,95 € (prix normal 82,95 €) — elle n'est plus en précommande comme au premier relevé.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 61,95 € (variante « Ultimate+ / Black », celle que le bouton d'achat ouvre). Relevé précédent : 57,10 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 57,10 € (variante « Ultimate+ / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59.95 € (boutique ATK, pays France, modèle « Ultimate+ » (prix normal 81,95 € ; variante en précommande au moment du relevé)). L'ancienne valeur (70.00 €) venait du cahier des charges, sans relevé : elle est remplacée par le prix officiel daté. Vérification du 2026-10-13 : la variante « Ultimate+ / Black » est EN STOCK à 59,95 € (prix normal 82,95 €) — elle n'est plus en précommande comme au premier relevé.",
     "fit_rationale": "Arrière étroit empêchant les crampes de l'éminence thénar en Fingertip.",
     "notes": "Dimensions 118.2 × 62.4 × 38.8 : ATK (famille F1) et EloShapes (F1 V2 Ultimate). Génération V3 non mesurée séparément. EloShapes classe la bosse en « Back - minimal » alors que le cahier des charges indique « Mid » : conflit de forme signalé, valeur propriétaire conservée. Prix officiel EUR constaté le 2026-10-11 : série F1 V3 « à partir de » 59,95 € (Ultimate+ ; Extreme+ 91,95 €). Version retenue : Ultimate+ (37 ±3 g, PAW3955 Master, Nordic 54LM20, optiques ATK Custom, 8 000 Hz) ; l'Extreme+ est annoncée à 36 g avec switchs Omron optiques et Nordic 54H20. Fiche ATK (2026-10-12) : « Grip Style: Claw / Palm » et 37 ± 3 g, 118,2 × 62,4 × 38,8 mm — informations fabricant notées, les compatibilités de prise validées par le propriétaire (palm « Faible ») sont conservées telles quelles. Nom publié depuis le 2026-10-13 : « F1 V3 Ultimate+ » — la fiche officielle ne propose que les modèles « Ultimate+ » (59,95 €) et « Extreme+ » (91,95 €).",
     "sources": [
@@ -372,7 +372,7 @@
         "fields": [
           "price_eur"
         ],
-        "date_checked": "2026-10-13"
+        "date_checked": "2026-12-08"
       },
       {
         "label": "ATK Store — ATK Blazing Sky F1 V3, variante « Ultimate+ / Black » (prix EUR affiché en France, relevé du 2026-10-13 : 59,95 € — inchangé depuis le relevé du 2026-10-12)",
@@ -440,9 +440,9 @@
     "fingertip_grip_fit": "Faible",
     "fit_status": "owner_spec",
     "dimension_status": "verified",
-    "price_eur": 39.53,
+    "price_eur": 42.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 39,53 € (variante « Ultra Max 2.0 / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 41,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-15 : 41,95 € (boutique ATK pays France, variante « Ultra Max 2.0 / Black » — celle que le bouton d'achat ouvre —, prix normal 63,95 €). Relevés : 40,95 € le 2026-10-12, 41,95 € le 2026-10-13, 40,95 € le 2026-10-14, 41,95 € le 2026-10-15 : la boutique ATK fait osciller ce prix d'un euro (bascule de sa promotion « deal »). Le catalogue publie le prix de la variante figée au jour du relevé — ici celui du 2026-10-15.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 42,95 € (variante « Ultra Max 2.0 / Black », celle que le bouton d'achat ouvre). Relevé précédent : 39,53 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 39,53 € (variante « Ultra Max 2.0 / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 41,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-15 : 41,95 € (boutique ATK pays France, variante « Ultra Max 2.0 / Black » — celle que le bouton d'achat ouvre —, prix normal 63,95 €). Relevés : 40,95 € le 2026-10-12, 41,95 € le 2026-10-13, 40,95 € le 2026-10-14, 41,95 € le 2026-10-15 : la boutique ATK fait osciller ce prix d'un euro (bascule de sa promotion « deal »). Le catalogue publie le prix de la variante figée au jour du relevé — ici celui du 2026-10-15.",
     "fit_rationale": "Idéale pour soutenir les grandes mains sans forcer l'arche.",
     "weight_g": 55.0,
     "polling_hz": 8000,
@@ -587,6 +587,14 @@
           "sensor"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK X1 V2 Ultra Max 2.0 — Ultra Max 2.0 / Black",
+        "url": "https://www.atk.store/en-fr/products/atk-blazing-sky-x1-v2-series-esports-wireless-mouse?variant=47058382782682",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -612,9 +620,9 @@
     "fingertip_grip_fit": "Faible",
     "fit_status": "owner_spec",
     "dimension_status": "verified",
-    "price_eur": 52.71,
+    "price_eur": 75.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « Ultimate / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59.95 € (ATK, modèle « Z1 V2 Ultimate », affiché en euros pays France).",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 75,95 € (variante « Ultimate / Black », celle que le bouton d'achat ouvre). Relevé précédent : 52,71 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « Ultimate / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59.95 € (ATK, modèle « Z1 V2 Ultimate », affiché en euros pays France).",
     "fit_rationale": "Coque ergonomique asymétrique. Boutons hauts. Le choix absolu pour le Palm Grip.",
     "weight_g": 54.0,
     "polling_hz": 8000,
@@ -734,6 +742,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK Z1 V2 Ultimate — Ultimate / Black",
+        "url": "https://www.atk.store/en-fr/products/atk-blazing-sky-z1-v2-gaming-wireless-mouse?variant=47222052290778",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Ergonomic",
@@ -759,9 +775,9 @@
     "fingertip_grip_fit": "Moyen",
     "fit_status": "owner_spec",
     "dimension_status": "verified",
-    "price_eur": 26.34,
+    "price_eur": 28.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 26,34 € (variante « A9 Plus / White », celle que le bouton d'achat ouvre, en stock). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 27,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-13 : 27,95 € (boutique ATK, pays France, variante « A9 Plus / White » — celle que le bouton d'achat ouvre — prix normal 36,95 €, en stock). Le cahier des charges du propriétaire portait 45,00 € et Maxesport (revendeur FR) affiche 44,90 € pour un « A9 Plus 2.0 » ; la boutique officielle ne propose AUCUN modèle « 2.0 » (modèles de la série A9 : « A9 SE », « A9 », « A9 Plus », « A9 Pro », « A9 Pro Max », « A9 Ultra »). Décision du 2026-10-13 : c'est le prix de la boutique officielle qui est publié — règle « prix : boutique officielle » — et le nom du modèle a suivi celui de la boutique, pour que le membre retrouve exactement le modèle affiché sur la page que le bouton ouvre.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 28,95 € (variante « A9 Plus / White », celle que le bouton d'achat ouvre). Relevé précédent : 26,34 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 26,34 € (variante « A9 Plus / White », celle que le bouton d'achat ouvre, en stock). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 27,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-13 : 27,95 € (boutique ATK, pays France, variante « A9 Plus / White » — celle que le bouton d'achat ouvre — prix normal 36,95 €, en stock). Le cahier des charges du propriétaire portait 45,00 € et Maxesport (revendeur FR) affiche 44,90 € pour un « A9 Plus 2.0 » ; la boutique officielle ne propose AUCUN modèle « 2.0 » (modèles de la série A9 : « A9 SE », « A9 », « A9 Plus », « A9 Pro », « A9 Pro Max », « A9 Ultra »). Décision du 2026-10-13 : c'est le prix de la boutique officielle qui est publié — règle « prix : boutique officielle » — et le nom du modèle a suivi celui de la boutique, pour que le membre retrouve exactement le modèle affiché sur la page que le bouton ouvre.",
     "fit_rationale": "Rapport qualité/prix imbattable pour les budgets serrés. Forme 'patate' universelle.",
     "weight_g": 57.0,
     "polling_hz": 1000,
@@ -846,7 +862,7 @@
         "fields": [
           "price_eur"
         ],
-        "date_checked": "2026-10-13"
+        "date_checked": "2026-12-08"
       },
       {
         "label": "ATK Store — A9 Series (pays France) : modèles proposés « A9 SE », « A9 », « A9 Plus », « A9 Pro », « A9 Pro Max », « A9 Ultra » — aucun « 2.0 » ; variante « A9 Plus / White » (celle du bouton) : 27,95 €, prix normal 36,95 €, en stock",
@@ -904,9 +920,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "manufacturer_guide",
     "dimension_status": "single_source",
-    "price_eur": 79.07,
+    "price_eur": 93.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 79,07 € (variante « Ultimate / Dune (Sand) », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 91,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 91.95 € (ATK Blazing Sky Phantom, prix du produit, prix normal 109.95 €).",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 93,95 € (variante « Ultimate / Dune (Sand) », celle que le bouton d'achat ouvre). Relevé précédent : 79,07 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 79,07 € (variante « Ultimate / Dune (Sand) », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 91,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 91.95 € (ATK Blazing Sky Phantom, prix du produit, prix normal 109.95 €).",
     "fit_rationale": "Fabricant (fiche ATK, 2026-10-12) : « Grip Style: Claw / Palm / Fingertip » ; mains petites-moyennes.",
     "weight_g": 44.0,
     "sensor": "PAW3955 Master",
@@ -972,6 +988,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK Phantom Ultimate — Ultimate / Dune (Sand)",
+        "url": "https://www.atk.store/en-fr/products/atk-blazing-sky-phantom-hollow-carbon-fiber-composite-wireless-gaming-mouse?variant=48530995708122",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -996,9 +1020,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "manufacturer_guide",
     "dimension_status": "single_source",
-    "price_eur": 65.89,
+    "price_eur": 70.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 65,89 € (variante « Ultimate / Silver », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 68,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 68,95 € (fiche ATK pays France, variante « Ultimate », prix normal 100,95 € ; noir en rupture de stock au relevé, Argent et Rouge en stock). Le relevé du 2026-10-11 donnait le même montant (« à partir de »). Dette réglée le 2026-10-13 : la variante « Ultimate / Black » a été relevée à son tour — 68,95 €, prix normal 100,95 € — ce qui CONFIRME le prix ; elle est en revanche épuisée, donc le bouton d'achat ouvre désormais la variante « Ultimate / Silver », au même prix et en stock.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 70,95 € (variante « Ultimate / Silver », celle que le bouton d'achat ouvre). Relevé précédent : 65,89 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 65,89 € (variante « Ultimate / Silver », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 68,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 68,95 € (fiche ATK pays France, variante « Ultimate », prix normal 100,95 € ; noir en rupture de stock au relevé, Argent et Rouge en stock). Le relevé du 2026-10-11 donnait le même montant (« à partir de »). Dette réglée le 2026-10-13 : la variante « Ultimate / Black » a été relevée à son tour — 68,95 €, prix normal 100,95 € — ce qui CONFIRME le prix ; elle est en revanche épuisée, donc le bouton d'achat ouvre désormais la variante « Ultimate / Silver », au même prix et en stock.",
     "fit_rationale": "Fabricant : « Optimized fit for medium-to-small hands across all grip styles » (coque dérivée de la X1).",
     "weight_g": 48.0,
     "sensor": "PAW3950 Ultra",
@@ -1071,7 +1095,7 @@
         "fields": [
           "price_eur"
         ],
-        "date_checked": "2026-10-13"
+        "date_checked": "2026-12-08"
       },
       {
         "label": "ATK Store — page France, variante « Ultimate / Silver » : 65,89 € affichés, en stock (relevé du 2026-11-12)",
@@ -1105,9 +1129,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "manufacturer_guide",
     "dimension_status": "single_source",
-    "price_eur": 83.46,
+    "price_eur": 89.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 83,46 € (variante « Extreme / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 86,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 86,95 € (fiche ATK pays France, variante « Extreme » de la famille GHOST, prix normal 118,95 € ; les quatre variantes de la famille sont Ultimate 68,95 €, Ultimate+ 77,95 €, Extreme 86,95 €, Extreme+ 95,95 €).",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 89,95 € (variante « Extreme / Black », celle que le bouton d'achat ouvre). Relevé précédent : 83,46 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 83,46 € (variante « Extreme / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 86,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 86,95 € (fiche ATK pays France, variante « Extreme » de la famille GHOST, prix normal 118,95 € ; les quatre variantes de la famille sont Ultimate 68,95 €, Ultimate+ 77,95 €, Extreme 86,95 €, Extreme+ 95,95 €).",
     "fit_rationale": "Fabricant : « Optimized fit for medium-to-small hands across all grip styles » (coque dérivée de la X1).",
     "weight_g": 48.0,
     "sensor": "PAW3950 Ultra",
@@ -1182,7 +1206,7 @@
         "fields": [
           "price_eur"
         ],
-        "date_checked": "2026-10-13"
+        "date_checked": "2026-12-08"
       },
       {
         "label": "ATK Store — ATK Blazing Sky GHOST, variante « Extreme / Black » (prix EUR affiché en France, relevé du 2026-10-13 : 86,95 € — inchangé depuis le relevé du 2026-10-12)",
@@ -1224,9 +1248,9 @@
     "fingertip_grip_fit": "Inconnu",
     "fit_status": "manufacturer_guide",
     "dimension_status": "verified",
-    "price_eur": 79.07,
+    "price_eur": 84.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 79,07 € (variante « Ultimate / White », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59.95 € (ATK, modèle « Y9 Ultimate », affiché en euros pays France). Vérification du 2026-10-13 : la variante figée par le bouton, « Ultimate / White », est ÉPUISÉE (comme tout le modèle « Pro Max » de la page) ; la variante « Ultimate / Pink », au même prix de 59,95 €, est en stock et devient la cible du bouton.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 84,95 € (variante « Ultimate / White », celle que le bouton d'achat ouvre). Relevé précédent : 79,07 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 79,07 € (variante « Ultimate / White », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59.95 € (ATK, modèle « Y9 Ultimate », affiché en euros pays France). Vérification du 2026-10-13 : la variante figée par le bouton, « Ultimate / White », est ÉPUISÉE (comme tout le modèle « Pro Max » de la page) ; la variante « Ultimate / Pink », au même prix de 59,95 €, est en stock et devient la cible du bouton.",
     "fit_rationale": "Fabricant (fiche ATK, 2026-10-12) : « Grip Style: Claw / Palm », « best for hand size: Medium-to-Large », « contoured back and asymmetrical rear for stable palm and thumb support ».",
     "weight_g": 55.0,
     "sensor": "PAW3950 Ultra",
@@ -1362,6 +1386,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK Y9 Ultimate — Ultimate / White",
+        "url": "https://www.atk.store/en-fr/products/atk-dragonfly-y9-series-lightweight-ergonomic-wireless-mouse?variant=47178929864922",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Ergonomic",
@@ -1386,9 +1418,9 @@
     "fingertip_grip_fit": "Inconnu",
     "fit_status": "third_party_guide",
     "dimension_status": "verified",
-    "price_eur": 52.71,
+    "price_eur": 75.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « U2 V2 Ultimate / Lake Green », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 59.95 € (ATK Blazing Sky U2 V2, prix du produit, prix normal 72.95 €). Vérification du 2026-10-13 : la variante figée par le bouton, « U2 V2 Ultimate / White », est ÉPUISÉE ; « U2 V2 Ultimate / Lake Green » (59,95 €) est en stock et devient la cible du bouton.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 75,95 € (variante « U2 V2 Ultimate / Lake Green », celle que le bouton d'achat ouvre). Relevé précédent : 52,71 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « U2 V2 Ultimate / Lake Green », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 59.95 € (ATK Blazing Sky U2 V2, prix du produit, prix normal 72.95 €). Vérification du 2026-10-13 : la variante figée par le bouton, « U2 V2 Ultimate / White », est ÉPUISÉE ; « U2 V2 Ultimate / Lake Green » (59,95 €) est en stock et devient la cible du bouton.",
     "fit_rationale": "Fabricant (fiche ATK, 2026-10-12) : « Grip Style: Claw » (modèle U2 V2 Ultimate) ; mains moyennes-grandes. Complément apporté par une source tierce AUTORISÉE (mouseshape.com, « Grip Fit Guide » du ATK U2 V2 Ultimate, relevé du 2026-10-12) pour la ou les prises que le fabricant ne publie pas : palm : Okay. Lecture : « Recommended » → « Élevé », « Okay » → « Moyen ». « Not ideal » n'est JAMAIS converti en « Faible » : l'élimination reste réservée au fabricant et au propriétaire (la source tierce contredit d'ailleurs le fabricant sur plusieurs prises, dont le palm des Xlite, donc elle ne sert pas à écarter une souris), et aucune valeur publiée par le fabricant n'est remplacée.",
     "weight_g": 45.0,
     "sensor": "PAW3950 Ultra",
@@ -1488,7 +1520,7 @@
         "fields": [
           "price_eur"
         ],
-        "date_checked": "2026-10-14"
+        "date_checked": "2026-12-08"
       },
       {
         "label": "ATK Store — page France, variante « U2 V2 Ultimate / Lake Green » : 52,71 € affichés, en stock (relevé du 2026-11-12)",
@@ -1521,9 +1553,9 @@
     "fingertip_grip_fit": "Moyen",
     "fit_status": "third_party_guide",
     "dimension_status": "verified",
-    "price_eur": 52.71,
+    "price_eur": 75.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « U2 V2 Mini / White », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59,95 € (ATK Blazing Sky U2 V2, variante « U2 V2 Mini / White », prix normal 72,95 €, affiché en euros pays France). L'ancienne valeur (77,95 €) venait du produit « U2 Mini », qui n'est pas la V2 : correction demandée par docs/VERIFICATION_LIENS_SPONSORISES_2026-10-11.md §3 (point 6).",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 75,95 € (variante « U2 V2 Mini / Lake Green », celle que le bouton d'achat ouvre). Relevé précédent : 52,71 €. La couleur ouverte auparavant (« U2 V2 Mini / White ») est épuisée : le bouton ouvre désormais une couleur en stock de la même version, au même prix. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « U2 V2 Mini / White », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59,95 € (ATK Blazing Sky U2 V2, variante « U2 V2 Mini / White », prix normal 72,95 €, affiché en euros pays France). L'ancienne valeur (77,95 €) venait du produit « U2 Mini », qui n'est pas la V2 : correction demandée par docs/VERIFICATION_LIENS_SPONSORISES_2026-10-11.md §3 (point 6).",
     "fit_rationale": "Fabricant (fiche ATK, 2026-10-12) : « Grip Style: Claw » (modèle U2 V2 Mini) ; mains petites-moyennes. Complément apporté par une source tierce AUTORISÉE (mouseshape.com, « Grip Fit Guide » du ATK U2 V2 Mini, relevé du 2026-10-12) pour la ou les prises que le fabricant ne publie pas : fingertip : Okay. Lecture : « Recommended » → « Élevé », « Okay » → « Moyen ». « Not ideal » n'est JAMAIS converti en « Faible » : l'élimination reste réservée au fabricant et au propriétaire (la source tierce contredit d'ailleurs le fabricant sur plusieurs prises, dont le palm des Xlite, donc elle ne sert pas à écarter une souris), et aucune valeur publiée par le fabricant n'est remplacée.",
     "weight_g": 39.0,
     "sensor": "PAW3950 Ultra",
@@ -1624,6 +1656,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK U2 V2 Mini — U2 V2 Mini / Lake Green",
+        "url": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-v2-superlight-wireless-gaming-mouse?variant=47204034183386",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -1648,9 +1688,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "manufacturer_guide",
     "dimension_status": "single_source",
-    "price_eur": 48.31,
+    "price_eur": 56.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 48,31 € (variante « ZERO / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 63,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 63.95 € (ATK Blazing Sky ZERO « à partir de », prix normal 81.95 €). Prix « à partir de » : variante la moins chère en stock.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 56,95 € (variante « ZERO / White », celle que le bouton d'achat ouvre). Relevé précédent : 48,31 €. La couleur ouverte auparavant (« ZERO / Black ») est épuisée : le bouton ouvre désormais une couleur en stock de la même version, au même prix. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 48,31 € (variante « ZERO / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 63,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 63.95 € (ATK Blazing Sky ZERO « à partir de », prix normal 81.95 €). Prix « à partir de » : variante la moins chère en stock.",
     "fit_rationale": "Fabricant (fiche ATK, 2026-10-12) : « Grip Style: Claw / Palm / Fingertip », « Universal Fit »",
     "weight_g": 39.0,
     "sensor": "PAW3950 Ultra",
@@ -1732,6 +1772,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK ZERO — ZERO / White",
+        "url": "https://www.atk.store/en-fr/products/atk-blazing-sky-zero-ultralight-wireless-gaming-mouse?variant=47655307968730",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -1755,9 +1803,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "manufacturer_guide",
     "dimension_status": "verified",
-    "price_eur": 79.07,
+    "price_eur": 122.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 79,07 € (variante « Ultra / Metallic Purple », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 81,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-14 : 81,95 € (fiche ATK pays France, modèle « Ultra », trois coloris — Metallic Purple, White, Black —, prix normal 118,95 €). Relevés précédents : 81,95 € le 2026-10-12, 82,95 € le 2026-10-13, 81,95 € le 2026-10-14 : la boutique ATK fait osciller ce prix d'un euro (bascule de sa promotion « deal »). Le catalogue publie le prix de la fiche au jour du relevé — ici celui du 2026-10-14 — et la date est écrite pour que la prochaine relecture sache quoi comparer.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 122,95 € (variante « Ultra / Metallic Purple », celle que le bouton d'achat ouvre). Relevé précédent : 79,07 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 79,07 € (variante « Ultra / Metallic Purple », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 81,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-14 : 81,95 € (fiche ATK pays France, modèle « Ultra », trois coloris — Metallic Purple, White, Black —, prix normal 118,95 €). Relevés précédents : 81,95 € le 2026-10-12, 82,95 € le 2026-10-13, 81,95 € le 2026-10-14 : la boutique ATK fait osciller ce prix d'un euro (bascule de sa promotion « deal »). Le catalogue publie le prix de la fiche au jour du relevé — ici celui du 2026-10-14 — et la date est écrite pour que la prochaine relecture sache quoi comparer.",
     "fit_rationale": "Fabricant (fiche ATK, 2026-10-12) : « Grip Style: Claw / Palm / Fingertip » ; mains petites-moyennes.",
     "weight_g": 46.0,
     "sensor": "PAW3950 Ultra",
@@ -1886,6 +1934,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK Duckbill — Ultra / Metallic Purple",
+        "url": "https://www.atk.store/en-fr/products/atk-blazing-sky-duckbill-wireless-mouse?variant=46737840144602",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -1910,9 +1966,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "manufacturer_guide",
     "dimension_status": "verified",
-    "price_eur": 52.71,
+    "price_eur": 61.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « Ultimate / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-13 : 59,95 € (boutique ATK pays France, variante « Ultimate / Black » — celle que le bouton d'achat ouvre — prix normal 73,95 €). L'ancienne valeur (41,95 €) était le prix « à partir de » de la fiche : il appartient à une AUTRE édition de la même page, la variante « Ultra Max 2.0 / Black » (41,95 €, prix normal 63,95 €). C'est le même piège que la Y9 Ultimate et la Z1 V2, corrigé pour elles le 2026-10-12 et pour celle-ci le 2026-10-13. Règle appliquée : le prix d'une fiche est celui de la variante figée par son lien d'achat, jamais le minimum d'une page qui vend plusieurs modèles.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 61,95 € (variante « Ultimate / Black », celle que le bouton d'achat ouvre). Relevé précédent : 52,71 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « Ultimate / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-13 : 59,95 € (boutique ATK pays France, variante « Ultimate / Black » — celle que le bouton d'achat ouvre — prix normal 73,95 €). L'ancienne valeur (41,95 €) était le prix « à partir de » de la fiche : il appartient à une AUTRE édition de la même page, la variante « Ultra Max 2.0 / Black » (41,95 €, prix normal 63,95 €). C'est le même piège que la Y9 Ultimate et la Z1 V2, corrigé pour elles le 2026-10-12 et pour celle-ci le 2026-10-13. Règle appliquée : le prix d'une fiche est celui de la variante figée par son lien d'achat, jamais le minimum d'une page qui vend plusieurs modèles.",
     "fit_rationale": "Fabricant : la série A9 est présentée comme « comfortably accommodating claw, palm, and fingertip grips » (page officielle de la série, dont cette souris reprend la coque symétrique).",
     "weight_g": 53.0,
     "sensor": "PAW3950 Ultra",
@@ -2016,7 +2072,7 @@
         "fields": [
           "price_eur"
         ],
-        "date_checked": "2026-10-13"
+        "date_checked": "2026-12-08"
       },
       {
         "label": "ATK Store — page France, variante « Ultimate / Black » : 52,71 € affichés, en stock (relevé du 2026-11-12)",
@@ -2063,9 +2119,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "manufacturer_guide",
     "dimension_status": "verified",
-    "price_eur": 52.71,
+    "price_eur": 61.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « Air / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59,95 € (ATK Dragonfly A9 Air, variante « Air / Black » — celle que le bouton d'achat ouvre —, prix normal 72,95 €, boutique ATK pays France). Règle du propriétaire du 2026-10-12 : le prix retenu est celui de la boutique officielle ; l'ancienne valeur (89,90 €) était un relevé du revendeur français Maxesport, conservé ici comme observation. Précision du 2026-10-13 : le coloris « Shadow White » cité plus haut venait du revendeur Maxesport ; la variante réellement figée par le bouton d'achat est « Air / Black » (59,95 €, prix normal 72,95 €), relevée le jour même.",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 61,95 € (variante « Air / Black », celle que le bouton d'achat ouvre). Relevé précédent : 52,71 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « Air / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59,95 € (ATK Dragonfly A9 Air, variante « Air / Black » — celle que le bouton d'achat ouvre —, prix normal 72,95 €, boutique ATK pays France). Règle du propriétaire du 2026-10-12 : le prix retenu est celui de la boutique officielle ; l'ancienne valeur (89,90 €) était un relevé du revendeur français Maxesport, conservé ici comme observation. Précision du 2026-10-13 : le coloris « Shadow White » cité plus haut venait du revendeur Maxesport ; la variante réellement figée par le bouton d'achat est « Air / Black » (59,95 €, prix normal 72,95 €), relevée le jour même.",
     "fit_rationale": "Fabricant : série A9, « comfortably accommodating claw, palm, and fingertip grips » (même coque).",
     "weight_g": 47.0,
     "sensor": "PAW3950 Ultra",
@@ -2156,7 +2212,7 @@
         "fields": [
           "price_eur"
         ],
-        "date_checked": "2026-10-13"
+        "date_checked": "2026-12-08"
       },
       {
         "label": "ATK Store — ATK Dragonfly A9, variante « Air / Black » (prix EUR affiché en France, relevé du 2026-10-13 : 59,95 € — inchangé depuis le relevé du 2026-10-12)",
@@ -2219,9 +2275,9 @@
     "fingertip_grip_fit": "Élevé",
     "fit_status": "manufacturer_guide",
     "dimension_status": "verified",
-    "price_eur": 52.71,
+    "price_eur": 61.95,
     "price_status": "verified",
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « Mini / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59,95 € (ATK Store, variante « Mini » de la fiche A9 Ultimate, prix normal 72,95 €, affiché en euros pays France — aucune conversion).",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 61,95 € (variante « Mini / Black », celle que le bouton d'achat ouvre). Relevé précédent : 52,71 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 52,71 € (variante « Mini / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 59,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-12 : 59,95 € (ATK Store, variante « Mini » de la fiche A9 Ultimate, prix normal 72,95 €, affiché en euros pays France — aucune conversion).",
     "fit_rationale": "Fabricant : série A9, « comfortably accommodating claw, palm, and fingertip grips » (version Mini de la même coque).",
     "weight_g": 39.0,
     "sensor": "PAW3950 Ultra",
@@ -2322,6 +2378,14 @@
           "sensor"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK A9 Mini — Mini / Black",
+        "url": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-ultimate-lightweight-wireless-mouse?variant=47852235718874",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -2365,8 +2429,8 @@
     "weight_g": 49.0,
     "sensor": "Xhero AI / PAW3395 SE",
     "polling_hz": 1000,
-    "price_eur": 13.95,
-    "price_note": "Prix EUR officiel constaté le 2026-10-11 : 13.95 € (série VXE Dragonfly V3 « à partir de », prix normal 17.95 €). Prix « à partir de » : variante la moins chère en stock.",
+    "price_eur": 17.95,
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 17,95 € (prix « à partir de » : variante la moins chère en stock, « V3 / White »). Relevé précédent : 13,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 13.95 € (série VXE Dragonfly V3 « à partir de », prix normal 17.95 €). Prix « à partir de » : variante la moins chère en stock.",
     "sources": [
       {
         "label": "ATK Store — VXE Dragonfly V3 Series",
@@ -2447,6 +2511,14 @@
           "price_eur"
         ],
         "date_checked": "2026-10-13"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — VXE Dragonfly V3 / V3 Pro — V3 / White",
+        "url": "https://www.atk.store/en-fr/products/vxe-dragonfly-v3-series-lightweight-wireless-mouse?variant=47668872249562",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -2477,8 +2549,8 @@
     "weight_g": 51.0,
     "sensor": "PAW3395",
     "polling_hz": 2000,
-    "price_eur": 13.95,
-    "price_note": "Prix EUR officiel constaté le 2026-10-11 : 13.95 € (série VXE Dragonfly R1 « à partir de », prix normal 17.95 €). Prix « à partir de » : variante la moins chère en stock.",
+    "price_eur": 15.95,
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 15,95 € (prix « à partir de » : variante la moins chère en stock, « R1 S / Black »). Relevé précédent : 13,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 13.95 € (série VXE Dragonfly R1 « à partir de », prix normal 17.95 €). Prix « à partir de » : variante la moins chère en stock.",
     "sources": [
       {
         "label": "EloShapes — VXE MAD R vs R1",
@@ -2557,6 +2629,14 @@
           "price_eur"
         ],
         "date_checked": "2026-10-13"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — VXE Dragonfly R1 / R1 Pro — R1 S / Black",
+        "url": "https://www.atk.store/en-fr/products/vxe-dragonfly-r1-series-wireless-mouse?variant=47788114510042",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -2587,8 +2667,8 @@
     "weight_g": 36.0,
     "sensor": "PAW3395",
     "polling_hz": 8000,
-    "price_eur": 41.95,
-    "price_note": "Prix EUR officiel constaté le 2026-10-15 : 41,95 € (série MAD R « à partir de », boutique ATK pays France : variantes « MAD R / Black (1K Dongle Only) » et « MAD R / White (1K Dongle Only) », les moins chères). Relevés : 40,95 € le 2026-10-12, 41,95 € le 2026-10-13, 40,95 € le 2026-10-14, 41,95 € le 2026-10-15 : l'écart d'un euro va et vient avec la promotion de la boutique. Le produit était en rupture de stock (toutes variantes) au relevé du 2026-10-14, noté tel quel : le prix publié est celui de la fiche, pas une disponibilité.",
+    "price_eur": 56.95,
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 56,95 € (prix « à partir de » : variante la moins chère en stock, « MAD R + / Black（8K Dongle Only） »). Relevé précédent : 41,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-15 : 41,95 € (série MAD R « à partir de », boutique ATK pays France : variantes « MAD R / Black (1K Dongle Only) » et « MAD R / White (1K Dongle Only) », les moins chères). Relevés : 40,95 € le 2026-10-12, 41,95 € le 2026-10-13, 40,95 € le 2026-10-14, 41,95 € le 2026-10-15 : l'écart d'un euro va et vient avec la promotion de la boutique. Le produit était en rupture de stock (toutes variantes) au relevé du 2026-10-14, noté tel quel : le prix publié est celui de la fiche, pas une disponibilité.",
     "sources": [
       {
         "label": "EloShapes — VXE MAD R",
@@ -2678,6 +2758,14 @@
           "price_note"
         ],
         "date_checked": "2026-10-15"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — VXE MAD R / MAD R Major — MAD R + / Black（8K Dongle Only）",
+        "url": "https://www.atk.store/en-fr/products/vxe-mad-r-series-wireless-mouse?variant=45944994758874",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -2709,8 +2797,8 @@
     "weight_g": 51.0,
     "sensor": "PAW3315",
     "polling_hz": 1000,
-    "price_eur": 27.95,
-    "price_note": "Prix EUR officiel constaté le 2026-10-11 : 27.95 € (série VXE Dragonfly X3 « à partir de », prix normal 31.95 €). Prix « à partir de » : variante la moins chère en stock.",
+    "price_eur": 32.95,
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 32,95 € (prix « à partir de » : variante la moins chère en stock, « X3 / Black »). Relevé précédent : 27,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 27.95 € (série VXE Dragonfly X3 « à partir de », prix normal 31.95 €). Prix « à partir de » : variante la moins chère en stock.",
     "sources": [
       {
         "label": "ATK Store — VXE Dragonfly X3 Series — cotes publiées 127 × 64 × 40 mm, celles de l'ATK Blazing Sky X1 V2 Ultra Max du catalogue : coque de la famille X1 (deux entrées d'une même coque ne sont pas proposées ensemble) ; ni la bosse ni la hauteur de boutons de l'X1 ne lui sont propagées, faute de source (constat n° 12 de docs/audit/AUDIT.md)",
@@ -2764,6 +2852,14 @@
           "price_eur"
         ],
         "date_checked": "2026-10-13"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — VXE Dragonfly X3 / X3 Pro / X3 Turbo — X3 / Black",
+        "url": "https://www.atk.store/en-fr/products/vxe-dragonfly-x3-series-lightweight-wireless-mouse?variant=48518150717658",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -2795,8 +2891,8 @@
     "weight_g": 38.0,
     "sensor": "PAW3950",
     "polling_hz": 8000,
-    "price_eur": 57.1,
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 57,10 € (variante « Pink », celle que le bouton d'achat ouvre, en stock). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 77,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 77.95 € (ATK Blazing Sky U2 Mini, prix du produit).",
+    "price_eur": 79.95,
+    "price_note": "Épuisée sur la boutique officielle le 2026-12-08 (« Pink » et toutes ses autres couleurs) : la souris n'est plus proposée tant qu'elle n'est pas de retour en stock. Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 79,95 € (variante « Pink », celle que le bouton d'achat ouvre). Relevé précédent : 57,10 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 57,10 € (variante « Pink », celle que le bouton d'achat ouvre, en stock). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 77,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-11 : 77.95 € (ATK Blazing Sky U2 Mini, prix du produit).",
     "sources": [
       {
         "label": "EloShapes — ATK U2 Mini",
@@ -2879,11 +2975,20 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK Blazing Sky U2 Mini — Pink",
+        "url": "https://www.atk.store/en-fr/products/atk-blazing-sky-u2-mini-superlight-wireless-gaming-mouse?variant=46798525137114",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
     "switches": "Huano Ice Berry (mécaniques)",
-    "mcu": "Nordic nRF52840"
+    "mcu": "Nordic nRF52840",
+    "en_stock": false
   },
   {
     "category": "ATK",
@@ -2910,8 +3015,8 @@
     "weight_g": 56.0,
     "sensor": "PAW3950 Ultra",
     "polling_hz": 8000,
-    "price_eur": 70.28,
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 70,28 € (variante « Ultra / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 72,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-13 : 72,95 € (boutique ATK, pays France, modèle unique « Ultra », prix normal 123,95 €). Le relevé du matin donnait 73,95 € : le prix est redescendu d'un euro dans la journée — le catalogue publie le prix de la boutique à sa date de relevé.",
+    "price_eur": 126.95,
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 126,95 € (variante « Ultra / Black », celle que le bouton d'achat ouvre). Relevé précédent : 70,28 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 70,28 € (variante « Ultra / Black », celle que le bouton d'achat ouvre). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 72,95 €. Autres versions de la même forme : data/versions.json. Historique des relevés : Prix EUR officiel constaté le 2026-10-13 : 72,95 € (boutique ATK, pays France, modèle unique « Ultra », prix normal 123,95 €). Le relevé du matin donnait 73,95 € : le prix est redescendu d'un euro dans la journée — le catalogue publie le prix de la boutique à sa date de relevé.",
     "sources": [
       {
         "label": "ATK Store — ATK Dragonfly A9 NB",
@@ -3024,6 +3129,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK Dragonfly A9 NB Ultra — Ultra / Black",
+        "url": "https://www.atk.store/en-fr/products/atk-dragonfly-a9-nb-lightweight-wireless-mouse?variant=47717419581658",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -3055,8 +3168,8 @@
     "weight_g": 39.0,
     "sensor": "PAW3950 Ultra",
     "polling_hz": 8000,
-    "price_eur": 39.53,
-    "price_note": "Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 39,53 € (variante « Ultra Max 2.0 / Black », celle que le bouton d'achat ouvre, en stock). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 41,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-15 : 41,95 € (boutique ATK pays France, variante « Ultra Max 2.0 / Black » — celle que le bouton d'achat ouvre —, prix normal 63,95 €). Relevés : 40,95 € le 2026-10-12, 41,95 € le 2026-10-13, 40,95 € le 2026-10-14, 41,95 € le 2026-10-15 : la boutique ATK fait osciller ce prix d'un euro (bascule de sa promotion « deal »). Le catalogue publie le prix de la variante figée au jour du relevé — ici celui du 2026-10-15.",
+    "price_eur": 42.95,
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la page France de la boutique ATK : 42,95 € (variante « Ultra Max 2.0 / Black », celle que le bouton d'achat ouvre). Relevé précédent : 39,53 €. Historique des relevés : Prix EUR affiché le 2026-11-12 sur la page France de la boutique ATK : 39,53 € (variante « Ultra Max 2.0 / Black », celle que le bouton d'achat ouvre, en stock). La boutique encaisse en dollars et affiche les euros à son propre taux : aucune conversion faite ici. Relevé précédent : 41,95 €. Historique des relevés : Prix EUR officiel constaté le 2026-10-15 : 41,95 € (boutique ATK pays France, variante « Ultra Max 2.0 / Black » — celle que le bouton d'achat ouvre —, prix normal 63,95 €). Relevés : 40,95 € le 2026-10-12, 41,95 € le 2026-10-13, 40,95 € le 2026-10-14, 41,95 € le 2026-10-15 : la boutique ATK fait osciller ce prix d'un euro (bascule de sa promotion « deal »). Le catalogue publie le prix de la variante figée au jour du relevé — ici celui du 2026-10-15.",
     "sources": [
       {
         "label": "ATK Store — ATK Blazing Sky F1 V2 Series",
@@ -3162,6 +3275,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — ATK Blazing Sky F1 V2 — Ultra Max 2.0 / Black",
+        "url": "https://www.atk.store/en-fr/products/atk-blazing-sky-f1-v2-series-esports-wireless-mouse?variant=47006581096666",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ],
     "shape": "Symmetrical",
@@ -3355,7 +3476,7 @@
     "switches": "Optiques Pulsar",
     "price_eur": 119.99,
     "price_status": "verified",
-    "price_note": "Prix TTC officiel en EUR relevé le 2026-10-12 sur la boutique Pulsar EU (Fiche du modèle + collection « Mice »).",
+    "price_note": "Épuisée sur la boutique officielle le 2026-12-08 (« Black » et toutes ses autres couleurs) : la souris n'est plus proposée tant qu'elle n'est pas de retour en stock. Prix TTC officiel en EUR relevé le 2026-10-12 sur la boutique Pulsar EU (Fiche du modèle + collection « Mice »).",
     "dimension_status": "verified",
     "fit_status": "manufacturer_guide",
     "conflicts": {},
@@ -3408,7 +3529,8 @@
         ],
         "date_checked": "2026-10-13"
       }
-    ]
+    ],
+    "en_stock": false
   },
   {
     "id": "pulsar_x2_crazylight_medium",
@@ -3434,7 +3556,7 @@
     "switches": "Optiques Pulsar",
     "price_eur": 149.99,
     "price_status": "verified",
-    "price_note": "Prix TTC officiel en EUR affiché le 2026-11-12 sur la boutique Pulsar EU (variante 53184929235273, en stock) : 149,99 €. Relevé précédent : 149,99 €. Historique : Prix TTC officiel en EUR relevé le 2026-10-12 sur la boutique Pulsar EU (Fiche du modèle + collection « Mice »).",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la boutique Pulsar EU : 149,99 € (variante « Uyuni White », celle que le bouton d'achat ouvre). Relevé précédent : 149,99 €. La couleur ouverte auparavant (« Jet Black ») est épuisée : le bouton ouvre désormais une couleur en stock de la même version, au même prix. Historique des relevés : Prix TTC officiel en EUR affiché le 2026-11-12 sur la boutique Pulsar EU (variante 53184929235273, en stock) : 149,99 €. Relevé précédent : 149,99 €. Historique : Prix TTC officiel en EUR relevé le 2026-10-12 sur la boutique Pulsar EU (Fiche du modèle + collection « Mice »).",
     "dimension_status": "verified",
     "fit_status": "manufacturer_guide",
     "conflicts": {},
@@ -3486,6 +3608,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-12"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — Pulsar X2 CrazyLight Medium — Uyuni White",
+        "url": "https://eu.pulsar.gg/products/x2-crazylight-medium-gaming-mouse?variant=53184929268041",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ]
   },
@@ -3604,7 +3734,7 @@
     "switches": "Optiques Pulsar",
     "price_eur": 119.99,
     "price_status": "verified",
-    "price_note": "Prix TTC officiel en EUR relevé le 2026-10-12 sur la boutique Pulsar EU (Fiche du modèle + collection « Mice »).",
+    "price_note": "Épuisée sur la boutique officielle le 2026-12-08 (« Black » et toutes ses autres couleurs) : la souris n'est plus proposée tant qu'elle n'est pas de retour en stock. Prix TTC officiel en EUR relevé le 2026-10-12 sur la boutique Pulsar EU (Fiche du modèle + collection « Mice »).",
     "dimension_status": "verified",
     "fit_status": "third_party_guide",
     "conflicts": {},
@@ -3660,7 +3790,8 @@
         ],
         "date_checked": "2026-10-13"
       }
-    ]
+    ],
+    "en_stock": false
   },
   {
     "id": "pulsar_x2_crazylight_mini",
@@ -4187,7 +4318,7 @@
     "switches": "Optiques Pulsar",
     "price_eur": 179.99,
     "price_status": "verified",
-    "price_note": "Prix TTC officiel en EUR affiché le 2026-11-12 sur la boutique Pulsar EU (variante 53837254689097, en stock) : 179,99 €. Relevé précédent : 179,99 €. Historique : Prix TTC officiel en EUR relevé le 2026-11-11 sur la fiche du modèle (boutique Pulsar EU).",
+    "price_note": "Épuisée sur la boutique officielle le 2026-12-08 (« Default Title » et toutes ses autres couleurs) : la souris n'est plus proposée tant qu'elle n'est pas de retour en stock. Prix TTC officiel en EUR affiché le 2026-11-12 sur la boutique Pulsar EU (variante 53837254689097, en stock) : 179,99 €. Relevé précédent : 179,99 €. Historique : Prix TTC officiel en EUR relevé le 2026-11-11 sur la fiche du modèle (boutique Pulsar EU).",
     "dimension_status": "verified",
     "fit_status": "manufacturer_guide",
     "conflicts": {},
@@ -4220,7 +4351,8 @@
         ],
         "date_checked": "2026-11-12"
       }
-    ]
+    ],
+    "en_stock": false
   },
   {
     "id": "pulsar_zywoo_chosen_gen3_medium",
@@ -4416,9 +4548,9 @@
     "sensor": "Pulsar XS-1",
     "polling_hz": 8000,
     "switches": "Optiques Pulsar",
-    "price_eur": 139.99,
+    "price_eur": 199.99,
     "price_status": "verified",
-    "price_note": "Prix TTC officiel en EUR affiché le 2026-11-12 sur la boutique Pulsar EU (variante 55360063865161, en stock) : 139,99 €. Relevé précédent : 139,99 €. Historique : Prix TTC officiel en EUR relevé le 2026-11-11 sur la fiche du modèle (boutique Pulsar EU).",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur la boutique Pulsar EU : 199,99 € (variante « Default Title », celle que le bouton d'achat ouvre). Relevé précédent : 139,99 €. Historique des relevés : Prix TTC officiel en EUR affiché le 2026-11-12 sur la boutique Pulsar EU (variante 55360063865161, en stock) : 139,99 €. Relevé précédent : 139,99 €. Historique : Prix TTC officiel en EUR relevé le 2026-11-11 sur la fiche du modèle (boutique Pulsar EU).",
     "dimension_status": "verified",
     "fit_status": "manufacturer_guide",
     "conflicts": {},
@@ -4448,7 +4580,7 @@
           "price_eur",
           "price_note"
         ],
-        "date_checked": "2026-11-12"
+        "date_checked": "2026-12-08"
       }
     ]
   },
@@ -5382,7 +5514,7 @@
     "mcu": "Nordic 54LM20",
     "price_eur": 134.9,
     "price_status": "verified",
-    "price_note": "Prix TTC en EUR affiché le 2026-11-13 par Maxesport (revendeur français) : 134,90 €. La boutique LAMZU, vers laquelle mène le bouton d'achat (lien affilié du propriétaire), ne vend qu'en dollars (119.99 USD pour la France) : aucune conversion faite ici, le prix montré est celui du revendeur français (même principe que la Scyrox V8 avant le 2026-11-12).",
+    "price_note": "Le 2026-12-08, la couleur ouverte par le bouton d'achat passe de « Arctic-Blue » (épuisée) à « Charcoal Black » (en stock, même prix sur la boutique) ; le prix publié ne change pas. Prix TTC en EUR affiché le 2026-11-13 par Maxesport (revendeur français) : 134,90 €. La boutique LAMZU, vers laquelle mène le bouton d'achat (lien affilié du propriétaire), ne vend qu'en dollars (119.99 USD pour la France) : aucune conversion faite ici, le prix montré est celui du revendeur français (même principe que la Scyrox V8 avant le 2026-11-12).",
     "dimension_status": "verified",
     "fit_status": "manufacturer_guide",
     "conflicts": {},
@@ -5424,6 +5556,14 @@
           "price_note"
         ],
         "date_checked": "2026-11-13"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — LAMZU Maya X V2 — Charcoal Black (couleur en stock ouverte par le bouton d'achat)",
+        "url": "https://lamzu.com/products/lamzu-maya-x-v2?variant=69504108232738",
+        "fields": [
+          "price_note"
+        ],
+        "date_checked": "2026-12-08"
       }
     ]
   },
@@ -5588,7 +5728,7 @@
     "mcu": "Realtek",
     "price_eur": 54.9,
     "price_status": "verified",
-    "price_note": "Prix TTC en EUR affiché le 2026-11-18 par Maxesport (revendeur français) : 54,90 €. La boutique MCHOSE, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, variante « A7 V2 Ultra / White » en stock), ne vend qu'en dollars (47.60 USD) : aucune conversion faite ici (même règle que les LAMZU, choix du propriétaire du 2026-11-13).",
+    "price_note": "Épuisée sur la boutique officielle le 2026-12-08 (« A7 V2 Ultra / White » et toutes ses autres couleurs) : la souris n'est plus proposée tant qu'elle n'est pas de retour en stock. Prix TTC en EUR affiché le 2026-11-18 par Maxesport (revendeur français) : 54,90 €. La boutique MCHOSE, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, variante « A7 V2 Ultra / White » en stock), ne vend qu'en dollars (47.60 USD) : aucune conversion faite ici (même règle que les LAMZU, choix du propriétaire du 2026-11-13).",
     "dimension_status": "verified",
     "fit_status": "owner_spec",
     "conflicts": {},
@@ -5638,7 +5778,8 @@
         ],
         "date_checked": "2026-11-18"
       }
-    ]
+    ],
+    "en_stock": false
   },
   {
     "id": "mchose_k7_ultra",
@@ -5816,7 +5957,7 @@
     "mcu": "Realtek",
     "price_eur": 54.9,
     "price_status": "verified",
-    "price_note": "Prix TTC en EUR affiché le 2026-11-18 par Maxesport (revendeur français) : 54,90 €. La boutique MCHOSE, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, variante « L7 Ultra+ / Black » en stock), ne vend qu'en dollars (47.60 USD) : aucune conversion faite ici (même règle que les LAMZU, choix du propriétaire du 2026-11-13).",
+    "price_note": "Le 2026-12-08, la couleur ouverte par le bouton d'achat passe de « L7 Ultra+ / Black » (épuisée) à « L7 Ultra+ / White » (en stock, même prix sur la boutique) ; le prix publié ne change pas. Prix TTC en EUR affiché le 2026-11-18 par Maxesport (revendeur français) : 54,90 €. La boutique MCHOSE, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, variante « L7 Ultra+ / Black » en stock), ne vend qu'en dollars (47.60 USD) : aucune conversion faite ici (même règle que les LAMZU, choix du propriétaire du 2026-11-13).",
     "dimension_status": "verified",
     "fit_status": "owner_spec",
     "conflicts": {},
@@ -5865,6 +6006,515 @@
           "palm_grip_fit"
         ],
         "date_checked": "2026-11-18"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — MCHOSE L7 Ultra+ — L7 Ultra+ / White (couleur en stock ouverte par le bouton d'achat)",
+        "url": "https://www.mchose.store/products/mchose-l7-series-ultra-lightweight-wireless-gaming-mouse?variant=50181718376743",
+        "fields": [
+          "price_note"
+        ],
+        "date_checked": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "id": "gwolves_hts_plus_pro",
+    "brand": "G-Wolves",
+    "model": "HTS Plus Pro 8K",
+    "family": "G-Wolves HTS",
+    "budget_tier": "Haut de Gamme",
+    "length_mm": 117.0,
+    "width_max_mm": 61.0,
+    "height_mm": 40.0,
+    "weight_g": 28.0,
+    "shape": "Symmetrical",
+    "hump_position": "Rear",
+    "palm_grip_fit": "Moyen",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Élevé",
+    "fit_rationale": "G-Wolves présente la forme comme « refined for claw-grip precision » sans guide de prise : compatibilités reprises de la Scyrox V6 (119 × 61 × 40 mm, même largeur et même hauteur), choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3955",
+    "polling_hz": 8000,
+    "switches": "Magnétiques (TMR)",
+    "mcu": "Nordic 54L15",
+    "price_eur": 146.46,
+    "price_status": "converted",
+    "price_note": "Prix converti, affiché « ≈ 146,46 € » (demande du propriétaire du 2026-12-03) : la boutique G-Wolves, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze), ne vend qu'en dollars (159 USD relevés le 2026-12-03) et aucun revendeur français ne publie de prix en EUR ; 159 USD × 0,92115 (taux BCE du 2026-12-02) = 146,46 €, hors frais de douane et de port éventuels.",
+    "dimension_status": "verified",
+    "notes": "Ajout du 2026-12-03 (programme d'affiliation G-Wolves du propriétaire, GoAffPro, code AZE -10 $). Fiche officielle : 117 × 61 × 40 mm, ~28 g, PixArt PAW3955, Nordic 54L, switchs magnétiques TMR, 8 000 Hz. EloShapes : mêmes cotes (27,7 g), symétrique, bosse « Back - minimal » → « Rear ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "G-Wolves — fiche officielle HTS Plus Pro 8K (« Technical specifications »), variante Black 45980009267397, relevée le 2026-12-03",
+        "url": "https://shop.g-wolves.com/products/hts-plus-pro-8k-wireless-gaming-mouse-28g?variant=45980009267397",
+        "fields": [
+          "height_mm",
+          "length_mm",
+          "mcu",
+          "model",
+          "polling_hz",
+          "price_eur",
+          "price_note",
+          "sensor",
+          "switches",
+          "weight_g",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Taux de référence BCE du 2026-12-02 (1 USD = 0,92115 EUR), lu le 2026-12-03 sur api.frankfurter.dev (données de la Banque centrale européenne)",
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — G-Wolves HTS Plus Pro (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=g-wolves-hts-plus-pro",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, Scyrox V6 (119 × 61 × 40 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "id": "gwolves_vuk_medium",
+    "brand": "G-Wolves",
+    "model": "VUK Medium 8K",
+    "family": "G-Wolves VUK",
+    "budget_tier": "Haut de Gamme",
+    "length_mm": 117.0,
+    "width_max_mm": 61.0,
+    "height_mm": 38.0,
+    "weight_g": 29.8,
+    "shape": "Symmetrical",
+    "hump_position": "Mid",
+    "palm_grip_fit": "Moyen",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Élevé",
+    "fit_rationale": "G-Wolves écrit « Shape refined for claw grip » sans autre guide : compatibilités reprises de l'ATK A9 Mini (118,4 × 61,2 × 38,6 mm, bosse centrale), paume ramenée à « Moyen » pour une forme annoncée pour le claw ; choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3955",
+    "polling_hz": 8000,
+    "switches": "Mécaniques SPDT",
+    "mcu": "Nordic 54L15",
+    "price_eur": 128.04,
+    "price_status": "converted",
+    "price_note": "Prix converti, affiché « ≈ 128,04 € » (demande du propriétaire du 2026-12-03) : la boutique G-Wolves, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze), ne vend qu'en dollars (139 USD relevés le 2026-12-03) et aucun revendeur français ne publie de prix en EUR ; 139 USD × 0,92115 (taux BCE du 2026-12-02) = 128,04 €, hors frais de douane et de port éventuels.",
+    "dimension_status": "verified",
+    "notes": "Ajout du 2026-12-03 (programme d'affiliation G-Wolves du propriétaire). Fiche officielle : 117 × 61 × 38 mm, ~29,8 g, PixArt PAW3955, Nordic 54L, switchs SPDT, 8 000 Hz. EloShapes : 117,2 × 61,2 × 38 mm (concordant), symétrique, bosse « Center » → « Mid ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "G-Wolves — fiche officielle VUK Medium 8K (« Technical specifications »), variante Black 46741936636101, relevée le 2026-12-03",
+        "url": "https://shop.g-wolves.com/products/g-wolves-vuk-medium?variant=46741936636101",
+        "fields": [
+          "height_mm",
+          "length_mm",
+          "mcu",
+          "model",
+          "polling_hz",
+          "price_eur",
+          "price_note",
+          "sensor",
+          "switches",
+          "weight_g",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Taux de référence BCE du 2026-12-02 (1 USD = 0,92115 EUR), lu le 2026-12-03 sur api.frankfurter.dev (données de la Banque centrale européenne)",
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — G-Wolves VUK Medium (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=g-wolves-vuk-medium",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, ATK A9 Mini (118,4 × 61,2 × 38,6 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "waizowl_cloud_3950",
+    "brand": "Waizowl",
+    "model": "Cloud 3950",
+    "category": "Autre",
+    "family": "Waizowl Cloud",
+    "budget_tier": "Qualité-Prix",
+    "length_mm": 126.0,
+    "width_max_mm": 68.0,
+    "height_mm": 38.0,
+    "weight_g": 55.0,
+    "shape": "Symmetrical",
+    "hump_position": "Mid",
+    "button_height": "Inconnu",
+    "palm_grip_fit": "Élevé",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Moyen",
+    "fit_rationale": "Waizowl écrit « Designed for Larger Hands » sans guide de prise : compatibilités reprises de la MCHOSE K7 Ultra (127,3 × 63,8 × 39,9 mm, symétrique), souris du catalogue la plus proche en longueur ; choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3950",
+    "polling_hz": 8000,
+    "price_eur": 69.9,
+    "price_status": "verified",
+    "price_note": "Prix TTC en EUR affiché le 2026-12-03 par Maxesport (revendeur français) pour la Waizowl OGM Cloud 8K Wireless Black (« Pixart 3950 sensor, an 8KHz polling rate ») : 69,90 €. La boutique Waizowl, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze), ne vend qu'en dollars (95.99 USD) : aucune conversion faite ici (règle du propriétaire du 2026-11-13).",
+    "dimension_status": "single_source",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "notes": "Ajout du 2026-12-03 (programme d'affiliation Waizowl du propriétaire, GoAffPro, code aze -5 %). Fiche officielle « Cloud 3950 » : forme symétrique classique, « Designed for Larger Hands », 55 g ; aucune cote publiée en texte. Cotes, forme et bosse de la coque Cloud sur EloShapes (126 × 68 × 38 mm, symétrique, bosse « Center » → « Mid ») ; EloShapes décrit l'ancienne version PAW3395 à 4 000 Hz, d'où capteur (PAW3950) et fréquence (8 000 Hz) repris de Maxesport, MCU et switchs laissés vides (jamais devinés). Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "Waizowl — fiche officielle Cloud 3950 (variante crimson lion 53589534572823), relevée le 2026-12-03",
+        "url": "https://waizowl.com/products/%E9%9B%B2cloud-3950?variant=53589534572823",
+        "fields": [
+          "model",
+          "weight_g"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — Waizowl Cloud (cotes, forme et bosse de la coque, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=waizowl-ogm-cloud",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Maxesport (revendeur FR, prix TTC en EUR) — Waizowl OGM Cloud 8K Wireless Black : 69,90 €, en stock, capteur Pixart 3950 et 8 kHz annoncés, relevé le 2026-12-03",
+        "url": "https://maxesport.gg/products/waizowl-ogm-cloud-8k-wireless-black",
+        "fields": [
+          "polling_hz",
+          "price_eur",
+          "price_note",
+          "sensor"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, MCHOSE K7 Ultra (127,3 × 63,8 × 39,9 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {
+      "height_mm": {
+        "values": [
+          39.0,
+          40.0
+        ],
+        "sources": [
+          "Attack Shark — fiche officielle X8 Ultra (tableau comparatif X8)",
+          "EloShapes — Attack Shark X8 Ultra"
+        ],
+        "note": "Relevé du 2026-12-03 : la fiche officielle donne 125 × 63 × 39 mm, EloShapes 125,5 × 63 × 40 mm. La valeur du fabricant est retenue, l'autre reste écrite ici."
+      }
+    },
+    "id": "attackshark_x8_ultra",
+    "brand": "Attack Shark",
+    "model": "X8 Ultra",
+    "family": "Attack Shark X8",
+    "budget_tier": "Économique",
+    "length_mm": 125.0,
+    "width_max_mm": 63.0,
+    "height_mm": 39.0,
+    "weight_g": 55.0,
+    "shape": "Symmetrical",
+    "hump_position": "Mid",
+    "palm_grip_fit": "Élevé",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Moyen",
+    "fit_rationale": "Attack Shark ne publie aucune recommandation de prise : compatibilités reprises de l'ATK A9 Plus (125 × 63,5 × 40 mm, symétrique, bosse centrale), choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3950 MAX",
+    "polling_hz": 8000,
+    "switches": "Mécaniques Omron",
+    "mcu": "Nordic 52840",
+    "price_eur": 78.95,
+    "price_status": "verified",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur attackshark.fr (boutique officielle Attack Shark pour la France) : 78,95 € (variante « Noir », celle que le bouton d'achat ouvre). Relevé précédent : 67,95 €. Historique des relevés : Prix TTC en EUR affiché le 2026-12-03 par attackshark.fr (boutique officielle Attack Shark pour la France) : 67,95 €. attackshark.com, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze) et qui vend en dollars, affiche 59.49 USD : aucune conversion faite ici.",
+    "dimension_status": "verified",
+    "notes": "Ajout du 2026-12-03 (programme d'affiliation Attack Shark du propriétaire, GoAffPro, 8 %). Fiche officielle : PAW3950MAX, Nordic 52840, switchs Omron, 8 000 Hz sans fil, 125 × 63 × 39 mm. EloShapes : 125,5 × 63 × 40 mm, 55 g, symétrique, bosse « Center » → « Mid ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "Attack Shark — fiche officielle X8 Ultra (tableau comparatif X8, variante Black 50428650160426), relevée le 2026-12-03",
+        "url": "https://attackshark.com/products/attack-shark-x8-ultra-tri-mode-wireless-gaming-mouse-with-c06-ultra-cable?variant=50428650160426",
+        "fields": [
+          "height_mm",
+          "length_mm",
+          "mcu",
+          "model",
+          "polling_hz",
+          "sensor",
+          "switches",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — Attack Shark X8 Ultra (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-x8-ultra",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "weight_g",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "attackshark.fr (boutique officielle FR, prix TTC en EUR) — X8 ULTRA Noir : 67,95 €, en stock, relevé le 2026-12-03",
+        "url": "https://attackshark.fr/products/attack-shark-x8-ultra-tri-mode-wireless-gaming-mouse-with-c06-ultra-cable",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, ATK A9 Plus (125 × 63,5 × 40 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — Attack Shark X8 Ultra — Noir",
+        "url": "https://attackshark.fr/products/attack-shark-x8-ultra-tri-mode-wireless-gaming-mouse-with-c06-ultra-cable?variant=50428650160426",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "id": "attackshark_r11_ultra",
+    "brand": "Attack Shark",
+    "model": "R11 Ultra",
+    "family": "Attack Shark R11",
+    "budget_tier": "Haut de Gamme",
+    "length_mm": 124.0,
+    "width_max_mm": 65.5,
+    "height_mm": 38.0,
+    "weight_g": 49.0,
+    "shape": "Symmetrical",
+    "hump_position": "Rear",
+    "palm_grip_fit": "Élevé",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Moyen",
+    "fit_rationale": "Attack Shark ne publie aucune recommandation de prise : compatibilités reprises de la Pulsar Buzz X Medium (124,6 × 65,4 × 40 mm, symétrique, bosse arrière), fingertip « Moyen » comme l'ATK A9 Plus au même gabarit ; choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3950 MAX",
+    "polling_hz": 8000,
+    "switches": "Optiques Omron",
+    "mcu": "Nordic 52840",
+    "price_eur": 123.95,
+    "price_status": "verified",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur attackshark.fr (boutique officielle Attack Shark pour la France) : 123,95 € (variante « Noir Forgé / Par défaut », celle que le bouton d'achat ouvre). Relevé précédent : 99,95 €. Historique des relevés : Prix TTC en EUR affiché le 2026-12-03 par attackshark.fr (boutique officielle Attack Shark pour la France) : 99,95 €. attackshark.com, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze) et qui vend en dollars, affiche 87.99 USD : aucune conversion faite ici.",
+    "dimension_status": "single_source",
+    "notes": "Ajout du 2026-12-03 (programme Attack Shark du propriétaire). Fiche officielle : coque en fibre de carbone, 49 g, PAW3950MAX, Nordic 52840, switchs optiques, 8 000 Hz ; aucune cote publiée en texte. EloShapes : 124 × 65,5 × 38 mm, symétrique, bosse « Back - minimal » → « Rear ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "Attack Shark — fiche officielle R11 Ultra (variante Forged Black 50518717104426), relevée le 2026-12-03",
+        "url": "https://attackshark.com/products/attack-shark-r11-ultra-carbon-fiber-wireless-8k-paw3950max-gaming-mouse?variant=50518717104426",
+        "fields": [
+          "mcu",
+          "model",
+          "polling_hz",
+          "sensor",
+          "switches",
+          "weight_g"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — Attack Shark R11 Ultra (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r11-ultra",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "attackshark.fr (boutique officielle FR, prix TTC en EUR) — R11 ULTRA Noir Forgé : 99,95 €, en stock, relevé le 2026-12-03",
+        "url": "https://attackshark.fr/products/attack-shark-r11-ultra-carbon-fiber-wireless-8k-paw3950max-gaming-mouse",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, Pulsar Buzz X Medium (124,6 × 65,4 × 40 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — Attack Shark R11 Ultra — Noir Forgé / Par défaut",
+        "url": "https://attackshark.fr/products/attack-shark-r11-ultra-carbon-fiber-wireless-8k-paw3950max-gaming-mouse?variant=50518717104426",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "category": "Autre",
+    "button_height": "Inconnu",
+    "fit_status": "owner_spec",
+    "conflicts": {},
+    "id": "attackshark_x11_ultra",
+    "brand": "Attack Shark",
+    "model": "X11 Ultra",
+    "family": "Attack Shark X11",
+    "budget_tier": "Haut de Gamme",
+    "length_mm": 128.0,
+    "width_max_mm": 64.0,
+    "height_mm": 40.0,
+    "weight_g": 63.0,
+    "shape": "Symmetrical",
+    "hump_position": "Rear",
+    "palm_grip_fit": "Élevé",
+    "claw_grip_fit": "Élevé",
+    "fingertip_grip_fit": "Moyen",
+    "fit_rationale": "Attack Shark ne publie aucune recommandation de prise : compatibilités reprises de la MCHOSE K7 Ultra (127,3 × 63,8 × 39,9 mm, symétrique, bosse arrière), choix délégué par le propriétaire le 2026-12-03.",
+    "sensor": "PAW3950 MAX",
+    "polling_hz": 8000,
+    "switches": "Optiques Omron",
+    "mcu": "Nordic 54L15",
+    "price_eur": 123.95,
+    "price_status": "verified",
+    "price_note": "Prix EUR affiché le 2026-12-08 sur attackshark.fr (boutique officielle Attack Shark pour la France) : 123,95 € (variante « Noir », celle que le bouton d'achat ouvre). Relevé précédent : 101,95 €. Historique des relevés : Prix TTC en EUR affiché le 2026-12-03 par attackshark.fr (boutique officielle Attack Shark pour la France) : 101,95 €. attackshark.com, vers laquelle mène le bouton d'achat (lien affilié du propriétaire, ?ref=aze) et qui vend en dollars, affiche 90.19 USD : aucune conversion faite ici.",
+    "dimension_status": "single_source",
+    "notes": "Ajout du 2026-12-03 (programme Attack Shark du propriétaire). Fiche officielle : fibre de carbone, 63 g, PAW3950MAX, Nordic 54L15, switchs optiques Omron, 8 000 Hz ; aucune cote publiée en texte. EloShapes : 128 × 64 × 40 mm (59 g), symétrique, bosse « Back - minimal » → « Rear ». Hauteur des boutons non publiée : « Inconnu ».",
+    "sources": [
+      {
+        "label": "Attack Shark — fiche officielle X11 Ultra (variante Black 51130884784426), relevée le 2026-12-03",
+        "url": "https://attackshark.com/products/attack-shark-x11ultra?variant=51130884784426",
+        "fields": [
+          "mcu",
+          "model",
+          "polling_hz",
+          "sensor",
+          "switches",
+          "weight_g"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "EloShapes — Attack Shark X11 Ultra (cotes, forme et bosse, informations publiques et gratuites), relevé le 2026-12-03",
+        "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-x11-ultra",
+        "fields": [
+          "height_mm",
+          "hump_position",
+          "length_mm",
+          "shape",
+          "width_max_mm"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "attackshark.fr (boutique officielle FR, prix TTC en EUR) — X11 ULTRA Noir : 101,95 €, en stock, relevé le 2026-12-03",
+        "url": "https://attackshark.fr/products/attack-shark-x11ultra",
+        "fields": [
+          "price_eur",
+          "price_note"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Choix des modèles et des prises délégué par le propriétaire le 2026-12-03 (« Choisis les modèles que tu veux […] Même si tu veux tous les mettre, t'as le droit ») : prises reprises de la souris du catalogue au même gabarit, MCHOSE K7 Ultra (127,3 × 63,8 × 39,9 mm)",
+        "url": "https://github.com/francoiseargaud43-source/MouseDiscord/tree/claude/affiliations-2026-12-03",
+        "fields": [
+          "claw_grip_fit",
+          "fingertip_grip_fit",
+          "palm_grip_fit"
+        ],
+        "date_checked": "2026-12-03"
+      },
+      {
+        "label": "Relevé des boutiques du 2026-12-08 — Attack Shark X11 Ultra — Noir",
+        "url": "https://attackshark.fr/products/attack-shark-x11ultra?variant=51130884784426",
+        "fields": [
+          "price_eur"
+        ],
+        "date_checked": "2026-12-08"
       }
     ]
   }

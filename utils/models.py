@@ -20,7 +20,9 @@ HUMP_POSITIONS = frozenset({"Front", "Mid", "Rear", "Mid-Front", "Mid-Rear", "An
 SHAPES = frozenset({"Symmetrical", "Ergonomic", UNKNOWN})
 
 DIMENSION_STATUSES = frozenset({"verified", "single_source", "conflicting", "owner_spec", "owner_spec_unverified"})
-PRICE_STATUSES = frozenset({"owner_spec_unverified", "verified", "unknown"})
+# « converted » (2026-12-03, demande du propriétaire) : boutique qui ne vend qu'en dollars et aucun prix en
+# euros publié ailleurs : prix en dollars de la boutique converti au taux BCE, affiché « ≈ … € ».
+PRICE_STATUSES = frozenset({"owner_spec_unverified", "verified", "converted", "unknown"})
 # Provenance des compatibilités de prise (palm / claw / fingertip) :
 # - « owner_spec »         : valeurs fournies par le propriétaire (cahier des charges) ;
 # - « manufacturer_guide » : valeurs reprises d'une recommandation ÉCRITE du fabricant
@@ -191,6 +193,10 @@ class Mouse:
     polling_hz: int | None = None
     switches: str = ""                        # type de switchs documenté (texte libre, jamais deviné)
     mcu: str = ""                             # microcontrôleur documenté (texte libre)
+    # Stock relevé sur la boutique du bouton d'achat (tools/releve_boutiques.py, 2026-12-08) : False quand
+    # la souris est épuisée dans toutes ses couleurs. Elle n'est alors plus proposée (règle du propriétaire
+    # du 2026-11-12 : pas de souris épuisée dans le résultat) ; ses données restent, pour son retour.
+    en_stock: bool = True
     # Métadonnées de compatibilité
     fit_status: str = "owner_spec"
     family: str = ""

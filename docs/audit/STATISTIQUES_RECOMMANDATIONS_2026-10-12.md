@@ -1,6 +1,6 @@
 # Statistiques de recommandation — 2026-10-12
 
-Rapport **régénéré le 2026-10-14** sur le catalogue `data/mouse_db.json` du même jour : chaque régénération remplace les chiffres ci-dessous, la date du titre reste celle de la définition de la grille.
+Rapport **régénéré le 2026-12-08** sur le catalogue `data/mouse_db.json` du même jour : chaque régénération remplace les chiffres ci-dessous, la date du titre reste celle de la définition de la grille.
 
 Grille : **18 522 profils** (longueurs 140–240 mm  largeurs 60–125 mm  trois prises  trois thénars (sauté en Fingertip)  cinq modes et cinq budgets personnalisés).
 
@@ -8,161 +8,294 @@ Une « recommandation » = une souris affichée dans le résultat, à l'une des 
 
 ## Résultats vides et repli de coque (2026-10-12)
 
-- **Profils sans aucun résultat : 252** sur 18522 (1.4 %).
-  - budget inférieur à la souris qui convient la moins chère : 252
+- **Profils sans aucun résultat : 420** sur 18522 (2.3 %).
+  - budget inférieur à la souris qui convient la moins chère : 420
   - dont profils où au moins une souris est « à vérifier » faute d'une donnée publiée (compatibilité de prise) : **0**
-- **Profils où DEUX places montrent la même coque : 1367** (7.4 %).
+- **Profils où DEUX places montrent la même coque : 795** (4.3 %).
   C'est le repli documenté de `result_slots()` : quand la zone ne contient rien d'autre, une place reprend la même coque plutôt que de disparaître — mesuré, jamais supposé. Depuis la décision du 2026-10-12, la préférence « jamais deux fois la même coque » vaut pour les TROIS places : la troisième ne prend une variante déjà affichée que si aucune autre coque n'existe dans sa fenêtre. Les paires concernées, par fréquence :
-  - `atk_a9_plus` + `atk_a9_ultimate` : 786 profils
-  - `pulsar_x2_crazylight_mini` + `pulsar_x2_v3_mini` : 210 profils
-  - `atk_f1_ultimate` + `atk_f1_v2` : 164 profils
-  - `atk_u2` + `atk_u2_v2_ultimate` : 105 profils
-  - `pulsar_x2h_crazylight_mini` + `pulsar_x2h_v3_mini` : 96 profils
-  - `atk_ghost_extreme` + `atk_ghost_ultimate` : 6 profils
+  - `atk_a9_plus` + `atk_a9_ultimate` : 657 profils
+  - `atk_f1_ultimate` + `atk_f1_v2` : 51 profils
+  - `pulsar_xlite_crazylight_mini` + `pulsar_xlite_v4_mini` : 42 profils
+  - `pulsar_x2_crazylight_mini` + `pulsar_x2_v3_mini` : 30 profils
+  - `pulsar_zywoo_chosen_gen2_mini` + `pulsar_zywoo_chosen_gen3_mini` : 15 profils
   Depuis la décision du 2026-10-12, l'alternative est déjà élargie une fois au-delà de la zone du mode (±5 points) — mais uniquement vers une souris qui ne coûte pas plus cher que le match idéal, et seulement quand la zone du mode ne contient que des variantes de la coque retenue. Le repli ci-dessus ne subsiste donc que là où même cet élargissement ne trouve pas d'autre coque à prix égal ou inférieur.
 
 ## Nombre de fois où chaque souris est recommandée
 
-- **Places remplies** : 0 place(s) : 252 · 1 place(s) : 1086 · 2 place(s) : 1134 · 3 place(s) : 16050 — dont **16050 profils à trois places** (86.65 % de la grille). Troisième place : « ➕ L'autre option » 9509 fois · « 💸 L'économie » 4962 fois · « 🔎 Autre piste » 1579 fois. Le libellé suit le prix réel (décision du propriétaire du 2026-10-12) : la place reste remplie même quand plus rien n'est moins cher, et elle ne ment pas sur son rôle. Deuxième place : « 🥈 L'alternative » 15337 fois, « 🔎 Autre piste » 1847 fois (dernier palier : la zone du mode ne contenait rien de comparable, la ligne le dit).
+- **Places remplies** : 0 place(s) : 420 · 1 place(s) : 588 · 2 place(s) : 2100 · 3 place(s) : 15414 — dont **15414 profils à trois places** (83.22 % de la grille). Troisième place : « 💸 L'économie » 8875 fois · « ➕ L'autre option » 5813 fois · « 🔎 Autre piste » 726 fois. Le libellé suit le prix réel (décision du propriétaire du 2026-10-12) : la place reste remplie même quand plus rien n'est moins cher, et elle ne ment pas sur son rôle. Deuxième place : « 🥈 L'alternative » 15570 fois, « 🔎 Autre piste » 1944 fois (dernier palier : la zone du mode ne contenait rien de comparable, la ligne le dit).
 
-| Souris | Idéal | Alternative | 3e place | Total | % des profils |
-|---|---:|---:|---:|---:|---:|
-| VXE Dragonfly V3 / V3 Pro | 3693 | 2226 | 2469 | 8388 | 45.3 % |
-| ATK Blazing Sky U2 / U2 Plus / U2 Ultimate | 2097 | 2190 | 2241 | 6528 | 35.2 % |
-| ATK X1 V2 Ultra Max 2.0 | 3204 | 1854 | 1086 | 6144 | 33.2 % |
-| ATK A9 Plus | 1794 | 1989 | 2209 | 5992 | 32.4 % |
-| ATK Blazing Sky F1 V2 | 1218 | 2249 | 964 | 4431 | 23.9 % |
-| VXE Dragonfly R1 / R1 Pro | 456 | 1752 | 1931 | 4139 | 22.3 % |
-| ATK A9 Mini | 1515 | 807 | 623 | 2945 | 15.9 % |
-| ATK A9 Ultimate | 588 | 120 | 903 | 1611 | 8.7 % |
-| Pulsar X2 v3 Mini | 1017 | 500 | 3 | 1520 | 8.2 % |
-| Scyrox V6 | 673 | 290 | 444 | 1407 | 7.6 % |
-| ATK ZERO | 267 | 459 | 426 | 1152 | 6.2 % |
-| VXE MAD R / MAD R Major | 45 | 210 | 765 | 1020 | 5.5 % |
-| ATK Phantom Ultimate | 246 | 330 | 219 | 795 | 4.3 % |
-| ATK GHOST Ultimate | 93 | 354 | 291 | 738 | 4.0 % |
-| ATK Z1 V2 Ultimate | 111 | 219 | 369 | 699 | 3.8 % |
-| Scyrox V8 / V8S | 229 | 249 | 169 | 647 | 3.5 % |
-| Pulsar Xlite v4 Mini | 303 | 288 | 39 | 630 | 3.4 % |
-| ATK F1 V3 Ultimate+ | 388 | 33 | 125 | 546 | 2.9 % |
-| ATK Y9 Ultimate | 0 | 351 | 159 | 510 | 2.8 % |
-| Pulsar X2A v3 | 135 | 177 | 6 | 318 | 1.7 % |
-| Pulsar X2H v3 Mini | 0 | 108 | 108 | 216 | 1.2 % |
-| Pulsar X2 CrazyLight Mini | 0 | 210 | 0 | 210 | 1.1 % |
-| Pulsar Xlite v4 Large | 0 | 90 | 90 | 180 | 1.0 % |
-| ATK U2 V2 Mini | 0 | 33 | 126 | 159 | 0.9 % |
-| ATK U2 V2 Ultimate | 90 | 12 | 57 | 159 | 0.9 % |
-| ATK Fierce X | 27 | 51 | 27 | 105 | 0.6 % |
-| Pulsar X2H CrazyLight Mini | 0 | 0 | 96 | 96 | 0.5 % |
-| ATK GHOST Extreme | 81 | 0 | 6 | 87 | 0.5 % |
-| ATK Duckbill | 0 | 27 | 57 | 84 | 0.5 % |
-| ATK A9 Air | 0 | 0 | 24 | 24 | 0.1 % |
-| Pulsar Xlite v4 Medium | 0 | 6 | 12 | 18 | 0.1 % |
-| Pulsar Xlite CrazyLight Medium | 0 | 0 | 6 | 6 | 0.0 % |
-| ATK Blazing Sky U2 Mini | 0 | 0 | 0 | 0 | 0.0 % |
-| ATK Dragonfly A9 NB Ultra | 0 | 0 | 0 | 0 | 0.0 % |
-| Pulsar X2 CrazyLight Medium | 0 | 0 | 0 | 0 | 0.0 % |
-| VXE Dragonfly X3 / X3 Pro / X3 Turbo | 0 | 0 | 0 | 0 | 0.0 % |
+| Souris | Idéal | Alternative | 3e place | Total | % des profils | Au même % (bloc) | % avec le bloc |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| VXE Dragonfly V3 / V3 Pro | 2202 | 2108 | 2932 | 7242 | 39.1 % | 51 | 39.4 % |
+| ATK A9 Plus | 1365 | 1830 | 3156 | 6351 | 34.3 % | 30 | 34.5 % |
+| ATK X1 V2 Ultra Max 2.0 | 3528 | 1455 | 993 | 5976 | 32.3 % | 246 | 33.6 % |
+| VXE Dragonfly R1 / R1 Pro | 996 | 1407 | 2244 | 4647 | 25.1 % | 0 | 25.1 % |
+| ATK ZERO | 645 | 1360 | 1132 | 3137 | 16.9 % | 541 | 19.9 % |
+| ATK F1 V3 Ultimate+ | 1420 | 1430 | 78 | 2928 | 15.8 % | 0 | 15.8 % |
+| ATK Blazing Sky F1 V2 | 1679 | 328 | 443 | 2450 | 13.2 % | 0 | 13.2 % |
+| ATK A9 Mini | 972 | 513 | 354 | 1839 | 9.9 % | 414 | 12.2 % |
+| MCHOSE L7 Ultra | 306 | 523 | 996 | 1825 | 9.9 % | 85 | 10.3 % |
+| Pulsar X2 v3 Mini | 1173 | 534 | 3 | 1710 | 9.2 % | 752 | 13.3 % |
+| ATK Phantom Ultimate | 483 | 834 | 69 | 1386 | 7.5 % | 72 | 7.9 % |
+| Attack Shark X11 Ultra | 135 | 1167 | 36 | 1338 | 7.2 % | 663 | 10.8 % |
+| ATK A9 Ultimate | 933 | 393 | 6 | 1332 | 7.2 % | 336 | 9.0 % |
+| Scyrox V6S | 366 | 351 | 404 | 1121 | 6.1 % | 573 | 9.1 % |
+| Attack Shark X8 Ultra | 390 | 579 | 39 | 1008 | 5.4 % | 1857 | 15.5 % |
+| MCHOSE K7 Ultra | 75 | 258 | 645 | 978 | 5.3 % | 879 | 10.0 % |
+| Scyrox V12L | 0 | 0 | 888 | 888 | 4.8 % | 201 | 5.9 % |
+| Pulsar STA-X Medium | 354 | 474 | 0 | 828 | 4.5 % | 1704 | 13.7 % |
+| ATK GHOST Extreme | 399 | 351 | 45 | 795 | 4.3 % | 459 | 6.8 % |
+| Pulsar Xlite v4 Mini | 219 | 210 | 72 | 501 | 2.7 % | 297 | 4.3 % |
+| G-Wolves VUK Medium 8K | 105 | 174 | 69 | 348 | 1.9 % | 456 | 4.3 % |
+| Pulsar JV-X | 48 | 249 | 15 | 312 | 1.7 % | 918 | 6.6 % |
+| Pulsar TenZ Signature Edition 2.0 Mini | 39 | 135 | 84 | 258 | 1.4 % | 54 | 1.7 % |
+| Pulsar X2 CrazyLight Medium | 108 | 147 | 0 | 255 | 1.4 % | 926 | 6.4 % |
+| MCHOSE L7 Ultra+ | 0 | 9 | 225 | 234 | 1.3 % | 30 | 1.4 % |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Mini | 96 | 93 | 0 | 189 | 1.0 % | 177 | 2.0 % |
+| ATK Z1 V2 Ultimate | 15 | 159 | 9 | 183 | 1.0 % | 210 | 2.1 % |
+| Scyrox V8S | 0 | 78 | 66 | 144 | 0.8 % | 943 | 5.9 % |
+| Scyrox V12M | 9 | 12 | 114 | 135 | 0.7 % | 102 | 1.3 % |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Mini | 30 | 36 | 66 | 132 | 0.7 % | 42 | 0.9 % |
+| G-Wolves HTS Plus Pro 8K | 0 | 114 | 0 | 114 | 0.6 % | 228 | 1.8 % |
+| Pulsar X2H v3 Mini | 0 | 15 | 78 | 93 | 0.5 % | 126 | 1.2 % |
+| VXE MAD R / MAD R Major | 0 | 12 | 63 | 75 | 0.4 % | 123 | 1.1 % |
+| ATK U2 V2 Ultimate | 0 | 54 | 0 | 54 | 0.3 % | 267 | 1.7 % |
+| ATK Y9 Ultimate | 0 | 54 | 0 | 54 | 0.3 % | 24 | 0.4 % |
+| Pulsar Xlite CrazyLight Mini | 0 | 6 | 36 | 42 | 0.2 % | 0 | 0.2 % |
+| LAMZU Paro Aurora | 0 | 27 | 9 | 36 | 0.2 % | 141 | 1.0 % |
+| Pulsar X2 CrazyLight Mini | 0 | 30 | 0 | 30 | 0.2 % | 0 | 0.2 % |
+| Pulsar X2F CrazyLight (Pulsar LAB) | 0 | 5 | 21 | 26 | 0.1 % | 3 | 0.2 % |
+| ATK GHOST Ultimate | 12 | 0 | 6 | 18 | 0.1 % | 0 | 0.1 % |
+| LAMZU Maya X V2 | 0 | 0 | 12 | 12 | 0.1 % | 369 | 2.1 % |
+| ATK Duckbill | 0 | 0 | 3 | 3 | 0.0 % | 66 | 0.4 % |
+| LAMZU Thorn V2 | 0 | 0 | 3 | 3 | 0.0 % | 21 | 0.1 % |
+| ATK A9 Air | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| ATK Blazing Sky U2 Mini | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| ATK Dragonfly A9 NB Ultra | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| ATK U2 V2 Mini | 0 | 0 | 0 | 0 | 0.0 % | 81 | 0.4 % |
+| Attack Shark R11 Ultra | 0 | 0 | 0 | 0 | 0.0 % | 48 | 0.3 % |
+| MCHOSE A7 V2 Ultra | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar BUZZ-X Medium | 0 | 0 | 0 | 0 | 0.0 % | 9 | 0.0 % |
+| Pulsar CARPE-X Medium | 0 | 0 | 0 | 0 | 0.0 % | 489 | 2.6 % |
+| Pulsar Feinmann F01 | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar Jinggg-X Medium | 0 | 0 | 0 | 0 | 0.0 % | 78 | 0.4 % |
+| Pulsar Susanto-X 2.0 Large | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar Susanto-X 2.0 Medium | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar TenZ Signature Edition 2.0 Medium | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar X2A v3 | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar X2H CrazyLight Medium | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar X2H CrazyLight Mini | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar X2N CrazyLight Medium | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar X2N CrazyLight Mini | 0 | 0 | 0 | 0 | 0.0 % | 6 | 0.0 % |
+| Pulsar X3 CrazyLight Medium | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar X3 CrazyLight Mini | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar Xlite CrazyLight Medium | 0 | 0 | 0 | 0 | 0.0 % | 21 | 0.1 % |
+| Pulsar Xlite v4 Medium | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Medium | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Medium | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Pulsar eS FS-1 | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| VXE Dragonfly X3 / X3 Pro / X3 Turbo | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
+| Waizowl Cloud 3950 | 0 | 0 | 0 | 0 | 0.0 % | 0 | 0.0 % |
 
 ## Souris jamais recommandées
 
-**4 souris sur 36** ne sortent jamais sur cette grille :
+**20 souris sur 70** ne sortent jamais sur cette grille :
 
+- **ATK A9 Air** (`atk_a9_air`)
 - **ATK Blazing Sky U2 Mini** (`atk_u2_mini`)
 - **ATK Dragonfly A9 NB Ultra** (`atk_a9_nb`)
-- **Pulsar X2 CrazyLight Medium** (`pulsar_x2_crazylight_medium`)
+- **MCHOSE A7 V2 Ultra** (`mchose_a7_v2_ultra`)
+- **Pulsar Feinmann F01** (`pulsar_feinmann_f01`)
+- **Pulsar Susanto-X 2.0 Large** (`pulsar_susanto_x_2_large`)
+- **Pulsar Susanto-X 2.0 Medium** (`pulsar_susanto_x_2_medium`)
+- **Pulsar TenZ Signature Edition 2.0 Medium** (`pulsar_tenz_signature_2_medium`)
+- **Pulsar X2A v3** (`pulsar_x2a_v3_medium`)
+- **Pulsar X2H CrazyLight Medium** (`pulsar_x2h_crazylight_medium`)
+- **Pulsar X2H CrazyLight Mini** (`pulsar_x2h_crazylight_mini`)
+- **Pulsar X2N CrazyLight Medium** (`pulsar_x2n_crazylight_medium`)
+- **Pulsar X3 CrazyLight Medium** (`pulsar_x3_crazylight_medium`)
+- **Pulsar X3 CrazyLight Mini** (`pulsar_x3_crazylight_mini`)
+- **Pulsar Xlite v4 Medium** (`pulsar_xlite_v4_medium`)
+- **Pulsar ZywOo The Chosen Mouse Gen.2 Medium** (`pulsar_zywoo_chosen_gen2_medium`)
+- **Pulsar ZywOo The Chosen Mouse Gen.3 Medium** (`pulsar_zywoo_chosen_gen3_medium`)
+- **Pulsar eS FS-1** (`pulsar_es_fs1`)
 - **VXE Dragonfly X3 / X3 Pro / X3 Turbo** (`vxe_x3`)
+- **Waizowl Cloud 3950** (`waizowl_cloud_3950`)
 
 ### Pourquoi elles ne sortent pas
 
 | Souris | Notée | En attente (donnée manquante) | Écartée | Motif principal |
 |---|---:|---:|---:|---|
-| ATK Blazing Sky U2 Mini | 5544 | 3780 | 9198 | donnée absente : hauteur des boutons, prise Palm · notée, jamais affichée : la 1re place revient à **VXE Dragonfly V3 / V3 Pro** sur 1131 des 5544 profils où elle reste éligible · **une variante de sa coque (ATK U2 V2 Mini) est classée devant elle sur 5544 des 5544 profils où elle est notée** — coque identique, prix différent |
-| ATK Dragonfly A9 NB Ultra | 9576 | 0 | 8946 | notée, jamais affichée : la 1re place revient à **ATK X1 V2 Ultra Max 2.0** sur 1284 des 9576 profils où elle reste éligible · **une variante de sa coque (ATK A9 Plus) est classée devant elle sur 9576 des 9576 profils où elle est notée**, dont 7146 avec ATK A9 Plus — coque identique, prix différent |
-| Pulsar X2 CrazyLight Medium | 4830 | 3360 | 10332 | donnée absente : prise Palm · notée, jamais affichée : la 1re place revient à **Pulsar X2 v3 Mini** sur 1017 des 4830 profils où elle reste éligible · **une variante de sa coque (Pulsar X2A v3) est classée devant elle sur 4830 des 4830 profils où elle est notée** — coque identique, prix différent |
-| VXE Dragonfly X3 / X3 Pro / X3 Turbo | 1792 | 10752 | 5978 | donnée absente : position de la bosse, hauteur des boutons · notée, jamais affichée : la 1re place revient à **VXE Dragonfly V3 / V3 Pro** sur 1056 des 1792 profils où elle reste éligible |
+| ATK A9 Air | 9576 | 0 | 8946 | notée, jamais affichée : la 1re place revient à **ATK F1 V3 Ultimate+** sur 1292 des 9576 profils où elle reste éligible · **une variante de sa coque (ATK A9 Ultimate) est classée devant elle sur 9576 des 9576 profils où elle est notée**, dont 8412 avec ATK A9 Ultimate — coque identique, prix différent |
+| ATK Blazing Sky U2 Mini | 0 | 0 | 18522 | donnée absente : hauteur des boutons, prise Palm · jamais notée : écartée par une règle éliminatoire, un budget ou un prix |
+| ATK Dragonfly A9 NB Ultra | 7980 | 0 | 10542 | notée, jamais affichée : la 1re place revient à **ATK A9 Plus** sur 999 des 7980 profils où elle reste éligible · **une variante de sa coque (ATK A9 Ultimate) est classée devant elle sur 7980 des 7980 profils où elle est notée**, dont 6816 avec ATK A9 Ultimate — coque identique, prix différent |
+| MCHOSE A7 V2 Ultra | 0 | 0 | 18522 | donnée absente : hauteur des boutons · jamais notée : écartée par une règle éliminatoire, un budget ou un prix |
+| Pulsar Feinmann F01 | 0 | 5208 | 13314 | donnée absente : position de la bosse, hauteur des boutons, prise Claw, prise Fingertip · en attente sur toute la grille : aucune place tant qu'une donnée manque |
+| Pulsar Susanto-X 2.0 Large | 0 | 7140 | 11382 | donnée absente : position de la bosse, hauteur des boutons, prise Palm, prise Fingertip · en attente sur toute la grille : aucune place tant qu'une donnée manque |
+| Pulsar Susanto-X 2.0 Medium | 0 | 7770 | 10752 | donnée absente : position de la bosse, hauteur des boutons, prise Palm, prise Fingertip · en attente sur toute la grille : aucune place tant qu'une donnée manque |
+| Pulsar TenZ Signature Edition 2.0 Medium | 0 | 7770 | 10752 | donnée absente : position de la bosse, hauteur des boutons, prise Palm, prise Fingertip · en attente sur toute la grille : aucune place tant qu'une donnée manque |
+| Pulsar X2A v3 | 0 | 0 | 18522 | donnée absente : prise Palm · jamais notée : écartée par une règle éliminatoire, un budget ou un prix |
+| Pulsar X2H CrazyLight Medium | 3360 | 4515 | 10647 | donnée absente : hauteur des boutons, prise Palm, prise Fingertip · notée, jamais affichée : la 1re place revient à **Pulsar X2 v3 Mini** sur 708 des 3360 profils où elle reste éligible |
+| Pulsar X2H CrazyLight Mini | 3990 | 2520 | 12012 | donnée absente : hauteur des boutons, prise Palm · notée, jamais affichée : la 1re place revient à **Pulsar X2 v3 Mini** sur 1173 des 3990 profils où elle reste éligible · **une variante de sa coque (Pulsar X2H v3 Mini) est classée devant elle sur 3990 des 3990 profils où elle est notée** — coque identique, prix différent |
+| Pulsar X2N CrazyLight Medium | 3120 | 4020 | 11382 | donnée absente : hauteur des boutons, prise Palm, prise Fingertip · notée, jamais affichée : la 1re place revient à **ATK F1 V3 Ultimate+** sur 513 des 3120 profils où elle reste éligible |
+| Pulsar X3 CrazyLight Medium | 720 | 720 | 17082 | donnée absente : hauteur des boutons, prise Claw, prise Fingertip · notée, jamais affichée : la 1re place revient à **ATK A9 Ultimate** sur 162 des 720 profils où elle reste éligible |
+| Pulsar X3 CrazyLight Mini | 2025 | 2655 | 13842 | donnée absente : hauteur des boutons, prise Claw, prise Fingertip · notée, jamais affichée : la 1re place revient à **ATK Phantom Ultimate** sur 363 des 2025 profils où elle reste éligible |
+| Pulsar Xlite v4 Medium | 0 | 0 | 18522 | donnée absente : hauteur des boutons, prise Fingertip · jamais notée : écartée par une règle éliminatoire, un budget ou un prix |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Medium | 0 | 4125 | 14397 | donnée absente : position de la bosse, hauteur des boutons, prise Claw, prise Fingertip · en attente sur toute la grille : aucune place tant qu'une donnée manque |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Medium | 0 | 4125 | 14397 | donnée absente : position de la bosse, hauteur des boutons, prise Claw, prise Fingertip · en attente sur toute la grille : aucune place tant qu'une donnée manque |
+| Pulsar eS FS-1 | 0 | 0 | 18522 | donnée absente : position de la bosse, hauteur des boutons, prise Fingertip · jamais notée : écartée par une règle éliminatoire, un budget ou un prix |
+| VXE Dragonfly X3 / X3 Pro / X3 Turbo | 1792 | 10752 | 5978 | donnée absente : position de la bosse, hauteur des boutons · notée, jamais affichée : la 1re place revient à **ATK F1 V3 Ultimate+** sur 448 des 1792 profils où elle reste éligible |
+| Waizowl Cloud 3950 | 4440 | 0 | 14082 | donnée absente : hauteur des boutons · notée, jamais affichée : la 1re place revient à **ATK X1 V2 Ultra Max 2.0** sur 843 des 4440 profils où elle reste éligible |
 
 ## Par mode (nombre de sorties)
 
 | Souris | Économique | Qualité/Prix | Haut de gamme | Peu importe le prix | Budget personnalisé |
 |---|---|---|---|---|---|
-| VXE Dragonfly V3 / V3 Pro | 798 | 780 | 780 | 780 | 5250 |
-| ATK Blazing Sky U2 / U2 Plus / U2 Ultimate | 639 | 591 | 576 | 576 | 4146 |
-| ATK X1 V2 Ultra Max 2.0 | 495 | 831 | 720 | 735 | 3363 |
-| ATK A9 Plus | 645 | 762 | 531 | 519 | 3535 |
-| ATK Blazing Sky F1 V2 | 571 | 528 | 448 | 232 | 2652 |
-| VXE Dragonfly R1 / R1 Pro | 267 | 183 | 183 | 183 | 3323 |
-| ATK A9 Mini | 345 | 390 | 360 | 423 | 1427 |
-| ATK A9 Ultimate | 225 | 159 | 312 | 378 | 537 |
-| Pulsar X2 v3 Mini | 80 | 360 | 360 | 360 | 360 |
-| Scyrox V6 | 186 | 213 | 318 | 213 | 477 |
-| ATK ZERO | 219 | 203 | 120 | 182 | 428 |
-| VXE MAD R / MAD R Major | 267 | 33 | 30 | 33 | 657 |
-| ATK Phantom Ultimate | 150 | 150 | 174 | 171 | 150 |
-| ATK GHOST Ultimate | 165 | 114 | 117 | 75 | 267 |
-| ATK Z1 V2 Ultimate | 147 | 81 | 105 | 75 | 291 |
-| Scyrox V8 / V8S | 84 | 76 | 252 | 76 | 159 |
-| Pulsar Xlite v4 Mini | 42 | 147 | 147 | 147 | 147 |
-| ATK F1 V3 Ultimate+ | 33 | 9 | 53 | 341 | 110 |
-| ATK Y9 Ultimate | 138 | 66 | 54 | 54 | 198 |
-| Pulsar X2A v3 | 6 | 78 | 78 | 78 | 78 |
-| Pulsar X2H v3 Mini | 72 | 36 | 36 | 36 | 36 |
-| Pulsar X2 CrazyLight Mini | 42 | 42 | 42 | 42 | 42 |
-| Pulsar Xlite v4 Large | 36 | 36 | 36 | 36 | 36 |
-| ATK U2 V2 Mini | 81 | 6 | 6 | 3 | 63 |
-| ATK U2 V2 Ultimate | 69 | 0 | 45 | 45 | 0 |
-| ATK Fierce X | 21 | 18 | 9 | 18 | 39 |
-| Pulsar X2H CrazyLight Mini | 24 | 18 | 18 | 18 | 18 |
-| ATK GHOST Extreme | 6 | 0 | 0 | 81 | 0 |
-| ATK Duckbill | 21 | 12 | 12 | 12 | 27 |
-| ATK A9 Air | 24 | 0 | 0 | 0 | 0 |
-| Pulsar Xlite v4 Medium | 18 | 0 | 0 | 0 | 0 |
-| Pulsar Xlite CrazyLight Medium | 6 | 0 | 0 | 0 | 0 |
+| VXE Dragonfly V3 / V3 Pro | 669 | 627 | 621 | 621 | 4704 |
+| ATK A9 Plus | 822 | 747 | 609 | 609 | 3564 |
+| ATK X1 V2 Ultra Max 2.0 | 573 | 711 | 699 | 699 | 3294 |
+| VXE Dragonfly R1 / R1 Pro | 204 | 204 | 204 | 204 | 3831 |
+| ATK ZERO | 321 | 246 | 363 | 363 | 1844 |
+| ATK F1 V3 Ultimate+ | 489 | 318 | 486 | 486 | 1149 |
+| ATK Blazing Sky F1 V2 | 205 | 259 | 64 | 48 | 1874 |
+| ATK A9 Mini | 219 | 309 | 306 | 306 | 699 |
+| MCHOSE L7 Ultra | 354 | 182 | 152 | 152 | 985 |
+| Pulsar X2 v3 Mini | 45 | 418 | 405 | 421 | 421 |
+| ATK Phantom Ultimate | 444 | 240 | 234 | 234 | 234 |
+| Attack Shark X11 Ultra | 222 | 279 | 279 | 279 | 279 |
+| ATK A9 Ultimate | 24 | 66 | 285 | 285 | 672 |
+| Scyrox V6S | 137 | 173 | 186 | 186 | 439 |
+| Attack Shark X8 Ultra | 99 | 177 | 177 | 177 | 378 |
+| MCHOSE K7 Ultra | 144 | 138 | 135 | 135 | 426 |
+| Scyrox V12L | 258 | 186 | 108 | 108 | 228 |
+| Pulsar STA-X Medium | 0 | 207 | 207 | 207 | 207 |
+| ATK GHOST Extreme | 120 | 108 | 111 | 111 | 345 |
+| Pulsar Xlite v4 Mini | 33 | 114 | 114 | 114 | 126 |
+| G-Wolves VUK Medium 8K | 132 | 54 | 54 | 54 | 54 |
+| Pulsar JV-X | 24 | 72 | 72 | 72 | 72 |
+| Pulsar TenZ Signature Edition 2.0 Mini | 30 | 57 | 57 | 57 | 57 |
+| Pulsar X2 CrazyLight Medium | 3 | 63 | 63 | 63 | 63 |
+| MCHOSE L7 Ultra+ | 99 | 15 | 15 | 15 | 90 |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Mini | 15 | 48 | 63 | 63 | 0 |
+| ATK Z1 V2 Ultimate | 51 | 27 | 24 | 24 | 57 |
+| Scyrox V8S | 43 | 10 | 10 | 10 | 71 |
+| Scyrox V12M | 78 | 18 | 6 | 6 | 27 |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Mini | 15 | 27 | 15 | 12 | 63 |
+| G-Wolves HTS Plus Pro 8K | 93 | 12 | 3 | 3 | 3 |
+| Pulsar X2H v3 Mini | 33 | 15 | 15 | 15 | 15 |
+| VXE MAD R / MAD R Major | 51 | 0 | 0 | 0 | 24 |
+| ATK U2 V2 Ultimate | 54 | 0 | 0 | 0 | 0 |
+| ATK Y9 Ultimate | 9 | 9 | 9 | 9 | 18 |
+| Pulsar Xlite CrazyLight Mini | 9 | 9 | 6 | 9 | 9 |
+| LAMZU Paro Aurora | 12 | 6 | 6 | 6 | 6 |
+| Pulsar X2 CrazyLight Mini | 6 | 6 | 6 | 6 | 6 |
+| Pulsar X2F CrazyLight (Pulsar LAB) | 11 | 5 | 5 | 5 | 0 |
+| ATK GHOST Ultimate | 6 | 12 | 0 | 0 | 0 |
+| LAMZU Maya X V2 | 12 | 0 | 0 | 0 | 0 |
+| ATK Duckbill | 3 | 0 | 0 | 0 | 0 |
+| LAMZU Thorn V2 | 3 | 0 | 0 | 0 | 0 |
+| ATK A9 Air | 0 | 0 | 0 | 0 | 0 |
 | ATK Blazing Sky U2 Mini | 0 | 0 | 0 | 0 | 0 |
 | ATK Dragonfly A9 NB Ultra | 0 | 0 | 0 | 0 | 0 |
-| Pulsar X2 CrazyLight Medium | 0 | 0 | 0 | 0 | 0 |
+| ATK U2 V2 Mini | 0 | 0 | 0 | 0 | 0 |
+| Attack Shark R11 Ultra | 0 | 0 | 0 | 0 | 0 |
+| MCHOSE A7 V2 Ultra | 0 | 0 | 0 | 0 | 0 |
+| Pulsar BUZZ-X Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar CARPE-X Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar Feinmann F01 | 0 | 0 | 0 | 0 | 0 |
+| Pulsar Jinggg-X Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar Susanto-X 2.0 Large | 0 | 0 | 0 | 0 | 0 |
+| Pulsar Susanto-X 2.0 Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar TenZ Signature Edition 2.0 Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar X2A v3 | 0 | 0 | 0 | 0 | 0 |
+| Pulsar X2H CrazyLight Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar X2H CrazyLight Mini | 0 | 0 | 0 | 0 | 0 |
+| Pulsar X2N CrazyLight Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar X2N CrazyLight Mini | 0 | 0 | 0 | 0 | 0 |
+| Pulsar X3 CrazyLight Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar X3 CrazyLight Mini | 0 | 0 | 0 | 0 | 0 |
+| Pulsar Xlite CrazyLight Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar Xlite v4 Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Medium | 0 | 0 | 0 | 0 | 0 |
+| Pulsar eS FS-1 | 0 | 0 | 0 | 0 | 0 |
 | VXE Dragonfly X3 / X3 Pro / X3 Turbo | 0 | 0 | 0 | 0 | 0 |
+| Waizowl Cloud 3950 | 0 | 0 | 0 | 0 | 0 |
 
 ## Par prise (nombre de sorties)
 
 | Souris | Palm | Claw | Fingertip |
 |---|---:|---:|---:|
-| VXE Dragonfly V3 / V3 Pro | 2817 | 2925 | 2646 |
-| ATK Blazing Sky U2 / U2 Plus / U2 Ultimate | 3882 | 2646 | 0 |
-| ATK X1 V2 Ultra Max 2.0 | 3369 | 2775 | 0 |
-| ATK A9 Plus | 3060 | 2442 | 490 |
-| ATK Blazing Sky F1 V2 | 0 | 2736 | 1695 |
-| VXE Dragonfly R1 / R1 Pro | 1695 | 2046 | 398 |
-| ATK A9 Mini | 2259 | 648 | 38 |
-| ATK A9 Ultimate | 747 | 447 | 417 |
-| Pulsar X2 v3 Mini | 0 | 861 | 659 |
-| Scyrox V6 | 561 | 93 | 753 |
-| ATK ZERO | 21 | 966 | 165 |
-| VXE MAD R / MAD R Major | 381 | 639 | 0 |
-| ATK Phantom Ultimate | 795 | 0 | 0 |
-| ATK GHOST Ultimate | 507 | 231 | 0 |
-| ATK Z1 V2 Ultimate | 699 | 0 | 0 |
-| Scyrox V8 / V8S | 0 | 516 | 131 |
-| Pulsar Xlite v4 Mini | 630 | 0 | 0 |
-| ATK F1 V3 Ultimate+ | 0 | 324 | 222 |
-| ATK Y9 Ultimate | 264 | 246 | 0 |
-| Pulsar X2A v3 | 0 | 318 | 0 |
-| Pulsar X2H v3 Mini | 0 | 216 | 0 |
-| Pulsar X2 CrazyLight Mini | 0 | 180 | 30 |
-| Pulsar Xlite v4 Large | 90 | 90 | 0 |
-| ATK U2 V2 Mini | 0 | 159 | 0 |
-| ATK U2 V2 Ultimate | 30 | 129 | 0 |
-| ATK Fierce X | 0 | 105 | 0 |
-| Pulsar X2H CrazyLight Mini | 0 | 96 | 0 |
-| ATK GHOST Extreme | 12 | 75 | 0 |
-| ATK Duckbill | 84 | 0 | 0 |
-| ATK A9 Air | 15 | 9 | 0 |
-| Pulsar Xlite v4 Medium | 9 | 9 | 0 |
-| Pulsar Xlite CrazyLight Medium | 3 | 3 | 0 |
+| VXE Dragonfly V3 / V3 Pro | 2451 | 2205 | 2586 |
+| ATK A9 Plus | 3357 | 2598 | 396 |
+| ATK X1 V2 Ultra Max 2.0 | 3417 | 2559 | 0 |
+| VXE Dragonfly R1 / R1 Pro | 1899 | 2400 | 348 |
+| ATK ZERO | 687 | 1665 | 785 |
+| ATK F1 V3 Ultimate+ | 0 | 1815 | 1113 |
+| ATK Blazing Sky F1 V2 | 0 | 1692 | 758 |
+| ATK A9 Mini | 1791 | 48 | 0 |
+| MCHOSE L7 Ultra | 513 | 1164 | 148 |
+| Pulsar X2 v3 Mini | 0 | 987 | 723 |
+| ATK Phantom Ultimate | 1218 | 168 | 0 |
+| Attack Shark X11 Ultra | 417 | 921 | 0 |
+| ATK A9 Ultimate | 909 | 423 | 0 |
+| Scyrox V6S | 405 | 27 | 689 |
+| Attack Shark X8 Ultra | 714 | 294 | 0 |
+| MCHOSE K7 Ultra | 552 | 426 | 0 |
+| Scyrox V12L | 549 | 339 | 0 |
+| Pulsar STA-X Medium | 564 | 264 | 0 |
+| ATK GHOST Extreme | 309 | 486 | 0 |
+| Pulsar Xlite v4 Mini | 501 | 0 | 0 |
+| G-Wolves VUK Medium 8K | 294 | 54 | 0 |
+| Pulsar JV-X | 288 | 24 | 0 |
+| Pulsar TenZ Signature Edition 2.0 Mini | 0 | 258 | 0 |
+| Pulsar X2 CrazyLight Medium | 0 | 255 | 0 |
+| MCHOSE L7 Ultra+ | 21 | 213 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Mini | 189 | 0 | 0 |
+| ATK Z1 V2 Ultimate | 183 | 0 | 0 |
+| Scyrox V8S | 0 | 102 | 42 |
+| Scyrox V12M | 78 | 57 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Mini | 132 | 0 | 0 |
+| G-Wolves HTS Plus Pro 8K | 9 | 105 | 0 |
+| Pulsar X2H v3 Mini | 0 | 93 | 0 |
+| VXE MAD R / MAD R Major | 27 | 48 | 0 |
+| ATK U2 V2 Ultimate | 0 | 54 | 0 |
+| ATK Y9 Ultimate | 54 | 0 | 0 |
+| Pulsar Xlite CrazyLight Mini | 42 | 0 | 0 |
+| LAMZU Paro Aurora | 36 | 0 | 0 |
+| Pulsar X2 CrazyLight Mini | 0 | 0 | 30 |
+| Pulsar X2F CrazyLight (Pulsar LAB) | 0 | 0 | 26 |
+| ATK GHOST Ultimate | 6 | 12 | 0 |
+| LAMZU Maya X V2 | 12 | 0 | 0 |
+| ATK Duckbill | 3 | 0 | 0 |
+| LAMZU Thorn V2 | 3 | 0 | 0 |
+| ATK A9 Air | 0 | 0 | 0 |
 | ATK Blazing Sky U2 Mini | 0 | 0 | 0 |
 | ATK Dragonfly A9 NB Ultra | 0 | 0 | 0 |
-| Pulsar X2 CrazyLight Medium | 0 | 0 | 0 |
+| ATK U2 V2 Mini | 0 | 0 | 0 |
+| Attack Shark R11 Ultra | 0 | 0 | 0 |
+| MCHOSE A7 V2 Ultra | 0 | 0 | 0 |
+| Pulsar BUZZ-X Medium | 0 | 0 | 0 |
+| Pulsar CARPE-X Medium | 0 | 0 | 0 |
+| Pulsar Feinmann F01 | 0 | 0 | 0 |
+| Pulsar Jinggg-X Medium | 0 | 0 | 0 |
+| Pulsar Susanto-X 2.0 Large | 0 | 0 | 0 |
+| Pulsar Susanto-X 2.0 Medium | 0 | 0 | 0 |
+| Pulsar TenZ Signature Edition 2.0 Medium | 0 | 0 | 0 |
+| Pulsar X2A v3 | 0 | 0 | 0 |
+| Pulsar X2H CrazyLight Medium | 0 | 0 | 0 |
+| Pulsar X2H CrazyLight Mini | 0 | 0 | 0 |
+| Pulsar X2N CrazyLight Medium | 0 | 0 | 0 |
+| Pulsar X2N CrazyLight Mini | 0 | 0 | 0 |
+| Pulsar X3 CrazyLight Medium | 0 | 0 | 0 |
+| Pulsar X3 CrazyLight Mini | 0 | 0 | 0 |
+| Pulsar Xlite CrazyLight Medium | 0 | 0 | 0 |
+| Pulsar Xlite v4 Medium | 0 | 0 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Medium | 0 | 0 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Medium | 0 | 0 | 0 |
+| Pulsar eS FS-1 | 0 | 0 | 0 |
 | VXE Dragonfly X3 / X3 Pro / X3 Turbo | 0 | 0 | 0 |
+| Waizowl Cloud 3950 | 0 | 0 | 0 |
 
 ## Par taille de thénar (nombre de sorties)
 
@@ -170,90 +303,165 @@ Le thénar n'est pas posé en Fingertip : la colonne « — » compte ces profil
 
 | Souris | Petite | Moyenne | Grande | — (Fingertip) |
 |---|---|---|---|---|
-| VXE Dragonfly V3 / V3 Pro | 1914 | 1914 | 1914 | 2646 |
-| ATK Blazing Sky U2 / U2 Plus / U2 Ultimate | 2176 | 2176 | 2176 | 0 |
-| ATK X1 V2 Ultra Max 2.0 | 2048 | 2048 | 2048 | 0 |
-| ATK A9 Plus | 1834 | 1834 | 1834 | 490 |
-| ATK Blazing Sky F1 V2 | 912 | 912 | 912 | 1695 |
-| VXE Dragonfly R1 / R1 Pro | 1247 | 1247 | 1247 | 398 |
-| ATK A9 Mini | 969 | 969 | 969 | 38 |
-| ATK A9 Ultimate | 398 | 398 | 398 | 417 |
-| Pulsar X2 v3 Mini | 287 | 287 | 287 | 659 |
-| Scyrox V6 | 218 | 218 | 218 | 753 |
-| ATK ZERO | 329 | 329 | 329 | 165 |
-| VXE MAD R / MAD R Major | 340 | 340 | 340 | 0 |
-| ATK Phantom Ultimate | 265 | 265 | 265 | 0 |
-| ATK GHOST Ultimate | 246 | 246 | 246 | 0 |
-| ATK Z1 V2 Ultimate | 233 | 233 | 233 | 0 |
-| Scyrox V8 / V8S | 172 | 172 | 172 | 131 |
-| Pulsar Xlite v4 Mini | 210 | 210 | 210 | 0 |
-| ATK F1 V3 Ultimate+ | 108 | 108 | 108 | 222 |
-| ATK Y9 Ultimate | 170 | 170 | 170 | 0 |
-| Pulsar X2A v3 | 106 | 106 | 106 | 0 |
-| Pulsar X2H v3 Mini | 72 | 72 | 72 | 0 |
-| Pulsar X2 CrazyLight Mini | 60 | 60 | 60 | 30 |
-| Pulsar Xlite v4 Large | 60 | 60 | 60 | 0 |
-| ATK U2 V2 Mini | 53 | 53 | 53 | 0 |
-| ATK U2 V2 Ultimate | 53 | 53 | 53 | 0 |
-| ATK Fierce X | 35 | 35 | 35 | 0 |
-| Pulsar X2H CrazyLight Mini | 32 | 32 | 32 | 0 |
-| ATK GHOST Extreme | 29 | 29 | 29 | 0 |
-| ATK Duckbill | 28 | 28 | 28 | 0 |
-| ATK A9 Air | 8 | 8 | 8 | 0 |
-| Pulsar Xlite v4 Medium | 6 | 6 | 6 | 0 |
-| Pulsar Xlite CrazyLight Medium | 2 | 2 | 2 | 0 |
+| VXE Dragonfly V3 / V3 Pro | 1552 | 1552 | 1552 | 2586 |
+| ATK A9 Plus | 1985 | 1985 | 1985 | 396 |
+| ATK X1 V2 Ultra Max 2.0 | 1992 | 1992 | 1992 | 0 |
+| VXE Dragonfly R1 / R1 Pro | 1433 | 1433 | 1433 | 348 |
+| ATK ZERO | 784 | 784 | 784 | 785 |
+| ATK F1 V3 Ultimate+ | 605 | 605 | 605 | 1113 |
+| ATK Blazing Sky F1 V2 | 564 | 564 | 564 | 758 |
+| ATK A9 Mini | 613 | 613 | 613 | 0 |
+| MCHOSE L7 Ultra | 559 | 559 | 559 | 148 |
+| Pulsar X2 v3 Mini | 329 | 329 | 329 | 723 |
+| ATK Phantom Ultimate | 462 | 462 | 462 | 0 |
+| Attack Shark X11 Ultra | 446 | 446 | 446 | 0 |
+| ATK A9 Ultimate | 444 | 444 | 444 | 0 |
+| Scyrox V6S | 144 | 144 | 144 | 689 |
+| Attack Shark X8 Ultra | 336 | 336 | 336 | 0 |
+| MCHOSE K7 Ultra | 326 | 326 | 326 | 0 |
+| Scyrox V12L | 296 | 296 | 296 | 0 |
+| Pulsar STA-X Medium | 276 | 276 | 276 | 0 |
+| ATK GHOST Extreme | 265 | 265 | 265 | 0 |
+| Pulsar Xlite v4 Mini | 167 | 167 | 167 | 0 |
+| G-Wolves VUK Medium 8K | 116 | 116 | 116 | 0 |
+| Pulsar JV-X | 104 | 104 | 104 | 0 |
+| Pulsar TenZ Signature Edition 2.0 Mini | 86 | 86 | 86 | 0 |
+| Pulsar X2 CrazyLight Medium | 85 | 85 | 85 | 0 |
+| MCHOSE L7 Ultra+ | 78 | 78 | 78 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Mini | 63 | 63 | 63 | 0 |
+| ATK Z1 V2 Ultimate | 61 | 61 | 61 | 0 |
+| Scyrox V8S | 34 | 34 | 34 | 42 |
+| Scyrox V12M | 45 | 45 | 45 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Mini | 44 | 44 | 44 | 0 |
+| G-Wolves HTS Plus Pro 8K | 38 | 38 | 38 | 0 |
+| Pulsar X2H v3 Mini | 31 | 31 | 31 | 0 |
+| VXE MAD R / MAD R Major | 25 | 25 | 25 | 0 |
+| ATK U2 V2 Ultimate | 18 | 18 | 18 | 0 |
+| ATK Y9 Ultimate | 18 | 18 | 18 | 0 |
+| Pulsar Xlite CrazyLight Mini | 14 | 14 | 14 | 0 |
+| LAMZU Paro Aurora | 12 | 12 | 12 | 0 |
+| Pulsar X2 CrazyLight Mini | 0 | 0 | 0 | 30 |
+| Pulsar X2F CrazyLight (Pulsar LAB) | 0 | 0 | 0 | 26 |
+| ATK GHOST Ultimate | 6 | 6 | 6 | 0 |
+| LAMZU Maya X V2 | 4 | 4 | 4 | 0 |
+| ATK Duckbill | 1 | 1 | 1 | 0 |
+| LAMZU Thorn V2 | 1 | 1 | 1 | 0 |
+| ATK A9 Air | 0 | 0 | 0 | 0 |
 | ATK Blazing Sky U2 Mini | 0 | 0 | 0 | 0 |
 | ATK Dragonfly A9 NB Ultra | 0 | 0 | 0 | 0 |
-| Pulsar X2 CrazyLight Medium | 0 | 0 | 0 | 0 |
+| ATK U2 V2 Mini | 0 | 0 | 0 | 0 |
+| Attack Shark R11 Ultra | 0 | 0 | 0 | 0 |
+| MCHOSE A7 V2 Ultra | 0 | 0 | 0 | 0 |
+| Pulsar BUZZ-X Medium | 0 | 0 | 0 | 0 |
+| Pulsar CARPE-X Medium | 0 | 0 | 0 | 0 |
+| Pulsar Feinmann F01 | 0 | 0 | 0 | 0 |
+| Pulsar Jinggg-X Medium | 0 | 0 | 0 | 0 |
+| Pulsar Susanto-X 2.0 Large | 0 | 0 | 0 | 0 |
+| Pulsar Susanto-X 2.0 Medium | 0 | 0 | 0 | 0 |
+| Pulsar TenZ Signature Edition 2.0 Medium | 0 | 0 | 0 | 0 |
+| Pulsar X2A v3 | 0 | 0 | 0 | 0 |
+| Pulsar X2H CrazyLight Medium | 0 | 0 | 0 | 0 |
+| Pulsar X2H CrazyLight Mini | 0 | 0 | 0 | 0 |
+| Pulsar X2N CrazyLight Medium | 0 | 0 | 0 | 0 |
+| Pulsar X2N CrazyLight Mini | 0 | 0 | 0 | 0 |
+| Pulsar X3 CrazyLight Medium | 0 | 0 | 0 | 0 |
+| Pulsar X3 CrazyLight Mini | 0 | 0 | 0 | 0 |
+| Pulsar Xlite CrazyLight Medium | 0 | 0 | 0 | 0 |
+| Pulsar Xlite v4 Medium | 0 | 0 | 0 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Medium | 0 | 0 | 0 | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Medium | 0 | 0 | 0 | 0 |
+| Pulsar eS FS-1 | 0 | 0 | 0 | 0 |
 | VXE Dragonfly X3 / X3 Pro / X3 Turbo | 0 | 0 | 0 | 0 |
+| Waizowl Cloud 3950 | 0 | 0 | 0 | 0 |
 
 ## Points obtenus quand la souris est classée
 
 | Souris | Score moyen | Meilleur | Pire | Fois classée dans la zone |
 |---|---:|---:|---:|---:|
 | VXE Dragonfly V3 / V3 Pro | 27.0/40 | 40/40 | 10/40 | 12474 |
-| ATK Blazing Sky U2 / U2 Plus / U2 Ultimate | 22.6/40 | 35/40 | 15/40 | 12096 |
-| ATK X1 V2 Ultra Max 2.0 | 23.4/40 | 35/40 | 15/40 | 10752 |
 | ATK A9 Plus | 24.3/40 | 35/40 | 15/40 | 12768 |
-| ATK Blazing Sky F1 V2 | 32.5/40 | 40/40 | 20/40 | 7056 |
+| ATK X1 V2 Ultra Max 2.0 | 23.4/40 | 35/40 | 15/40 | 10752 |
 | VXE Dragonfly R1 / R1 Pro | 20.8/40 | 35/40 | 10/40 | 14742 |
-| ATK A9 Mini | 27.5/40 | 35/40 | 10/40 | 10290 |
-| ATK A9 Ultimate | 25.1/40 | 40/40 | 15/40 | 11172 |
+| ATK ZERO | 26.1/40 | 40/40 | 10/40 | 11466 |
+| ATK F1 V3 Ultimate+ | 32.5/40 | 40/40 | 20/40 | 5292 |
+| ATK Blazing Sky F1 V2 | 32.5/40 | 40/40 | 20/40 | 7056 |
+| ATK A9 Mini | 27.5/40 | 35/40 | 10/40 | 8820 |
+| MCHOSE L7 Ultra | 24.5/40 | 35/40 | 10/40 | 9114 |
 | Pulsar X2 v3 Mini | 35.2/40 | 40/40 | 25/40 | 3990 |
-| Scyrox V6 | 27.4/40 | 40/40 | 15/40 | 9324 |
-| ATK ZERO | 26.1/40 | 40/40 | 10/40 | 9828 |
-| VXE MAD R / MAD R Major | 22.3/40 | 35/40 | 10/40 | 10752 |
 | ATK Phantom Ultimate | 25.9/40 | 35/40 | 10/40 | 7770 |
-| ATK GHOST Ultimate | 24.9/40 | 35/40 | 10/40 | 9828 |
-| ATK Z1 V2 Ultimate | 19.8/40 | 35/40 | 10/40 | 6720 |
-| Scyrox V8 / V8S | 31.4/40 | 40/40 | 20/40 | 5292 |
-| Pulsar Xlite v4 Mini | 22.1/40 | 35/40 | 10/40 | 6510 |
-| ATK F1 V3 Ultimate+ | 32.5/40 | 40/40 | 20/40 | 6174 |
-| ATK Y9 Ultimate | 18.8/40 | 25/40 | 15/40 | 5376 |
-| Pulsar X2A v3 | 30.7/40 | 40/40 | 20/40 | 4830 |
-| Pulsar X2H v3 Mini | 27.2/40 | 35/40 | 15/40 | 3990 |
-| Pulsar X2 CrazyLight Mini | 35.2/40 | 40/40 | 25/40 | 3990 |
-| Pulsar Xlite v4 Large | 18.8/40 | 25/40 | 15/40 | 1440 |
-| ATK U2 V2 Mini | 22.9/40 | 35/40 | 5/40 | 6468 |
-| ATK U2 V2 Ultimate | 20.1/40 | 35/40 | 10/40 | 9408 |
-| ATK Fierce X | 27.2/40 | 35/40 | 15/40 | 5544 |
-| Pulsar X2H CrazyLight Mini | 27.2/40 | 35/40 | 15/40 | 3990 |
+| Attack Shark X11 Ultra | 20.2/40 | 35/40 | 5/40 | 7350 |
+| ATK A9 Ultimate | 25.1/40 | 40/40 | 15/40 | 9576 |
+| Scyrox V6S | 27.4/40 | 40/40 | 15/40 | 9324 |
+| Attack Shark X8 Ultra | 23.8/40 | 35/40 | 5/40 | 9576 |
+| MCHOSE K7 Ultra | 20.3/40 | 35/40 | 5/40 | 9408 |
+| Scyrox V12L | 20.7/40 | 35/40 | 10/40 | 9492 |
+| Pulsar STA-X Medium | 26.2/40 | 35/40 | 15/40 | 6720 |
 | ATK GHOST Extreme | 24.9/40 | 35/40 | 10/40 | 9828 |
-| ATK Duckbill | 18.5/40 | 30/40 | 10/40 | 6678 |
-| ATK A9 Air | 25.1/40 | 40/40 | 15/40 | 11172 |
-| Pulsar Xlite v4 Medium | 20.4/40 | 30/40 | 15/40 | 5760 |
-| Pulsar Xlite CrazyLight Medium | 20.4/40 | 30/40 | 15/40 | 5760 |
-| ATK Blazing Sky U2 Mini | 22.9/40 | 35/40 | 5/40 | 5544 |
-| ATK Dragonfly A9 NB Ultra | 25.1/40 | 40/40 | 15/40 | 9576 |
+| Pulsar Xlite v4 Mini | 22.1/40 | 35/40 | 10/40 | 6510 |
+| G-Wolves VUK Medium 8K | 26.2/40 | 35/40 | 10/40 | 6930 |
+| Pulsar JV-X | 27.0/40 | 35/40 | 20/40 | 6720 |
+| Pulsar TenZ Signature Edition 2.0 Mini | 28.9/40 | 35/40 | 20/40 | 2310 |
 | Pulsar X2 CrazyLight Medium | 30.7/40 | 40/40 | 20/40 | 4830 |
+| MCHOSE L7 Ultra+ | 21.2/40 | 35/40 | 5/40 | 10878 |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Mini | 23.7/40 | 35/40 | 15/40 | 1848 |
+| ATK Z1 V2 Ultimate | 19.8/40 | 35/40 | 10/40 | 5760 |
+| Scyrox V8S | 31.4/40 | 40/40 | 20/40 | 5292 |
+| Scyrox V12M | 22.9/40 | 35/40 | 10/40 | 9744 |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Mini | 23.7/40 | 35/40 | 15/40 | 2310 |
+| G-Wolves HTS Plus Pro 8K | 24.3/40 | 35/40 | 10/40 | 6930 |
+| Pulsar X2H v3 Mini | 27.2/40 | 35/40 | 15/40 | 3990 |
+| VXE MAD R / MAD R Major | 22.3/40 | 35/40 | 10/40 | 9408 |
+| ATK U2 V2 Ultimate | 20.1/40 | 35/40 | 10/40 | 8064 |
+| ATK Y9 Ultimate | 18.8/40 | 25/40 | 15/40 | 4608 |
+| Pulsar Xlite CrazyLight Mini | 25.7/40 | 35/40 | 15/40 | 2520 |
+| LAMZU Paro Aurora | 21.9/40 | 35/40 | 15/40 | 6300 |
+| Pulsar X2 CrazyLight Mini | 35.2/40 | 40/40 | 25/40 | 3990 |
+| Pulsar X2F CrazyLight (Pulsar LAB) | 27.5/40 | 30/40 | 20/40 | 1176 |
+| ATK GHOST Ultimate | 24.9/40 | 35/40 | 10/40 | 9828 |
+| LAMZU Maya X V2 | 22.9/40 | 35/40 | 10/40 | 7980 |
+| ATK Duckbill | 18.5/40 | 30/40 | 10/40 | 5565 |
+| LAMZU Thorn V2 | 20.1/40 | 30/40 | 10/40 | 6570 |
+| ATK A9 Air | 25.1/40 | 40/40 | 15/40 | 9576 |
+| ATK Blazing Sky U2 Mini | — | — | — | 0 |
+| ATK Dragonfly A9 NB Ultra | 25.1/40 | 40/40 | 15/40 | 7980 |
+| ATK U2 V2 Mini | 22.9/40 | 35/40 | 5/40 | 5544 |
+| Attack Shark R11 Ultra | 17.6/40 | 30/40 | 5/40 | 7140 |
+| MCHOSE A7 V2 Ultra | — | — | — | 0 |
+| Pulsar BUZZ-X Medium | 18.6/40 | 35/40 | 10/40 | 6240 |
+| Pulsar CARPE-X Medium | 19.1/40 | 35/40 | 10/40 | 6720 |
+| Pulsar Feinmann F01 | — | — | — | 0 |
+| Pulsar Jinggg-X Medium | 25.3/40 | 35/40 | 10/40 | 4830 |
+| Pulsar Susanto-X 2.0 Large | — | — | — | 0 |
+| Pulsar Susanto-X 2.0 Medium | — | — | — | 0 |
+| Pulsar TenZ Signature Edition 2.0 Medium | — | — | — | 0 |
+| Pulsar X2A v3 | — | — | — | 0 |
+| Pulsar X2H CrazyLight Medium | 21.6/40 | 35/40 | 15/40 | 3360 |
+| Pulsar X2H CrazyLight Mini | 27.2/40 | 35/40 | 15/40 | 3990 |
+| Pulsar X2N CrazyLight Medium | 20.7/40 | 30/40 | 15/40 | 3120 |
+| Pulsar X2N CrazyLight Mini | 26.8/40 | 35/40 | 15/40 | 2940 |
+| Pulsar X3 CrazyLight Medium | 18.8/40 | 25/40 | 15/40 | 720 |
+| Pulsar X3 CrazyLight Mini | 14.6/40 | 25/40 | 10/40 | 2025 |
+| Pulsar Xlite CrazyLight Medium | 20.4/40 | 30/40 | 15/40 | 5760 |
+| Pulsar Xlite v4 Medium | — | — | — | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.2 Medium | — | — | — | 0 |
+| Pulsar ZywOo The Chosen Mouse Gen.3 Medium | — | — | — | 0 |
+| Pulsar eS FS-1 | — | — | — | 0 |
 | VXE Dragonfly X3 / X3 Pro / X3 Turbo | 19.4/40 | 30/40 | 10/40 | 1792 |
+| Waizowl Cloud 3950 | 18.1/40 | 25/40 | 5/40 | 4440 |
 
 ## Ce qui manque, souris par souris (à trouver, jamais à inventer)
 
 - **Sans aucune compatibilité de prise publiée (0 souris)** : jamais classables, donc jamais proposées, quel que soit le profil. Seule une publication du fabricant (ou une source tierce explicitement autorisée) peut les faire entrer.
-- **Sans position de bosse publiée (1 souris)** : « à vérifier » dès que la prise utilise la bosse (Palm et Claw) ; sortent seulement en Fingertip.
+- **Sans position de bosse publiée (8 souris)** : « à vérifier » dès que la prise utilise la bosse (Palm et Claw) ; sortent seulement en Fingertip.
+  - Pulsar Feinmann F01 (`pulsar_feinmann_f01`)
+  - Pulsar Susanto-X 2.0 Large (`pulsar_susanto_x_2_large`)
+  - Pulsar Susanto-X 2.0 Medium (`pulsar_susanto_x_2_medium`)
+  - Pulsar TenZ Signature Edition 2.0 Medium (`pulsar_tenz_signature_2_medium`)
+  - Pulsar ZywOo The Chosen Mouse Gen.2 Medium (`pulsar_zywoo_chosen_gen2_medium`)
+  - Pulsar ZywOo The Chosen Mouse Gen.3 Medium (`pulsar_zywoo_chosen_gen3_medium`)
+  - Pulsar eS FS-1 (`pulsar_es_fs1`)
   - VXE Dragonfly X3 / X3 Pro / X3 Turbo (`vxe_x3`)
-- **Sans hauteur de boutons documentée (18 souris)** : classées partiellement, donc désavantagées au classement (le critère manquant ne peut pas leur rapporter les points que les autres gagnent).
+- **Sans hauteur de boutons documentée (53 souris)** : classées partiellement, donc désavantagées au classement (le critère manquant ne peut pas leur rapporter les points que les autres gagnent).
 
 Compléter ces trois familles est la seule façon de faire sortir les souris listées plus haut ; aucune valeur ne peut être devinée. Depuis le 2026-10-12, les sources tierces sont autorisées pour les données que le fabricant ne publie pas.
 

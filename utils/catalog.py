@@ -132,6 +132,10 @@ def parse_mouse(raw: Mapping[str, Any], index: int) -> Mouse:
     if shape != UNKNOWN and not any("shape" in source.fields for source in sources):
         raise CatalogError(f"{mouse_id} : shape renseigné sans source listant « shape »")
 
+    en_stock = raw.get("en_stock", True)
+    if not isinstance(en_stock, bool):
+        raise CatalogError(f"{mouse_id} : en_stock doit valoir true ou false")
+
     polling = raw.get("polling_hz")
     if polling is not None and (isinstance(polling, bool) or not isinstance(polling, int) or polling <= 0):
         raise CatalogError(f"{mouse_id} : polling_hz invalide")
@@ -157,8 +161,9 @@ def parse_mouse(raw: Mapping[str, Any], index: int) -> Mouse:
         fit_status=fit_status,
         notes=raw.get("notes", ""),
         price_note=raw.get("price_note", ""),
+        en_stock=en_stock,
     )
-    if values["price_eur"] is None and price_status == "verified":
+    if values["price_eur"] is None and price_status in {"verified", "converted"}:
         raise CatalogError(f"{mouse_id} : price_status 'verified' exige un prix")
     return Mouse(**values)
 
@@ -219,6 +224,12 @@ AFFILIATE_PARAMS = {
     # 2026-11-18 : programme MCHOSE du propriétaire (GoAffPro).
     "www.mchose.store": "ref",
     "mchose.store": "ref",
+    # 2026-12-03 : programmes G-Wolves, Waizowl et Attack Shark du propriétaire (GoAffPro).
+    "shop.g-wolves.com": "ref",
+    "waizowl.com": "ref",
+    "www.waizowl.com": "ref",
+    "attackshark.com": "ref",
+    "www.attackshark.com": "ref",
 }
 
 

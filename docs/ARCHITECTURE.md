@@ -26,8 +26,9 @@ Panneau public « Start Mouse Shape Finder »   (cogs/mouse_finder.py, commande 
 
 Une seule fonction décide de l'étape affichée, d'après les réponses déjà données (`step_kind` dans
 `cogs/finder_flow.py`) : un clic rejoué ou un redémarrage du bot reprend le parcours là où il était. Les
-parcours en cours sont gardés dans `state/sessions.json` ; une fois le résultat donné, plus rien n'est
-écrit sur disque, et un parcours abandonné expire (30 minutes par défaut, `SESSION_TTL_SECONDS`).
+parcours en cours sont gardés dans `state/sessions.json` ; une fois le résultat donné, plus rien du parcours
+n'est écrit sur disque (seuls des totaux anonymes du jour avancent, `state/compteurs.json`), et un parcours
+abandonné expire (30 minutes par défaut, `SESSION_TTL_SECONDS`).
 
 ## 3. Le calcul, en trois temps
 
@@ -102,14 +103,17 @@ Un seul message privé, en blocs, dans cet ordre :
 **Les mots et les images** (règle du 2026-11-11) : un texte emploie les mots imprimés sur l'illustration
 placée dessous, dans le même ordre ; un bloc ne porte qu'un sujet, donc qu'une image, et une illustration
 n'apparaît qu'**une fois** par message ; le dessin d'un conseil montre toujours une forme **conseillée**, et
-ce que porte la souris retenue est dit dans la phrase. Sous le message, un lien d'achat par souris affichée.
+ce que porte la souris retenue est dit dans la phrase. Sous chaque souris écrite, sa ligne d'achat (« 🛒 Acheter
+sur … » et le code promo de la boutique s'il en a un, 2026-12-08) ; sous le message, un bouton d'achat par souris
+affichée.
 
 ## 5. Les données
 
 | Fichier | Contenu | Règle |
 | --- | --- | --- |
-| `data/mouse_db.json` | les 57 souris : cotes, forme, prises, prix, composants, **sources** | chaque valeur renseignée cite une source datée qui la déclare ; inconnu = vide, jamais estimé ; relu à chaque recherche |
+| `data/mouse_db.json` | les 70 souris : cotes, forme, prises, prix, composants, **sources** | chaque valeur renseignée cite une source datée qui la déclare ; inconnu = vide, jamais estimé ; relu à chaque recherche ; `"en_stock": false` = épuisée, plus proposée (`tools/releve_boutiques.py`) |
 | `data/commercial_links.json` | un lien d'achat affilié par souris | boutique officielle, variante figée quand le prix en dépend |
+| `data/codes_promo.json` | les codes promo affiliés, par boutique (2026-12-08) | donnés par le propriétaire et essayés dans un panier de la boutique ; sans remise réelle, pas affichés |
 | `assets/images.json` | les illustrations T01–T16 (T09 et T16 dérivées des originaux par `tools/compose_illustrations.py`) | hébergées par le propriétaire (`IMAGES_BASE_URL`) ; une image modifiée prend un nouveau nom de fichier |
 
 Validation stricte au chargement : `utils/catalog.py`. Prix en euros, relevés sur la boutique officielle,
@@ -121,7 +125,7 @@ jamais convertis.
 | --- | --- |
 | `bot.py` | démarrage : intents, cogs, vues durables |
 | `config.py` | réglages (`.env`) et chemins |
-| `cogs/mouse_finder.py` | la commande `!setup_finder` et le panneau public |
+| `cogs/mouse_finder.py` | les commandes `!setup_finder` (le panneau public) et `!stats_finder` (compteurs anonymes) |
 | `cogs/finder_flow.py` | le parcours Discord : étapes, formulaires, message de résultat |
 | `utils/matcher.py` | la note sur 40 |
 | `utils/selection.py` | le classement selon le budget |
@@ -132,6 +136,8 @@ jamais convertis.
 | `utils/validation.py` | les bornes des saisies |
 | `utils/assets.py` | les adresses des illustrations |
 | `utils/versions.py` | les versions d'une même souris (`data/versions.json`) : prix, ce qui change, « ça vaut le coup ? » — sans effet sur la note |
+| `utils/achat.py` | la ligne d'achat sous chaque souris du résultat : lien de la boutique et code promo (`data/codes_promo.json`) — sans effet sur la note |
+| `utils/compteurs.py` | les compteurs anonymes d'usage (`state/compteurs.json`, totaux par jour, sans aucune donnée de membre), lus par `!stats_finder` |
 
 ## 7. Vérifier que tout est sain
 

@@ -94,9 +94,13 @@ def test_les_boutons_de_l_apercu_sont_ceux_que_le_bot_envoie():
     """Défaut du 2026-10-15 (80e passe) : l'aperçu tirait ses boutons du classement interne
     (``selection.ranked``) et montrait « Acheter Pulsar X2 CrazyLight » sous une troisième place
     « VXE MAD R ». Les boutons de l'aperçu sont désormais lus sur la vue du bot : un bouton par souris
-    AFFICHÉE, dans l'ordre des places, et aucun autre."""
+    AFFICHÉE, dans l'ordre des places, et aucun autre — souris du bloc « au même pourcentage » comprises,
+    comme dans le bot (l'aperçu les oubliait encore le 2026-12-08)."""
     from cogs import finder_flow as flow
+    from config import CODES_PROMO_PATH, COMMERCIAL_LINKS_PATH
     from render_preview import _boutons_achat
+    from utils.achat import load_codes
+    from utils.catalog import load_commercial_links
     from utils.models import BudgetMode, ClawVariant, Grip, Thenar
     from utils.session import FinderSession
 
@@ -105,7 +109,10 @@ def test_les_boutons_de_l_apercu_sont_ceux_que_le_bot_envoie():
     session.thenar, session.claw_variant = Thenar.PETITE, ClawVariant.PINCEE
     session.budget_mode = BudgetMode.QUALITE_PRIX
     selection = flow.compute_selection(session)
-    affichees = [score.mouse.label for score in flow.result_slots(selection) if score is not None]
-    libelles = [label for label, _ in _boutons_achat(selection)]
-    assert len(affichees) == 3
+    places = [score.mouse.label for score in flow.result_slots(selection) if score is not None]
+    meme_pourcentage = flow._equal_block(selection, session.budget_mode, load_commercial_links(COMMERCIAL_LINKS_PATH),
+                                         load_codes(CODES_PROMO_PATH))[0]
+    affichees = places + [score.mouse.label for score in meme_pourcentage]
+    libelles = [label for label, _ in _boutons_achat(selection, session)]
+    assert len(places) == 3
     assert libelles == [f"🛒 Acheter {nom}" for nom in affichees]

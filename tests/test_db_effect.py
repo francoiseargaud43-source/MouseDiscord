@@ -54,18 +54,21 @@ def test_un_prix_modifie_change_bien_des_profils(tmp_path):
 
 
 def test_un_retrait_se_mesure_avec_le_mode_retrait(tmp_path):
-    """Retirer une souris : l'option ``retrait`` pèse les places qu'elle occupait au lieu de refuser."""
+    """Retirer une souris : l'option ``retrait`` pèse les places qu'elle occupait au lieu de refuser.
+
+    La souris retirée doit occuper des places sur la grille « mini » : la VXE MAD R jusqu'au 2026-12-08,
+    la VXE R1 depuis (la MAD R, passée de 41,95 à 56,95 €, n'y sort plus)."""
     avant = _catalogue(modifie=False, dossier=tmp_path)
     entrees = json.loads(avant.read_text(encoding="utf-8"))
-    gardees = [entree for entree in entrees if entree["id"] != "vxe_mad_r"]
+    gardees = [entree for entree in entrees if entree["id"] != "vxe_r1"]
     reduit = tmp_path / "catalogue_reduit.json"
     reduit.write_text(json.dumps(gardees, ensure_ascii=False, indent=2), encoding="utf-8")
 
     rapport = db_effect.comparer(avant, reduit, "mini", retrait=True)
-    assert rapport.retirees == ["vxe_mad_r"]
-    assert rapport.changes, "aucun changement détecté alors que la VXE MAD R a été retirée"
+    assert rapport.retirees == ["vxe_r1"]
+    assert rapport.changes, "aucun changement détecté alors que la VXE R1 a été retirée"
     assert rapport.places_retirees > 0, "la souris retirée n'occupait aucune place : rien n'est mesuré"
-    assert rapport.par_souris_retiree.get("vxe_mad_r") == rapport.places_retirees
+    assert rapport.par_souris_retiree.get("vxe_r1") == rapport.places_retirees
     # Retirer une souris ne peut pas ajouter de place : la liste ne s'allonge jamais.
     assert rapport.place_gagnee == 0
 

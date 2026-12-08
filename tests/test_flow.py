@@ -485,11 +485,12 @@ async def test_standard_budget_shows_results_with_percentage_wording():
     # cinq blocs — pourquoi ce choix, repères, arrière étroit (le conseil de la référence pour Petite ET
     # Moyenne, depuis la décision du 2026-10-14), bosse et hauteur des boutons. Depuis le 2026-11-12, le
     # bloc des versions s'y ajoute juste sous la recommandation : le Phantom et la Pulsar JV-X (arrivée
-    # le 2026-11-12, à égalité avec lui) n'ont qu'une version, mais la Z1 V2 en a deux.
+    # le 2026-11-12, à égalité avec lui) n'ont qu'une version, mais la troisième place en a deux : la
+    # Z1 V2 jusqu'au 2026-12-08, l'A9 Mini depuis le relevé des boutiques (Z1 V2 passée de 52,71 à 75,95 €).
     assert len(kwargs["embeds"]) == 7
     main, versions, guide = kwargs["embeds"][0], kwargs["embeds"][1], kwargs["embeds"][2]
     assert versions.title == "🧩 Plusieurs versions de la même souris"
-    assert [f.name for f in versions.fields] == ["ATK Z1 V2 Ultimate"]
+    assert [f.name for f in versions.fields] == ["ATK A9 Mini"]
     fields = fields_of(main)
     ideal = next(v for k, v in fields.items() if "match idéal" in k)
     alt = next(v for k, v in fields.items() if "alternative" in k)
@@ -497,9 +498,9 @@ async def test_standard_budget_shows_results_with_percentage_wording():
     # fiche officielle, il n'est donc plus « en attente » et passe en tête du profil Palm 180 × 90 en
     # Qualité/Prix (35/40, 88 %, 91,95 €) ; l'alternative est une AUTRE coque trouvée dans
     # l'élargissement de la fenêtre. Depuis le 2026-11-12 c'est la Pulsar JV-X (35/40, 88 %, 149,99 €),
-    # autre coque à égalité de points ; l'ATK Z1 V2 Ultimate (30/40, 75 %) passe en troisième place.
+    # autre coque à égalité de points ; en troisième place (75 %), l'ATK A9 Mini depuis le 2026-12-08.
     assert "ATK Phantom Ultimate" in ideal
-    assert "79,07 €" in ideal and "**88 %**" in ideal   # nom · poids · prix · pourcentage · forme (prix du 2026-11-12)
+    assert "93,95 €" in ideal and "**88 %**" in ideal   # nom · poids · prix · pourcentage · forme (prix du 2026-12-08)
     assert "Score" not in ideal and "Confiance" not in ideal and "pts" not in ideal
     assert "**88 %**" in alt                            # l'alternative porte aussi son pourcentage
     assert "Pulsar JV-X" in alt
@@ -1149,8 +1150,8 @@ async def test_two_slots_never_show_the_same_shell():
     """2026-10-12 : le match idéal et l'alternative ne sont jamais deux variantes de la même coque.
 
     Avec l'ATK Phantom Ultimate en tête (35/40, 18ᵉ passe), l'alternative est depuis le 2026-11-12 la
-    Pulsar JV-X, autre coque à égalité de points (35/40) ; l'ATK Z1 V2 Ultimate (30/40) passe en
-    troisième place, moins chère que l'idéal.
+    Pulsar JV-X, autre coque à égalité de points (35/40) ; en troisième place, moins chère que l'idéal,
+    l'ATK A9 Mini (30/40) depuis le relevé des boutiques du 2026-12-08 (la Z1 V2 Ultimate avant).
     """
     store = SessionStore(ttl_seconds=600)
     session = start_for(store, grip=Grip.PALM, length=180.0, width=90.0, thenar=Thenar.MOYENNE)
@@ -1160,8 +1161,8 @@ async def test_two_slots_never_show_the_same_shell():
     assert not selection._same_shell(ideal, alternative)
     assert (ideal.mouse.label, alternative.mouse.label) == ("ATK Phantom Ultimate", "Pulsar JV-X")
     # Troisième place (décision du 2026-10-12) : elle est remplie, d'une TROISIÈME coque, et son titre
-    # dit la vérité : la Z1 V2 est moins chère que l'idéal et que l'alternative, donc « L'économie ».
-    assert troisieme is not None and troisieme.mouse.label == "ATK Z1 V2 Ultimate"
+    # dit la vérité : l'A9 Mini est moins chère que l'idéal et que l'alternative, donc « L'économie ».
+    assert troisieme is not None and troisieme.mouse.label == "ATK A9 Mini"
     assert not selection._same_shell(ideal, troisieme) and not selection._same_shell(alternative, troisieme)
     assert flow.third_slot_title(troisieme, ideal, alternative) == "💸 L'économie"
 
@@ -1246,11 +1247,12 @@ async def test_result_message_links_cover_exactly_the_displayed_mice():
 async def test_the_result_always_shows_three_lines_when_the_budget_allows_it():
     """Décision du propriétaire (2026-10-12) : « 3 lignes partout où le budget le permet ».
 
-    Profil Budget personnalisé serré (Palm 150 × 65, plafond 45 € depuis le 2026-11-12 ; 25 € avant le
-    retrait de l'ATK U2, qui laissait alors la place à la R1 seule) : la zone du mode ne contient rien
-    de comparable à la VXE V3 (13,95 €), qui gagne le classement. Les deux autres lignes sont remplies
-    par le dernier palier — l'U2 (22,95 €, dans le budget) puis la R1 — et chaque ligne qui n'est pas
-    une vraie alternative porte le titre « 🔎 Autre piste ». Mesure de référence (2026-10-14, grille
+    Profil Budget personnalisé serré (Palm 165 × 65, plafond 45 € depuis le relevé des boutiques du
+    2026-12-08 ; Palm 150 × 65 avant, dont la Mad R est sortie du budget en passant à 56,95 €) : la zone
+    du mode ne contient rien de comparable à la VXE V3 (17,95 €), qui gagne le classement. Les deux
+    autres lignes sont remplies par le dernier palier — l'X1 V2 Ultra Max (42,95 €) puis l'A9 Plus
+    (28,95 €), dans le budget — et chaque ligne qui n'est pas une vraie alternative porte le titre
+    « 🔎 Autre piste ». Mesure de référence (2026-10-14, grille
     complète du banc : 21 736 entrées distinctes) : 3 lignes sur **86,00 %** (18 694 profils) ; les
     trous restants sont **exclusivement des budgets épuisés** — 793 profils à 2 lignes, 182 à 1,
     2 067 sans aucun résultat — ces trous sont tous dans les trois budgets personnalisés serrés (10, 25
@@ -1259,14 +1261,12 @@ async def test_the_result_always_shows_three_lines_when_the_budget_allows_it():
     rejoue plus : sur cette même grille d'alors, la mesure du jour donne 23 140 · 85,17 % · 1 287.
     """
     store = SessionStore(ttl_seconds=600)
-    session = start_for(store, grip=Grip.PALM, length=150.0, width=65.0, thenar=Thenar.PETITE)
+    session = start_for(store, grip=Grip.PALM, length=165.0, width=65.0, thenar=Thenar.PETITE)
     session.budget_mode = BudgetMode.CUSTOM
     session.max_budget_eur = 45.0
     selection = flow.compute_selection(session)
     ideal, alternative, economy = flow.result_slots(selection)
-    # 2026-11-18 (« Composants à % égal ») : la Mad R et la R1 ont le même score ; la Mad R passe devant
-    # (switchs optiques et 8 000 Hz documentés, contre mécaniques et 2 000 Hz pour la R1).
-    assert (ideal.mouse.id, alternative.mouse.id, economy.mouse.id) == ("vxe_v3", "vxe_mad_r", "vxe_r1")
+    assert (ideal.mouse.id, alternative.mouse.id, economy.mouse.id) == ("vxe_v3", "atk_x1_ultra_max", "atk_a9_plus")
     embeds = flow.results_embeds(session, selection)
     lignes = [field.value for field in embeds[0].fields]
     montrees = [score for score in (ideal, alternative, economy) if score is not None]
@@ -1745,11 +1745,13 @@ def test_a_prix_non_verifie_le_message_le_dit(monkeypatch):
     embeds = flow.results_embeds(session, selection)
     texte = "\n".join((embed.description or "") + "".join(f.value for f in embed.fields) for embed in embeds)
     montrees = [s for s in flow.result_slots(selection) if s is not None]
-    attendues = [s for s in montrees if s.mouse.price_status != "verified"]
+    attendues = [s for s in montrees if s.mouse.price_status not in {"verified", "converted"}]
     assert attendues, "aucune souris à prix non attesté dans ce profil : le test ne prouverait rien"
     for score in attendues:
         assert f"{score.mouse.price_eur:.2f}".replace(".", ",") + " € (prix non vérifié)" in texte
-    for score in (s for s in montrees if s.mouse.price_status == "verified"):
+    for score in (s for s in montrees if s.mouse.price_status == "converted"):
+        assert "≈ " + f"{score.mouse.price_eur:.2f}".replace(".", ",") + " €" in texte
+    for score in (s for s in montrees if s.mouse.price_status in {"verified", "converted"}):
         assert "(prix non vérifié)" not in flow._price_text(score, verified_hint=True)
 
 
@@ -1825,6 +1827,9 @@ def test_un_prix_absent_est_annonce_comme_non_renseigne():
     assert flow._price_text(score, verified_hint=True) == "prix non renseigné"
     # Un prix présent mais non attesté porte le marqueur ; un prix vérifié n'en porte aucun.
     assert flow._price_text(SimpleNamespace(mouse=SimpleNamespace(price_eur=91.95, price_status="verified"))) == "91,95 €"
+    # 2026-12-03 : un prix converti depuis les dollars porte « ≈ » et jamais « (prix non vérifié) ».
+    assert flow._price_text(SimpleNamespace(mouse=SimpleNamespace(price_eur=146.46, price_status="converted")),
+                            verified_hint=True) == "≈ 146,46 €"
     assert "(prix non vérifié)" in flow._price_text(
         SimpleNamespace(mouse=SimpleNamespace(price_eur=45.0, price_status="owner_spec_unverified")),
         verified_hint=True)
@@ -2346,8 +2351,9 @@ def test_un_budget_trop_bas_donne_le_prix_de_la_moins_chere_des_souris_notees():
     session.budget_mode, session.max_budget_eur = BudgetMode.CUSTOM, 10.0
     carte = flow.results_embeds(session, flow.compute_selection(session))[0].fields[0]
     assert carte.name == "Aucun match classable"
+    # Relevé des boutiques du 2026-12-08 : la V3 est passée à 17,95 €, la R1 (15,95 €) est la moins chère.
     assert carte.value.endswith("La moins chère des souris notées pour votre main : "
-                                "**VXE Dragonfly V3 / V3 Pro** à **13,95 €** (63 %).")
+                                "**VXE Dragonfly R1 / R1 Pro** à **15,95 €** (63 %).")
     # Hors budget personnalisé, la phrase n'a pas de sens : elle n'est jamais ajoutée.
     session.budget_mode, session.max_budget_eur = BudgetMode.ECONOMIQUE, None
     assert flow._piste_hors_budget(session) == ""

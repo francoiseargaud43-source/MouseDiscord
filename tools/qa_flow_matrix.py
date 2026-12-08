@@ -63,7 +63,8 @@ from cogs.finder_flow import (BudgetView, ClawVariantView,  # noqa: E402
                               ThenarView, banner_embed, budget_step_embed, claw_variant_step_embed,
                               compute_selection, grip_step_embed, measure_step_embed,
                               mode_tolerance, result_slots, results_embeds, thenar_step_embed)
-from config import COMMERCIAL_LINKS_PATH, VERSIONS_PATH  # noqa: E402
+from config import CODES_PROMO_PATH, COMMERCIAL_LINKS_PATH, VERSIONS_PATH  # noqa: E402
+from utils.achat import load_codes  # noqa: E402
 from utils.versions import load_versions  # noqa: E402
 from utils.catalog import load_commercial_links  # noqa: E402
 from utils.matcher import MAX_SCORE, compatibility_percent  # noqa: E402
@@ -73,6 +74,7 @@ from utils.slots import ALTERNATIVE_EXTENSION_POINTS, ECONOMY_SLOT_TOLERANCE_POI
 from utils.session import FinderSession  # noqa: E402
 
 LINKS = load_commercial_links(COMMERCIAL_LINKS_PATH)
+CODES = load_codes(CODES_PROMO_PATH)   # codes promo affichés sous chaque souris (2026-12-08)
 GRIP_FIELD = {Grip.PALM: "palm_grip_fit", Grip.CLAW: "claw_grip_fit", Grip.FINGERTIP: "fingertip_grip_fit"}
 
 
@@ -252,8 +254,11 @@ def check_result_message(session, selection, embeds, ideal, alternative, economy
             problems.append(f"{role} au score partiel annoncée sans le dire : {mouse.label}")
         # Prix non attesté : le message doit le dire (décision du propriétaire, 2026-10-13 — le
         # marqueur existait dans le code mais aucun appelant ne l'activait depuis le 2026-10-11).
-        if mouse.price_status != "verified" and "prix non vérifié" not in texte:
+        if mouse.price_status not in {"verified", "converted"} and "prix non vérifié" not in texte:
             problems.append(f"prix non vérifié affiché sans le dire : {mouse.label}")
+        # Prix converti depuis les dollars (2026-12-03, demande du propriétaire) : affiché « ≈ ».
+        if mouse.price_status == "converted" and "≈" not in texte:
+            problems.append(f"prix converti affiché sans « ≈ » : {mouse.label}")
         if session.budget_mode is BudgetMode.CUSTOM and mouse.price_eur is not None \
                 and session.max_budget_eur is not None and mouse.price_eur > session.max_budget_eur:
             problems.append(f"{mouse.label} ({mouse.price_eur} €) au-dessus du budget {session.max_budget_eur} €")
@@ -325,6 +330,10 @@ def check_result_message(session, selection, embeds, ideal, alternative, economy
             continue
         if not any(getattr(b, "url", None) == LINKS[score.mouse.id] for b in boutons):
             problems.append(f"aucun bouton d'achat pour {score.mouse.label}")
+        # Ligne d'achat sous la souris (2026-12-08) : le même lien que le bouton, octet pour octet —
+        # seulement quand le banc rend le message avec les liens, comme le bot.
+        if "🛒 [Acheter sur " in texte and f"]({LINKS[score.mouse.id]})" not in texte:
+            problems.append(f"pas de ligne d'achat en ligne pour {score.mouse.label}")
     return problems
 
 GRIPS = list(Grip)
@@ -612,7 +621,8 @@ def _run(fast: bool) -> int:
             session.claw_variant = ClawVariant.RELACHEE
         try:
             selection = compute_selection(session)
-            embeds = results_embeds(session, selection, versions)
+            # Liens d'achat et codes promo en ligne (2026-12-08) : leurs adresses comptent dans les limites.
+            embeds = results_embeds(session, selection, versions, links=LINKS, codes=CODES)
         except Exception as exc:  # noqa: BLE001 - le banc d'essai doit tout attraper
             problems.append(f"{where} : EXCEPTION {type(exc).__name__} : {exc}")
             continue

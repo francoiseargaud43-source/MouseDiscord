@@ -44,7 +44,7 @@ TOLERANCE_BY_MODE = {
 
 # Caractéristiques de performance DOCUMENTÉES retenues pour le mode haut de gamme.
 PERFORMANCE_POLLING_HZ = 8000
-PERFORMANCE_SENSORS = frozenset({"PAW3950", "PAW3950 TI", "PAW3950 Ultra", "PAW3955", "PAW3955 Master"})
+PERFORMANCE_SENSORS = frozenset({"PAW3950", "PAW3950 TI", "PAW3950 MAX", "PAW3950 Ultra", "PAW3955", "PAW3955 Master"})
 MAX_PERFORMANCE_INDEX = 2
 
 
@@ -66,6 +66,10 @@ SENSOR_TIERS = {
     # Up to 42,000 DPI … Up to 750 IPS … Up to 50G » — un PAW3950, caractéristiques publiées de la même
     # classe : rang aligné sur le PAW3950, aucune valeur inventée.
     "PAW3950 TI": 3,
+    # Nom donné par Attack Shark (X8 Ultra, R11 Ultra, X11 Ultra, fiches officielles relevées le
+    # 2026-12-03) : « PAW3950MAX », jusqu'à 42 000 DPI — un PAW3950, caractéristiques publiées de la
+    # même classe : rang aligné sur le PAW3950, aucune valeur inventée.
+    "PAW3950 MAX": 3,
     "PAW3395 Ultra": 2,
     "PAW3395": 1,
 }
@@ -84,6 +88,10 @@ def _switch_tier(switches: str) -> int:
     """2 = optique documenté, 1 = mécanique documenté, 0 = non renseigné (jamais deviné)."""
     text = (switches or "").lower()
     if "optique" in text or "optical" in text:
+        return SWITCH_OPTICAL
+    # 2026-12-03 (G-Wolves HTS Plus Pro) : switchs magnétiques TMR, détection sans contact et sans
+    # anti-rebond comme les optiques — rangés avec eux, jamais au-dessus.
+    if "magnétique" in text or "magnetic" in text or "tmr" in text:
         return SWITCH_OPTICAL
     if "mécanique" in text or "mechanical" in text or "lightblade" in text or "huano" in text:
         return SWITCH_MECHANICAL

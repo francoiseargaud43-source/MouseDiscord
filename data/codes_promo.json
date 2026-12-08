@@ -1,0 +1,32 @@
+{
+  "_lisez_moi": "Codes promo affiliés du propriétaire, par boutique (hôte du lien d'achat), affichés dans le résultat à côté du lien d'achat de chaque souris vendue par cette boutique (utils/achat.py, 2026-12-08). Les clés qui commencent par _ sont ignorées par le bot. Règle : un code n'est jamais inventé ; il n'est affiché que s'il a été donné par le propriétaire (son espace affilié) ET essayé dans un panier anonyme de la boutique (cart/update.js : « applicable »: true) avec une remise réelle, relevée et datée ci-dessous. GoAffPro attribue la commande au code seul, même achetée plus tard sur un autre appareil : c'est la raison de l'afficher.",
+  "_non_affiches": "Essayés le 2026-12-08 dans un panier anonyme, non affichés : scyrox.com et lamzu.com — code AZE accepté mais sans remise (0 %) ; waizowl.com — code « aze » (donné le 2026-11-25, −5 %) REFUSÉ par la boutique sur la Cloud 3950, à revoir dans l'espace Waizowl ; attackshark.com — AZE refusé (aucun code créé) ; eu.pulsar.gg — AZE refusé (Pulsar ne donne pas de code).",
+  "www.atk.store": {
+    "code": "AZE",
+    "remise": {
+      "type": "pourcentage",
+      "valeur": 5
+    },
+    "verifie_le": "2026-12-08",
+    "source": "Code d'affilié du propriétaire (espace GoAffPro ATK, relu le 2026-11-12 : « aze » donne 5 % à l'acheteur). Essayé le 2026-12-08 dans un panier anonyme : accepté, ATK ZERO 59,98 → 56,99 USD et VXE R1 16,98 → 16,14 USD, soit −5 % (ATK et VXE, même boutique)."
+  },
+  "shop.g-wolves.com": {
+    "code": "AZE",
+    "remise": {
+      "type": "montant",
+      "valeur": 10,
+      "devise": "USD"
+    },
+    "verifie_le": "2026-12-08",
+    "source": "Code d'affilié du propriétaire (espace GoAffPro G-Wolves, 2026-11-25 : −10 $). Essayé le 2026-12-08 dans un panier anonyme : accepté, VUK Medium 139,00 → 129,00 USD."
+  },
+  "www.mchose.store": {
+    "code": "AZE",
+    "remise": {
+      "type": "pourcentage",
+      "valeur": 3
+    },
+    "verifie_le": "2026-12-08",
+    "source": "Code d'affilié du propriétaire (espace GoAffPro MCHOSE, 2026-11-18 : 3 %). Essayé le 2026-12-08 dans un panier anonyme : accepté, K7 Ultra 79,00 → 76,63 USD."
+  }
+}

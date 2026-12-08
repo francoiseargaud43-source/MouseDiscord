@@ -45,10 +45,10 @@ CLIC_VARIANTE = ClawVariant.RELACHEE.value
 # `flow.result_slots` validait n'importe quel ordre — c'est exactement ce qui a laissé passer, le
 # 2026-10-14, une mutation échangeant les deux dernières places (et qui a fait publier au banc d'essai
 # 10 678 problèmes fantômes, tous mesurés sur le bytecode muté : voir `tools/check_bytecode.py`).
-PLACES_ATTENDUES = [
-    ("ATK Phantom Ultimate", 88, "79,07 €"),
+PLACES_ATTENDUES = [                       # prix du relevé des boutiques du 2026-12-08
+    ("ATK Phantom Ultimate", 88, "93,95 €"),
     ("Pulsar JV-X", 88, "149,99 €"),
-    ("ATK Z1 V2 Ultimate", 75, "52,71 €"),
+    ("ATK A9 Mini", 75, "61,95 €"),
 ]
 
 

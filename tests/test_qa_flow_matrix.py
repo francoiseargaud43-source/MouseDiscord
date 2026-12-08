@@ -79,8 +79,9 @@ def test_le_banc_ne_confond_pas_les_places_quand_l_alternative_est_vide():
     provoqué explicitement (l'alternative passée à ``None`` alors que le message, lui, montre trois
     lignes) : les trois places restent lues séparément.
     """
-    # Plafond de 45 € depuis le retrait de l'ATK U2 (2026-11-12) : à 25 €, ce profil n'a plus que deux lignes.
-    session = _profil(Grip.PALM, 150.0, 65.0, Thenar.PETITE, BudgetMode.CUSTOM, 45.0)
+    # Plafond de 45 € depuis le retrait de l'ATK U2 (2026-11-12) ; main de 165 mm depuis le relevé des boutiques
+    # du 2026-12-08 (à 150 mm, la Mad R passée à 56,95 € sort du budget : plus que deux lignes).
+    session = _profil(Grip.PALM, 165.0, 65.0, Thenar.PETITE, BudgetMode.CUSTOM, 45.0)
     problems, texte, (ideal, alternative, economy) = _juger(session)
     assert problems == [] and alternative is not None and economy is not None
     selection = compute_selection(session)
@@ -97,8 +98,11 @@ def test_le_banc_ne_confond_pas_les_places_quand_l_alternative_est_vide():
 
 
 def test_le_banc_accepte_le_libelle_l_autre_option_quand_la_troisieme_place_coute_plus_cher():
-    """Décision du propriétaire du 2026-10-12 : la 3e place reste remplie, et le titre dit la vérité."""
-    session = _profil(Grip.PALM, 160.0, 70.0, Thenar.PETITE)
+    """Décision du propriétaire du 2026-10-12 : la 3e place reste remplie, et le titre dit la vérité.
+
+    Profil passé de 160 × 70 à 160 × 85 mm le 2026-12-03 : à 70 mm, la G-Wolves VUK Medium (≈ 128 €)
+    devient l'alternative et la 3e place redevient « L'économie »."""
+    session = _profil(Grip.PALM, 160.0, 85.0, Thenar.PETITE)
     problems, texte, (ideal, alternative, economy) = _juger(session)
     assert economy is not None and alternative is not None
     assert economy.mouse.price_eur > min(ideal.mouse.price_eur, alternative.mouse.price_eur)
@@ -120,7 +124,7 @@ def test_le_banc_accepte_le_libelle_economie_quand_la_troisieme_place_coute_moin
 
 def test_le_banc_detecte_un_libelle_de_troisieme_place_qui_ment():
     """Contre-épreuve : si le titre annoncé ne correspond plus au prix, le banc le dit."""
-    session = _profil(Grip.PALM, 160.0, 70.0, Thenar.PETITE)
+    session = _profil(Grip.PALM, 160.0, 85.0, Thenar.PETITE)
     problems, texte, (ideal, alternative, economy) = _juger(session)
     assert problems == []
     assert "➕ L'autre option" in texte

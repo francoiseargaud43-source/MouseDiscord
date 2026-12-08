@@ -19,6 +19,7 @@ import argparse
 import dataclasses
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -32,14 +33,15 @@ if str(ROOT) not in sys.path:
 from cogs import finder_flow as flow  # noqa: E402
 from config import VERSIONS_PATH  # noqa: E402
 from utils.versions import load_versions  # noqa: E402
-from config import COMMERCIAL_LINKS_PATH, MOUSE_DB_PATH  # noqa: E402
+from config import CODES_PROMO_PATH, COMMERCIAL_LINKS_PATH, MOUSE_DB_PATH  # noqa: E402
+from utils.achat import load_codes  # noqa: E402
 from utils.assets import IMAGE_KEYS  # noqa: E402
 from utils.catalog import load_commercial_links  # noqa: E402
 from utils.models import BudgetMode, ClawVariant, Grip, Thenar  # noqa: E402
 from utils.session import SessionStore  # noqa: E402
 
 
-def _boutons_achat(selection) -> list[tuple[str, bool]]:
+def _boutons_achat(selection, session) -> list[tuple[str, bool]]:
     """Les boutons RÉELS du résultat, lus sur la vue que le bot envoie (``flow.ResultsView``).
 
     Défaut corrigé le 2026-10-15 (80e passe) : cette fonction recalculait les boutons à partir de
@@ -49,6 +51,8 @@ def _boutons_achat(selection) -> list[tuple[str, bool]]:
     """
     links = load_commercial_links(COMMERCIAL_LINKS_PATH)
     displayed = [score for score in flow.result_slots(selection) if score is not None]
+    # Comme le bot (2026-11-18) : les souris du bloc « au même pourcentage » ont aussi leur bouton.
+    displayed += flow._equal_block(selection, session.budget_mode, links, load_codes(CODES_PROMO_PATH))[0]
     vue = flow.ResultsView(displayed, links)
     return [(f"{bouton.emoji} {bouton.label}" if bouton.emoji else bouton.label, False)
             for bouton in vue.children]
@@ -82,6 +86,7 @@ CARD = (43, 45, 49)        # carte d'embed
 TEXT = (219, 222, 225)     # texte Discord
 MUTED = (148, 155, 164)
 WHITE = (255, 255, 255)
+LIEN = (0, 168, 252)       # lien masqué « [texte](adresse) » : Discord n'en montre que le texte, en bleu
 BOUTON_PRIMAIRE = (88, 101, 242)
 BOUTON_SECONDAIRE = (78, 80, 88)
 LISERE = flow.BORDEAUX.to_rgb()   # liseré des embeds : la charte du bot, jamais une copie
@@ -105,7 +110,9 @@ FICHIERS_SOURCES = (
     ROOT / "utils" / "slots.py",
     ROOT / "utils" / "session.py",
     ROOT / "utils" / "versions.py",
+    ROOT / "utils" / "achat.py",
     ROOT / "data" / "versions.json",
+    ROOT / "data" / "codes_promo.json",
     ROOT / "tools" / "render_preview.py",
 )
 
@@ -146,42 +153,56 @@ def _plain(text: str) -> str:
     return text.replace("**", "").replace("*", "").replace("`", "")
 
 
-def _mots(paragraph: str) -> list[list[tuple[str, bool]]]:
-    """Les mots d'un paragraphe « Discord » ; chaque mot est une suite de fragments (texte, gras).
+_LIEN_MASQUE = re.compile(r"\[([^\]]*)\]\((?:https?://[^)\s]+)\)")
+
+
+def _mots(paragraph: str) -> list[list[tuple[str, bool, bool]]]:
+    """Les mots d'un paragraphe « Discord » ; chaque mot est une suite de fragments (texte, gras, lien).
 
     Un mot peut mêler les deux graisses : dans « **score**. », le point suit le mot en gras sans
     espace. Avant le 2026-11-11, l'aperçu insérait une espace à chaque changement de graisse
     (« petite , moyenne », « le score . ») et dessinait la ligne entière dans la graisse de son
     dernier mot : des défauts d'aperçu, que le propriétaire aurait pu prendre pour des fautes du bot.
+    Un lien masqué « [Acheter sur atk.store](adresse) » (2026-12-08) ne montre que son texte, en bleu,
+    comme Discord : l'aperçu n'écrit jamais l'adresse.
     """
-    mots: list[list[tuple[str, bool]]] = []
-    mot: list[tuple[str, bool]] = []
-    for index, segment in enumerate(paragraph.split("**")):
-        gras = index % 2 == 1
-        for rang, morceau in enumerate(_plain(segment).split(" ")):
-            if rang and mot:              # une espace dans la source : le mot en cours est terminé
-                mots.append(mot)
-                mot = []
-            if morceau:
-                mot.append((morceau, gras))
+    morceaux: list[tuple[str, bool]] = []
+    debut = 0
+    for trouve in _LIEN_MASQUE.finditer(paragraph):
+        morceaux += [(paragraph[debut:trouve.start()], False), (trouve.group(1), True)]
+        debut = trouve.end()
+    morceaux.append((paragraph[debut:], False))
+    mots: list[list[tuple[str, bool, bool]]] = []
+    mot: list[tuple[str, bool, bool]] = []
+    gras = False
+    for texte_morceau, lien in morceaux:
+        for index, segment in enumerate(texte_morceau.split("**")):
+            if index:
+                gras = not gras           # chaque « ** » ouvre ou ferme le gras
+            for rang, morceau in enumerate(_plain(segment).split(" ")):
+                if rang and mot:          # une espace dans la source : le mot en cours est terminé
+                    mots.append(mot)
+                    mot = []
+                if morceau:
+                    mot.append((morceau, gras, lien))
     if mot:
         mots.append(mot)
     return mots
 
 
-def _lignes(paragraph: str, font, bold_font, width: int) -> list[list[tuple[str, bool]]]:
+def _lignes(paragraph: str, font, bold_font, width: int) -> list[list[tuple[str, bool, bool]]]:
     """Met un paragraphe en lignes, mot à mot, chaque fragment mesuré dans SA graisse."""
     espace = font.getlength(" ")
-    lignes: list[list[tuple[str, bool]]] = []
-    ligne: list[tuple[str, bool]] = []
+    lignes: list[list[tuple[str, bool, bool]]] = []
+    ligne: list[tuple[str, bool, bool]] = []
     occupe = 0.0
     for mot in _mots(paragraph):
-        largeur = sum((bold_font if gras else font).getlength(texte) for texte, gras in mot)
+        largeur = sum((bold_font if gras else font).getlength(texte) for texte, gras, _ in mot)
         if ligne and occupe + espace + largeur > width:
             lignes.append(ligne)
             ligne, occupe = [], 0.0
         if ligne:
-            ligne.append((" ", False))
+            ligne.append((" ", False, False))
             occupe += espace
         ligne.extend(mot)
         occupe += largeur
@@ -190,17 +211,19 @@ def _lignes(paragraph: str, font, bold_font, width: int) -> list[list[tuple[str,
 
 
 def _draw_rich(draw, xy, text, font, bold_font, width, fill, line_gap=6):
-    """Rend un texte « Discord » : gras (**…**) et sous-texte (``-# …``), retour à la ligne."""
+    """Rend un texte « Discord » : gras (**…**), sous-texte (``-# …``), liens masqués, retour à la ligne."""
     x, y = xy
     for paragraph in text.split("\n"):
-        paragraph, font, bold_font, fill, line_gap = _rich_style(paragraph, font, bold_font, fill, line_gap)
-        for ligne in _lignes(paragraph, font, bold_font, width):
+        # Le style vaut pour CE paragraphe seulement : avant le 2026-12-08, un « -# » rapetissait aussi toutes
+        # les lignes suivantes du champ (invisible tant que la petite ligne était la dernière).
+        paragraph, police_ligne, gras_ligne, couleur, gap = _rich_style(paragraph, font, bold_font, fill, line_gap)
+        for ligne in _lignes(paragraph, police_ligne, gras_ligne, width):
             curseur = float(x)
-            for texte, gras in ligne:
-                police = bold_font if gras else font
-                draw.text((round(curseur), y), texte, font=police, fill=fill)
+            for texte, gras, lien in ligne:
+                police = gras_ligne if gras else police_ligne
+                draw.text((round(curseur), y), texte, font=police, fill=LIEN if lien else couleur)
                 curseur += police.getlength(texte)
-            y += font.size + line_gap
+            y += police_ligne.size + gap
     return y
 
 
@@ -396,7 +419,8 @@ def build_resultat() -> Image.Image:
     session.budget_mode = BudgetMode.QUALITE_PRIX
     selection = flow.compute_selection(session)
     # Comme le vrai bot : les versions de data/versions.json sont montrées sous la recommandation.
-    embeds = flow.results_embeds(session, selection, load_versions(VERSIONS_PATH))
+    embeds = flow.results_embeds(session, selection, load_versions(VERSIONS_PATH),
+                                 links=load_commercial_links(COMMERCIAL_LINKS_PATH), codes=load_codes(CODES_PROMO_PATH))
     # Légende de chaque bloc, retrouvée par son TITRE (et non par sa position : un bloc ajouté ou
     # retiré décalait toutes les légendes suivantes).
     legendes = {
@@ -408,7 +432,7 @@ def build_resultat() -> Image.Image:
         "⛰️ La bosse et la forme": "Plus bas : la bosse que ce type de griffe appelle, et la forme de coque",
         "🖱️ La hauteur des boutons": "Enfin : la hauteur des boutons conseillée",
     }
-    boutons = _boutons_achat(selection)
+    boutons = _boutons_achat(selection, session)
     hauteur = (sum(_embed_height(e, LARGEUR - 4 * PAD) + 28 + 16 for e in embeds) + PAD
                + 28 + hauteur_boutons(boutons))
     canvas, draw = nouveau_canvas(hauteur)
@@ -450,13 +474,14 @@ def etapes_du_prix_libre(session, selection) -> list[tuple[str, discord.Embed, l
     Le nombre d'options annoncé vient de ``flow.BUDGET_OPTIONS`` et le numéro d'étape de la table :
     cette légende-ci avait annoncé « Étape 5/5 » au-dessus d'un titre « Étape 4/4 » (parcours Palm).
     """
-    embeds = flow.results_embeds(session, selection)
+    embeds = flow.results_embeds(session, selection, links=load_commercial_links(COMMERCIAL_LINKS_PATH),
+                                 codes=load_codes(CODES_PROMO_PATH))
     return [
         (_legende_etape("budget", session,
                         f"budget : {len(flow.BUDGET_OPTIONS)} options, dont « Peu importe le prix »"),
          flow.budget_step_embed(session), _menu(flow.BudgetSelect()), False),
         ("Résultat « Peu importe le prix » — le prix en tout petit",
-         embeds[0], [label for label, _ in _boutons_achat(selection)], True),
+         embeds[0], [label for label, _ in _boutons_achat(selection, session)], True),
     ]
 
 
@@ -470,8 +495,10 @@ def build_prix_libre() -> Image.Image:
     selection = flow.compute_selection(session)
     etapes = etapes_du_prix_libre(session, selection)
     hauteur = PAD
-    for _, embed, _, _ in etapes:
-        hauteur += 28 + _embed_height(embed, LARGEUR - 4 * PAD) + 52 + 16
+    for _, embed, boutons, primaire in etapes:
+        # Hauteur réelle des boutons (plusieurs rangées possibles) : une hauteur fixe d'une rangée coupait
+        # le troisième bouton d'achat en bas de l'image.
+        hauteur += 28 + _embed_height(embed, LARGEUR - 4 * PAD) + hauteur_boutons([(b, primaire) for b in boutons]) + 16
     hauteur += sum(28 + len(_wrap(desc, _font(False, 13), LARGEUR - 4 * PAD + 6)) * 18 for _, _, desc in flow.BUDGET_OPTIONS) + PAD
     canvas, draw = nouveau_canvas(hauteur)
     y = PAD
